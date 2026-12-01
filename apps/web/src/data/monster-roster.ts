@@ -1,4 +1,4 @@
-// 由 scripts/gen-monsters.mjs 生成（数据源 static.nanoka.cc，版本 4.7.53），请勿手改
+// 由 scripts/gen-monsters.mjs 生成（数据源 static.nanoka.cc，版本 4.7.54），请勿手改
 export interface RosterMonster {
   id: string;
   zh: string;
@@ -7,7 +7,7 @@ export interface RosterMonster {
   weak: string[];
 }
 
-export const MONSTER_ROSTER_VERSION = '4.7.53';
+export const MONSTER_ROSTER_VERSION = '4.7.54';
 
 export const MONSTER_ROSTER: readonly RosterMonster[] = [
   {
@@ -5585,7 +5585,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032020",
-    "zh": "部位左",
+    "zh": "命运的大手",
     "en": "Giant Hand of Destiny",
     "rank": "MinionLv2",
     "weak": [
@@ -5596,7 +5596,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032021",
-    "zh": "部位",
+    "zh": "命运的大手（紧握）",
     "en": "Giant Hand of Destiny (Clenched)",
     "rank": "MinionLv2",
     "weak": [
@@ -5607,7 +5607,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032022",
-    "zh": "部位左",
+    "zh": "命运的大手",
     "en": "Giant Hand of Destiny",
     "rank": "MinionLv2",
     "weak": [
@@ -5618,7 +5618,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032023",
-    "zh": "部位",
+    "zh": "命运的大手（紧握）",
     "en": "Giant Hand of Destiny (Clenched)",
     "rank": "MinionLv2",
     "weak": [
@@ -5629,7 +5629,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032030",
-    "zh": "部位右",
+    "zh": "命运的大手",
     "en": "Giant Hand of Destiny",
     "rank": "MinionLv2",
     "weak": [
@@ -5640,7 +5640,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032031",
-    "zh": "部位",
+    "zh": "命运的大手（紧握）",
     "en": "Giant Hand of Destiny (Clenched)",
     "rank": "MinionLv2",
     "weak": [
@@ -5651,7 +5651,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032032",
-    "zh": "部位右",
+    "zh": "命运的大手",
     "en": "Giant Hand of Destiny",
     "rank": "MinionLv2",
     "weak": [
@@ -5662,7 +5662,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5032033",
-    "zh": "部位",
+    "zh": "命运的大手（紧握）",
     "en": "Giant Hand of Destiny (Clenched)",
     "rank": "MinionLv2",
     "weak": [
@@ -5749,7 +5749,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5035010",
-    "zh": "二相乐园BOSS",
+    "zh": "贪欢的神颅",
     "en": "Divine Skull of Indulgence",
     "rank": "BigBoss",
     "weak": [
@@ -5760,7 +5760,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5035011",
-    "zh": "二相乐园BOSS",
+    "zh": "贪欢的神颅",
     "en": "Divine Skull of Indulgence",
     "rank": "BigBoss",
     "weak": [
@@ -5771,7 +5771,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5035012",
-    "zh": "二相乐园BOSS",
+    "zh": "贪欢的神颅",
     "en": "Divine Skull of Indulgence",
     "rank": "BigBoss",
     "weak": [
@@ -5782,7 +5782,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5035020",
-    "zh": "二相乐园BOSS",
+    "zh": "「哲学的胎儿」疯狂",
     "en": "\"Embryo of Philosophy\" Madness",
     "rank": "BigBoss",
     "weak": [
@@ -5793,7 +5793,7 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
   },
   {
     "id": "5035021",
-    "zh": "二相乐园BOSS",
+    "zh": "「哲学的胎儿」疯狂",
     "en": "\"Embryo of Philosophy\" Madness",
     "rank": "BigBoss",
     "weak": [

@@ -1,7 +1,7 @@
 {
   "id": "1506",
   "type": "character",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
     "zh": "银狼LV.<unbreak>999</unbreak>",
     "en": "Silver Wolf LV.<unbreak>999</unbreak>"
@@ -7964,7 +7964,7 @@
     "memosprite": {},
     "unique": {
       "150604": {
-        "tag": "Support",
+        "tag": "Assist",
         "name": "McAwolfee <unbreak>999</unbreak>",
         "desc": "After obtaining \"Silver Wolf LV.<unbreak>999</unbreak>\" or when \"Silver Wolf LV.<unbreak>999</unbreak>\" is present in the current team, gains the following effect: During combat, if an enemy target inflicts a <u>Crowd Control debuff</u> on an ally, all allies gain \"Firewall\" for 1 turn. While in the \"Firewall\" state, ally targets are immune to <u>Crowd Control debuffs</u> inflicted by enemy targets. This effect can trigger at most 1 time per wave.",
         "param": [],

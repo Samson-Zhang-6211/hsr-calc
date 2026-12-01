@@ -1,4 +1,4 @@
-// 由 scripts/gen-lightcones.mjs 生成（数据源 static.nanoka.cc，版本 4.7.53），请勿手改
+// 由 scripts/gen-lightcones.mjs 生成（数据源 static.nanoka.cc，版本 4.7.54），请勿手改
 export interface RosterLightcone {
   id: string;
   zh: string;
@@ -7,7 +7,7 @@ export interface RosterLightcone {
   rarity: number;
 }
 
-export const LIGHTCONE_ROSTER_VERSION = '4.7.53';
+export const LIGHTCONE_ROSTER_VERSION = '4.7.54';
 
 export const LIGHTCONE_ROSTER: readonly RosterLightcone[] = [
   {

@@ -120,7 +120,7 @@ sync-data → apply-*-enhanced → gen-combat-raw → gen-combat-skill-data
 
 ## 致谢与参考
 
-- 游戏数据源：社区公开静态数据站 与官方数据，版本口径见 `data/source.lock.json`（当前 4.7.53）。
+- 游戏数据源：社区公开静态数据站 与官方数据，版本口径见 `data/source.lock.json`（当前 4.7.54）。
 - 展示柜接口：mihomo、Enka.Network。
 
 ## 免责声明

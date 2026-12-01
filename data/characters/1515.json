@@ -1,7 +1,7 @@
 {
   "id": "1515",
   "type": "character",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
     "zh": "耀嘉音",
     "en": "Astra Yao"
@@ -71,7 +71,7 @@
       "2": {
         "id": 151502,
         "name": "夕阳落入她眼眸",
-        "desc": "战技使我方全体目标的攻击力额外提高，提高数值等同于耀嘉音攻击力的<unbreak>#1[i]%</unbreak>。天赋【切分音】的伤害提高效果对除普攻外的其他攻击类型也会生效。",
+        "desc": "战技使我方全体目标的攻击力额外提高，提高数值等同于耀嘉音攻击力的<unbreak>#1[i]%</unbreak>。天赋中的【切分音】的伤害提高效果对除普攻外的其他攻击类型也会生效。",
         "icon": "SkillIcon_1515_Rank2.png",
         "param_list": [
           0.12
@@ -518,7 +518,7 @@
         "id": 151504,
         "name": "弹奏银河的讯息",
         "desc": "我方目标攻击敌方时，耀嘉音获得1个【切分音】，每个【切分音】使我方全体目标普攻造成的伤害提高<color=#f29e38ff><unbreak>#1[f1]%</unbreak></color>，该效果持续<unbreak>#2[i]</unbreak>回合，自身每回合开始时持续回合数减1。最多可获得<unbreak>#3[i]</unbreak>个【切分音】。",
-        "simple_desc": "我方目标攻击敌方时，耀嘉音<color=#f29e38ff>获得【切分音】</color>，使我方全体角色<color=#f29e38ff>普攻造成的伤害提高</color>，该效果可叠加。",
+        "simple_desc": "我方目标攻击敌方时，耀嘉音<color=#f29e38ff>获得【切分音】</color>，使我方全体目标<color=#f29e38ff>普攻造成的伤害提高</color>，该效果可叠加。",
         "type": null,
         "type_name": "天赋",
         "tag": "Enhance",
@@ -659,8 +659,8 @@
       "151505": {
         "id": 151505,
         "name": "零号连线",
-        "desc": "队伍中包含<unbreak>艾莲</unbreak>时：\\n耀嘉音施放终结技后，解除<unbreak>艾莲</unbreak>的<u>控制类负面状态</u>，随后自动施放1次【高歌，倾落华彩】，再立即触发<unbreak>艾莲</unbreak>的【利齿修剪法】，使<unbreak>艾莲</unbreak>获得1点【咬合力】。该次【利齿修剪法】的攻击结束后，再触发1次<unbreak>艾莲</unbreak>的【冰海潜游式】。\\n<unbreak>艾莲</unbreak>施放终结技后，解除耀嘉音的<u>控制类负面状态</u>，随后自动施放1次【冰海潜游式】，再立即触发耀嘉音的【共舞，跃动轻音】，随后使耀嘉音获得1个可插入施放终结技的<u>额外回合</u>。\\n由【零号连线】触发的攻击在选择主目标时，均优先选择陷入【咬痕】状态的敌方目标。\\n由【零号连线】触发的普攻均不恢复战技点，由【零号连线】触发的【冰海潜游式】均不消耗【咬合力】。\\n队伍中不包含<unbreak>艾莲</unbreak>时：耀嘉音施放终结技后额外恢复<unbreak>#1[i]</unbreak>点能量。",
-        "simple_desc": "队伍中包含<unbreak>艾莲</unbreak>时，<color=#f29e38ff>任一方施放终结技后</color>，解除对方的<u>控制类负面状态</u>，随后触发<color=#f29e38ff>多次攻击</color>。\\n耀嘉音施放终结技后，<unbreak>艾莲</unbreak>获得【咬合力】；<unbreak>艾莲</unbreak>施放终结技后，耀嘉音在这些攻击结束后获得1个可插入施放终结技的<u>额外回合</u>。\\n队伍中不包含<unbreak>艾莲</unbreak>时，耀嘉音施放终结技后额外<color=#f29e38ff>恢复能量</color>。",
+        "desc": "队伍中包含艾莲时：\\n耀嘉音施放终结技后，解除艾莲的<u>控制类负面状态</u>，随后触发<u>【零号连线】</u>，自动施放1次【高歌，倾落华彩】，再立即触发艾莲的【利齿修剪法】，使艾莲额外获得1点【咬合力】。该次【利齿修剪法】的攻击结束后，再触发1次艾莲的【冰海潜游式】。\\n艾莲施放终结技后，解除耀嘉音的<u>控制类负面状态</u>，随后触发<u>【零号连线】</u>，自动施放1次【冰海潜游式】，再立即触发耀嘉音的【共舞，跃动轻音】，随后使耀嘉音获得1个可插入施放终结技的<u>额外回合</u>。\\n队伍中不包含艾莲时：耀嘉音施放终结技后额外恢复<unbreak>#1[i]</unbreak>点能量。",
+        "simple_desc": "队伍中包含艾莲时，<color=#f29e38ff>任一方施放终结技后</color>，触发<color=#f29e38ff><u>【零号连线】</u></color>：施放一次强化普攻，随后对方会立即触发一次特殊普攻。\\n耀嘉音触发的<u>【零号连线】</u>结束后，艾莲获得【咬合力】并额外触发强化普攻。艾莲触发的<u>【零号连线】</u>结束后，耀嘉音获得1个<u>额外回合</u>。\\n队伍中不包含艾莲时，施放终结技后额外<color=#f29e38ff>恢复能量</color>。",
         "type": null,
         "type_name": "天赋",
         "tag": "Enhance",
@@ -683,6 +683,11 @@
           "10000011": {
             "name": "控制类负面状态",
             "desc": "冻结，纠缠，禁锢，支配，怒噪，强烈震荡，异梦，缠禁，恐惧，行动锁定，幸福傀儡，怨火灼身，麻痹。",
+            "param": []
+          },
+          "10015115": {
+            "name": "零号连线",
+            "desc": "由艾莲与耀嘉音共同发动的特殊连携效果。仅当双方处于同一战场、可正常行动时才会触发。\\n由【零号连线】触发的攻击在选择主目标时，优先选择陷入【咬痕】状态的敌方目标。\\n由【零号连线】触发的普攻不恢复战技点，其中的【冰海潜游式】不消耗【咬合力】。",
             "param": []
           }
         },
@@ -3476,7 +3481,7 @@
       "151502": {
         "id": 151502,
         "name": "Shine for You in Every Hue",
-        "desc": "Increases the ATK of all ally targets by an amount equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Astra Yao's ATK plus <color=#f29e38ff><unbreak>#3[i]</unbreak></color>, and enhances Astra Yao's Basic ATK into \"Cadenza Cascade,\" lasting for <unbreak>#2[i]</unbreak> turn(s). At the start of this unit's turn, this duration decreases by 1.",
+        "desc": "Increases the ATK of all ally targets by an amount equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Astra Yao's ATK plus <color=#f29e38ff><unbreak>#3[i]</unbreak></color>, and enhances Astra Yao's Basic ATK into \"Cadenza Cascade,\" lasting for <unbreak>#2[i]</unbreak> turn(s). At the start of this unit's every turn, this duration decreases by 1.",
         "simple_desc": "<color=#f29e38ff>Increases the ATK</color> of all ally targets, and <color=#f29e38ff>enhances Astra Yao's Basic ATK</color>.",
         "type": "BPSkill",
         "type_name": "Skill",
@@ -3618,7 +3623,7 @@
       "151503": {
         "id": 151503,
         "name": "Astral Encore",
-        "desc": "Deals Quantum DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Astra Yao's ATK to all enemies and deploys a Zone that lasts for <unbreak>#2[i]</unbreak> turn(s). At the start of this unit's turn, the Zone's duration decreases by 1. While the Zone is active, DMG taken by all enemies increases by <color=#f29e38ff><unbreak>#3[i]%</unbreak></color>. After an ally character uses a Basic ATK to attack enemies, Astra Yao deals 1 instance of Quantum <u>Additional DMG</u> equal to <color=#f29e38ff><unbreak>#4[i]%</unbreak></color> of her ATK to the target hit by this Basic ATK.",
+        "desc": "Deals Quantum DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Astra Yao's ATK to all enemies and deploys a Zone that lasts for <unbreak>#2[i]</unbreak> turn(s). At the start of this unit's every turn, the Zone's duration decreases by 1. While the Zone is active, DMG taken by all enemies increases by <color=#f29e38ff><unbreak>#3[i]%</unbreak></color>. After an ally character uses a Basic ATK to attack enemies, Astra Yao deals 1 instance of Quantum <u>Additional DMG</u> equal to <color=#f29e38ff><unbreak>#4[i]%</unbreak></color> of her ATK to the target hit by this Basic ATK.",
         "simple_desc": "Deals massive Quantum DMG to all enemies and <color=#f29e38ff>deploys a Zone</color>. While the Zone is active, <color=#f29e38ff>increases DMG taken</color> by all enemies. After an ally character uses a Basic ATK, Astra Yao deals minor Quantum <u>Additional DMG</u> to the hit target.",
         "type": "Ultra",
         "type_name": "Ultimate",
@@ -3781,7 +3786,7 @@
       "151504": {
         "id": 151504,
         "name": "Play the Galaxy's Message",
-        "desc": "When an ally target attacks an enemy, Astra Yao gains 1 \"Syncopation.\" Each \"Syncopation\" increases DMG dealt by all ally targets' Basic ATK by <color=#f29e38ff><unbreak>#1[f1]%</unbreak></color>. This effect lasts for <unbreak>#2[i]</unbreak> turn(s), and its duration decreases by 1 at the start of this unit's turn. Astra Yao can gain a maximum of <unbreak>#3[i]</unbreak> \"Syncopation.\"",
+        "desc": "When an ally target attacks an enemy, Astra Yao gains 1 \"Syncopation.\" Each \"Syncopation\" increases DMG dealt by all ally targets' Basic ATK by <color=#f29e38ff><unbreak>#1[f1]%</unbreak></color>. This effect lasts for <unbreak>#2[i]</unbreak> turn(s), and its duration decreases by 1 at the start of this unit's every turn. Astra Yao can gain a maximum of <unbreak>#3[i]</unbreak> \"Syncopation.\"",
         "simple_desc": "When an ally target attacks an enemy, Astra Yao <color=#f29e38ff>gains \"Syncopation,\"</color> <color=#f29e38ff>increasing the DMG dealt by Basic ATK</color> of all ally characters. This effect is stackable.",
         "type": null,
         "type_name": "Talent",
@@ -3947,6 +3952,11 @@
           "10000011": {
             "name": "Crowd Control debuff",
             "desc": "Freeze, Entanglement, Imprisonment, Dominance, Outrage, Strong Reverberation, Alien Dream, Snarelock, Terrified, Action Lock, Happiness Puppet, Grudge Ablaze, Paralysis.",
+            "param": []
+          },
+          "10015115": {
+            "name": null,
+            "desc": null,
             "param": []
           }
         },

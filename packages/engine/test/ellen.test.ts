@@ -182,7 +182,7 @@ describe('艾莲 1514（4.7.53 机制重做版）', () => {
     expect(yaoExtra!.extraTurnAllowUlt).toBe(true);
   });
 
-  it('E1（4.7.53 重做）：回合开始回 4 咬合力；冰海潜游式**无条件**无视 36% 防御；消耗 6 点 → 攻击后行动提前 25%', () => {
+  it('E1（4.7.54 再调）：回合开始获得 4 咬合力；冰潜**无条件**冰抗穿 20%；消耗 6 点 → 攻击后行动提前 25%', () => {
     const e0 = simulateBattle(config(['ellen', 'danheng'], { techniques: true, maxTime: 400 }));
     const e1 = simulateBattle(
       config(['ellen', 'danheng'], { techniques: true, maxTime: 400, eidolons: { ellen: 1 } }),
@@ -191,31 +191,34 @@ describe('艾莲 1514（4.7.53 机制重做版）', () => {
     const dive1 = e1.events.filter((e) => e.skillCode === 'ellen.dive')[0];
     const d1 = hitsOf(e1, dive1)[0];
     expect(dive1.note).toContain('ellenE1'); // 消耗 6 点 → 行动提前
-    expect(dive1.note).toContain('ellenE1Turn'); // 回合开始回咬合力
-    expect(F(d1, 'defense').value).toBeGreaterThan(F(d0, 'defense').value);
-    // 防御区 = (80+20) / ((80+20) + (90+20)×(1−36%))
-    expect(F(d1, 'defense').value).toBeCloseTo(100 / (100 + 110 * 0.64), 3);
+    expect(dive1.note).toContain('ellenE1Turn'); // 回合开始获得咬合力
+    // 4.7.54：E1 从「无视 36% 防御」改回「冰属性抗穿 20%」→ 防御区不变、抗性区 +0.2
+    expect(F(d1, 'defense').value).toBeCloseTo(F(d0, 'defense').value, 6);
+    expect(F(d1, 'resist').value).toBeCloseTo(F(d0, 'resist').value + 0.2, 4);
     // 回合开始 +4 咬合力：第二次冰潜（上回合末 3 点 + 4 → 6）多 3 段；E0 同位置只有主段
     const dives0 = e0.events.filter((e) => e.skillCode === 'ellen.dive');
     const dives1 = e1.events.filter((e) => e.skillCode === 'ellen.dive');
     expect(dives0.length).toBeGreaterThan(1);
     expect(dives0[1].hitSeqs?.length).toBe(1);
     expect(dives1[1].hitSeqs?.length).toBe(4);
-    // E1 攻击后行动提前 25%：第二次行动 = 90 + 100 − 25 = 165（见 4.7.53 落档 dump）
+    // E1 攻击后行动提前 25%：第二次行动 = 90 + 100 − 25 = 165（dump 定锚）
     expect(dives1[1].time).toBeCloseTo(165);
   });
 
-  it('E1 无视防御**与消耗量解耦**：零号连线的 0 消耗冰潜同样无视 36% 防御', () => {
+  it('E1 冰抗穿**与消耗量解耦**：零号连线的 0 消耗冰潜同样吃 20% 抗穿', () => {
     const r = simulateBattle(
       config(['ellen', 'yaojiayin'], { maxTime: 1200, energyRegen: 0.5, eidolons: { ellen: 1 } }),
     );
     const ult = r.events.find((e) => e.unitId === 'ellen' && e.kind === 'ult')!;
     const dz = hitsOf(r, ult).filter((h) => h.skillCode === 'ellen.diveZero');
     expect(dz.length).toBeGreaterThan(0);
-    for (const h of dz) expect(F(h, 'defense').value).toBeCloseTo(100 / (100 + 110 * 0.64), 3);
+    for (const h of dz) expect(F(h, 'resist').value).toBeCloseTo(1.2, 4);
   });
 
-  it('E2（4.7.53 重做）：冰潜后【鲨牙布】立即追加攻击（回 5 能 + 1 咬 + 下次冰潜暴伤 +40%）', () => {
+  it('E2（4.7.54 再调）：冰潜后【鲨牙布】立即追加攻击（只 +1 咬 + 下次冰潜暴伤 +40%，**不再回能**）', () => {
+    const e0 = simulateBattle(
+      config(['ellen', 'danheng'], { techniques: true, maxTime: 400, eidolons: { ellen: 0 } }),
+    );
     const r = simulateBattle(
       config(['ellen', 'danheng'], { techniques: true, maxTime: 400, eidolons: { ellen: 2 } }),
     );
@@ -229,16 +232,24 @@ describe('艾莲 1514（4.7.53 机制重做版）', () => {
     expect(F(follow, 'base').value).toBeCloseTo(18000); // 3000 × 600%
     // 首次冰潜的暴伤来自 t=50 鲨牙布自身行动（不可叠加）；冰潜本身的 4 段吃 +40%
     expect(F(hits[0], 'crit').value).toBeCloseTo(1 + 0.5 * (1.5 + 0.4), 2);
+    // 4.7.54 删除「恢复 5 点能量」：E2 首次冰潜后的能量与 E0 完全一致（dump：155.82）
+    const dive0 = e0.events.find((e) => e.skillCode === 'ellen.dive')!;
+    expect(dive.energyAfter).toBeCloseTo(dive0.energyAfter!, 6);
+    expect(dive.energyAfter).toBeCloseTo(155.82, 1);
   });
 
-  it('E4（4.7.53 重做）：冰潜固定冰属性抗穿 12%（与消耗量无关）', () => {
+  it('E4（4.7.54 再调）：冰潜固定无视目标 24% 防御（原冰抗穿 12% 已废）', () => {
     const e0 = simulateBattle(config(['ellen', 'danheng'], { techniques: true, maxTime: 120 }));
     const e4 = simulateBattle(
       config(['ellen', 'danheng'], { techniques: true, maxTime: 120, eidolons: { ellen: 4 } }),
     );
     const d0 = hitsOf(e0, e0.events.find((e) => e.skillCode === 'ellen.dive')!)[0];
     const d4 = hitsOf(e4, e4.events.find((e) => e.skillCode === 'ellen.dive')!)[0];
-    expect(F(d4, 'resist').value).toBeCloseTo(F(d0, 'resist').value + 0.12, 4);
+    // 防御区 = 100 / (100 + 110×(1−24%))
+    expect(F(d4, 'defense').value).toBeCloseTo(100 / (100 + 110 * 0.76), 4);
+    expect(F(d4, 'defense').value).toBeGreaterThan(F(d0, 'defense').value);
+    // 抗性区只来自 E1（E4 自身不再给抗穿）
+    expect(F(d4, 'resist').value).toBeCloseTo(F(d0, 'resist').value + 0.2, 4);
   });
 
   it('行迹 point07（4.7.53 重写）：满上限后每额外获得 1 点咬合力 → 行动提前 10%，每回合最多 2 次', () => {
@@ -262,7 +273,7 @@ describe('艾莲 1514（4.7.53 机制重做版）', () => {
     expect(p07Notes).toHaveLength(2);
   });
 
-  it('E6【狂宴时刻】：上限 1 层（4.7.53）；联线冰潜 = E6 +3 段 + 151405 弹射 3 段（Q2 叠加）', () => {
+  it('E6【狂宴时刻】（4.7.54）：上限 2 层、删「随机单体 +3 段」→ 联线冰潜只剩主段 + 151405 弹射 3 段', () => {
     const r = simulateBattle(
       config(['ellen', 'yaojiayin'], {
         eidolons: { ellen: 6 },
@@ -273,8 +284,12 @@ describe('艾莲 1514（4.7.53 机制重做版）', () => {
     const ult = r.events.find((e) => e.unitId === 'ellen' && e.kind === 'ult')!;
     expect(ult.note).toContain('ellenE6Feast');
     expect(ult.note).toContain('ellenE6');
-    // 单体 boss：主 + E6 3 段 + 弹射 3 段 = 7 段
-    expect(hitsOf(r, ult).filter((h) => h.skillCode === 'ellen.diveZero')).toHaveLength(7);
+    // 单体 boss：主 + 弹射 3 段 = 4 段（4.7.53 的 E6 +3 段已删）
+    const dz = hitsOf(r, ult).filter((h) => h.skillCode === 'ellen.diveZero');
+    expect(dz).toHaveLength(4);
+    // E1 20% + E6 20% = 抗穿 40%；E4 无视 24% 防御
+    expect(F(dz[0], 'resist').value).toBeCloseTo(1.4, 4);
+    expect(F(dz[0], 'defense').value).toBeCloseTo(100 / (100 + 110 * 0.76), 4);
     // 4.7.52：E6 的额外回合是「可插入施放终结技的额外回合」
     const extra6 = r.events.find((e) => e.unitId === 'ellen' && e.extraTurn === true);
     expect(extra6).toBeTruthy();
@@ -308,9 +323,9 @@ describe('艾莲 1514（4.7.53 机制重做版）', () => {
     const sum = segs.reduce((a, h) => a + h.total, 0);
     expect(F(trueHit, 'base').value).toBeCloseTo(sum);
     expect(trueHit.total).toBeCloseTo(sum * 0.24);
-    // dump 定锚（seed=1，该事件：艾莲 47829.6+26571.8×3 + 附伤 6367.8 = 133911.52 → ×24% ≈ 32138.77）
-    expect(sum).toBeCloseTo(133911.52, 1);
-    expect(trueHit.total).toBeCloseTo(32138.77, 1);
+    // dump 定锚（seed=1，4.7.54 乘区换位后该事件：艾莲 4 段 + 附伤 = 130558.94 → ×24% ≈ 31334.15）
+    expect(sum).toBeCloseTo(130558.94, 1);
+    expect(trueHit.total).toBeCloseTo(31334.15, 1);
     // 反向保证：把所有我方伤害段都算进去会明显更大
     const all = hits
       .filter((h) => h.kind !== 'trueDamage')

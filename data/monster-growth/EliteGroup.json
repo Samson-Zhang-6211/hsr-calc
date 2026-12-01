@@ -1336,6 +1336,14 @@
     "StanceRatio": 1
   },
   {
+    "EliteGroup": 192,
+    "AttackRatio": 1,
+    "DefenceRatio": 1,
+    "HPRatio": 9.2,
+    "SpeedRatio": 0.68,
+    "StanceRatio": 1
+  },
+  {
     "EliteGroup": 195,
     "AttackRatio": 0.6,
     "DefenceRatio": 1,

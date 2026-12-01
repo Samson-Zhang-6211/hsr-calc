@@ -1,7 +1,7 @@
 {
   "id": "1514",
   "type": "character",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
     "zh": "艾莲",
     "en": "Ellen"
@@ -54,17 +54,22 @@
       "1": {
         "id": 151401,
         "name": "情绪整装待发",
-        "desc": "艾莲回合开始时恢复<unbreak>#2[i]</unbreak>点【咬合力】，艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害无视目标 <unbreak>#3[i]%</unbreak>的防御力。若本次【冰海潜游式】消耗了6点【咬合力】，本次攻击结束后艾莲<u>行动提前</u><unbreak>#1[i]%</unbreak>。",
+        "desc": "艾莲回合开始时获得<unbreak>#2[i]</unbreak>点【咬合力】，艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害的冰属性<u>抗性穿透</u>提高 <unbreak>#3[i]%</unbreak>。若本次【冰海潜游式】消耗了6点【咬合力】，本次攻击结束后艾莲<u>行动提前</u><unbreak>#1[i]%</unbreak>。",
         "icon": "SkillIcon_1514_Rank1.png",
         "param_list": [
           0.25,
           4,
-          0.36
+          0.2
         ],
         "extra": {
           "10000001": {
             "name": "行动提前",
             "desc": "使目标在下次行动前的等待间隔缩短。",
+            "param": []
+          },
+          "30000005": {
+            "name": "抗性穿透",
+            "desc": "当造成伤害时，无视敌方目标的一部分对应伤害属性的抗性值。",
             "param": []
           }
         }
@@ -72,12 +77,11 @@
       "2": {
         "id": 151402,
         "name": "对镜子捏出笑脸",
-        "desc": "艾莲施放【冰海潜游式】后，【鲨牙布】立即施放一次<u>追加攻击</u>。【鲨牙布】每次施放攻击时使艾莲恢复<unbreak>#1[i]</unbreak>点能量与<unbreak>#3[i]</unbreak>点【咬合力】，并使艾莲下一次【冰海潜游式】造成的所有伤害的暴击伤害提高<unbreak>#2[i]%</unbreak>，该效果不可叠加。",
+        "desc": "艾莲施放【冰海潜游式】后，【鲨牙布】立即施放一次<u>追加攻击</u>。【鲨牙布】每次施放攻击时使艾莲额外获得<unbreak>#1[i]</unbreak>点【咬合力】，并使艾莲下一次【冰海潜游式】造成的所有伤害的暴击伤害提高<unbreak>#2[i]%</unbreak>，该效果不可叠加。",
         "icon": "SkillIcon_1514_Rank2.png",
         "param_list": [
-          5,
-          0.4,
-          1
+          1,
+          0.4
         ],
         "extra": {
           "10000004": {
@@ -98,18 +102,12 @@
       "4": {
         "id": 151404,
         "name": "总之，将爱心奉上",
-        "desc": "艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害的冰属性<u>抗性穿透</u>提高 <unbreak>#1[i]%</unbreak>。",
+        "desc": "艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害无视目标 <unbreak>#1[i]%</unbreak>的防御力。",
         "icon": "SkillIcon_1514_Rank4.png",
         "param_list": [
-          0.12
+          0.24
         ],
-        "extra": {
-          "30000005": {
-            "name": "抗性穿透",
-            "desc": "当造成伤害时，无视敌方目标的一部分对应伤害属性的抗性值。",
-            "param": []
-          }
-        }
+        "extra": {}
       },
       "5": {
         "id": 151405,
@@ -122,14 +120,13 @@
       "6": {
         "id": 151406,
         "name": "吃饱睡饱免打扰",
-        "desc": "艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害冰属性<u>抗性穿透</u>提高<unbreak>#4[i]%</unbreak>，对敌方随机单体目标造成伤害的次数增加<unbreak>#5[i]</unbreak>次。艾莲施放终结技后，获得<unbreak>#1[i]</unbreak>层【狂宴时刻】，【狂宴时刻】的持有上限为<unbreak>#2[i]</unbreak>层。持有【狂宴时刻】时，艾莲回合结束或【零号连线】结束后，立即消耗1层【狂宴时刻】，艾莲获得1个可插入施放终结技的<u>额外回合</u>，并回复<unbreak>#3[i]</unbreak>点咬合力。",
+        "desc": "艾莲施放【冰海潜游式】时，本次【冰海潜游式】造成的所有伤害冰属性<u>抗性穿透</u>提高<unbreak>#4[i]%</unbreak>。艾莲施放终结技后，获得<unbreak>#1[i]</unbreak>层【狂宴时刻】，【狂宴时刻】的持有上限为<unbreak>#2[i]</unbreak>层。持有【狂宴时刻】时，艾莲回合结束或【零号连线】结束后，立即消耗1层【狂宴时刻】，使艾莲获得1个可插入施放终结技的<u>额外回合</u>，并获得<unbreak>#3[i]</unbreak>点【咬合力】。",
         "icon": "SkillIcon_1514_Rank6.png",
         "param_list": [
           1,
-          1,
+          2,
           6,
-          0.2,
-          3
+          0.2
         ],
         "extra": {
           "10000000": {
@@ -233,7 +230,7 @@
         "id": 151402,
         "name": "暴风雪特调",
         "desc": "获得<unbreak>#3[i]</unbreak>点【咬合力】。使指定敌方单体陷入【咬痕】状态，受到的普攻伤害提高<color=#f29e38ff><unbreak>#5[i]%</unbreak></color>，随后对该目标造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，同时对相邻目标造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害。我方目标回合开始或行动时，若场上不存在陷入【咬痕】状态的敌方目标，艾莲使当前生命值最高的敌方目标陷入【咬痕】状态。",
-        "simple_desc": "<color=#f29e38ff>获得<color=#f29e38ff><unbreak>#3[i]</unbreak></color>点【咬合力】</color>。使敌方单体陷入【咬痕】状态，<color=#f29e38ff>受到的普攻伤害提高</color>。对敌方单体造成冰属性伤害，对相邻目标造成少量冰属性伤害。",
+        "simple_desc": "<color=#f29e38ff>获得<color=#f29e38ff><unbreak>#3[i]</unbreak></color>点【咬合力】</color>。使敌方单体陷入【咬痕】状态，<color=#f29e38ff>受到的普攻伤害提高</color>。对敌方单体造成大量冰属性伤害，对相邻目标造成冰属性伤害。",
         "type": "BPSkill",
         "type_name": "战技",
         "tag": "Blast",
@@ -404,8 +401,8 @@
       "151403": {
         "id": 151403,
         "name": "欢迎来到冰河纪",
-        "desc": "对敌方全体造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害。并对处于【咬痕】状态的敌方目标额外造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害。",
-        "simple_desc": "对敌方全体造成大量冰属性伤害并对处于【咬痕】状态的敌方目标额外造成大量冰属性伤害。",
+        "desc": "对敌方全体造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，并对处于【咬痕】状态的敌方目标额外造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害。",
+        "simple_desc": "对敌方全体造成大量冰属性伤害并对处于【咬痕】状态的敌方目标额外造成冰属性伤害。",
         "type": "Ultra",
         "type_name": "终结技",
         "tag": "AoEAttack",
@@ -531,8 +528,8 @@
       "151404": {
         "id": 151404,
         "name": "邦布帮帮",
-        "desc": "战斗开始时召唤【鲨牙布】，【鲨牙布】初始拥有<unbreak>#1[i]</unbreak>点速度。【鲨牙布】行动时发起<u>追加攻击</u>，对敌方单体造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害，【鲨牙布】会优先攻击陷入【咬痕】状态的目标。\\n 艾莲拥有6点【咬合力】上限，我方角色施放普攻、战技、终结技进行攻击时，使艾莲获得<unbreak>#3[i]</unbreak>点【咬合力】。\\n【冰海潜游式】无法触发【邦布帮帮】的效果获得【咬合力】。",
-        "simple_desc": "战斗开始时召唤【鲨牙布】，【鲨牙布】优先对陷入【咬痕】状态的目标发动攻击，造成大量冰属性伤害。我方角色施放<color=#f29e38ff>普攻、战技、终结技</color>进行攻击时，使艾莲<color=#f29e38ff>获得<color=#f29e38ff><unbreak>#3[i]</unbreak></color>点【咬合力】</color>。\\n【冰海潜游式】无法触发【邦布帮帮】的效果获得【咬合力】。",
+        "desc": "战斗开始时召唤【鲨牙布】，【鲨牙布】初始拥有<unbreak>#1[i]</unbreak>点速度。【鲨牙布】行动时发动<u>追加攻击</u>，对敌方单体造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害，【鲨牙布】会优先攻击陷入【咬痕】状态的目标。\\n 艾莲拥有6点【咬合力】上限，我方角色施放普攻、战技、终结技进行攻击时，使艾莲获得<unbreak>#3[i]</unbreak>点【咬合力】。\\n【冰海潜游式】无法触发【邦布帮帮】的效果获得【咬合力】。",
+        "simple_desc": "战斗开始时召唤【鲨牙布】，【鲨牙布】对陷入【咬痕】状态的目标发动<u>追加攻击</u>，造成大量冰属性伤害。我方角色施放<color=#f29e38ff>普攻、战技、终结技</color>进行攻击时，使艾莲<color=#f29e38ff>获得<color=#f29e38ff><unbreak>#3[i]</unbreak></color>点【咬合力】</color>。",
         "type": null,
         "type_name": "天赋",
         "tag": "SingleAttack",
@@ -679,8 +676,8 @@
       "151405": {
         "id": 151405,
         "name": "零号连线",
-        "desc": "队伍中包含<unbreak>耀嘉音</unbreak>时：\\n艾莲施放终结技后，解除<unbreak>耀嘉音</unbreak>的<u>控制类负面状态</u>，随后自动施放1次【冰海潜游式】，再立即触发<unbreak>耀嘉音</unbreak>的【共舞，跃动轻音】，随后使<unbreak>耀嘉音</unbreak>获得1个可插入施放终结技的<u>额外回合</u>。\\n<unbreak>耀嘉音</unbreak>施放终结技后，解除<unbreak>艾莲</unbreak>的<u>控制类负面状态</u>，随后自动施放1次【高歌，倾落华彩】，再立即触发艾莲的【利齿修剪法】，本次【利齿修剪法】使艾莲获得1点【咬合力】，该次攻击结束后，再触发1次艾莲的【冰海潜游式】。\\n由【零号连线】触发的攻击在选择主目标时，均优先选择陷入【咬痕】状态的敌方目标。\\n由【零号连线】触发的普攻均不恢复战技点，由【零号连线】触发的【冰海潜游式】均不消耗【咬合力】，并额外对随机敌方单体造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，优先选择本次【冰海潜游式】的主目标及其相邻目标，共弹射<unbreak>#2[i]</unbreak>次。",
-        "simple_desc": "队伍中包含<unbreak>耀嘉音</unbreak>时，<color=#f29e38ff>任一方施放终结技后</color>，解除对方的<u>控制类负面状态</u>，随后触发<color=#f29e38ff>多次攻击</color>。<unbreak>耀嘉音</unbreak>施放终结技后，艾莲自动施放<color=#f29e38ff>强化普攻</color>。\\n<unbreak>艾莲</unbreak>施放终结技后，<unbreak>耀嘉音</unbreak>在这些攻击结束后获得1个可插入施放终结技的<u>额外回合</u>。",
+        "desc": "队伍中包含耀嘉音时：\\n艾莲施放终结技后，解除耀嘉音的<u>控制类负面状态</u>，随后触发<u>【零号连线】</u>，自动施放1次【冰海潜游式】，再立即触发耀嘉音的【共舞，跃动轻音】，随后使耀嘉音获得1个可插入施放终结技的<u>额外回合</u>。\\n耀嘉音施放终结技后，解除艾莲的<u>控制类负面状态</u>，随后触发<u>【零号连线】</u>，自动施放1次【高歌，倾落华彩】，再立即触发艾莲的【利齿修剪法】，本次【利齿修剪法】使艾莲额外获得1点【咬合力】，该次攻击结束后，再触发1次艾莲的【冰海潜游式】。\\n由【零号连线】触发的【冰海潜游式】均不消耗【咬合力】，并额外对随机敌方单体造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，优先选择本次【冰海潜游式】的主目标及其相邻目标，共弹射<unbreak>#2[i]</unbreak>次。",
+        "simple_desc": "队伍中包含耀嘉音时，<color=#f29e38ff>任一方施放终结技后</color>，触发<color=#f29e38ff><u>【零号连线】</u></color>：施放一次强化普攻，随后对方会立即触发一次特殊普攻。\\n艾莲触发的<u>【零号连线】</u>结束后，耀嘉音获得1个<u>额外回合</u>。耀嘉音触发的<u>【零号连线】</u>结束后，艾莲获得【咬合力】并额外触发强化普攻。",
         "type": null,
         "type_name": "天赋",
         "tag": "Enhance",
@@ -703,6 +700,11 @@
           "10000011": {
             "name": "控制类负面状态",
             "desc": "冻结，纠缠，禁锢，支配，怒噪，强烈震荡，异梦，缠禁，恐惧，行动锁定，幸福傀儡，怨火灼身，麻痹。",
+            "param": []
+          },
+          "10015115": {
+            "name": "零号连线",
+            "desc": "由艾莲与耀嘉音共同发动的特殊连携效果。仅当双方处于同一战场、可正常行动时才会触发。\\n由【零号连线】触发的攻击在选择主目标时，优先选择陷入【咬痕】状态的敌方目标。\\n由【零号连线】触发的普攻不恢复战技点，其中的【冰海潜游式】不消耗【咬合力】。",
             "param": []
           }
         },
@@ -843,8 +845,8 @@
       "151407": {
         "id": 151407,
         "name": "狩猎巡游",
-        "desc": "使用秘技后进入持续<unbreak>#1[i]</unbreak>秒的【巡游】状态。【巡游】状态下会快速向前移动，在快速移动的过程中可抵挡敌人的所有攻击。【巡游】状态下施放攻击或停止移动可以提前结束持续时间，主动攻击敌人进入战斗后，使自身获得<unbreak>#2[i]</unbreak>点【咬合力】并恢复<unbreak>#3[i]</unbreak>点能量，并对敌方全体造成等同于艾莲<unbreak>#4[i]%</unbreak>攻击力的冰属性伤害。",
-        "simple_desc": "使用秘技后进入【巡游】状态快速向前移动，【巡游】状态下主动攻击敌人进入战斗后，使自身<color=#f29e38ff>获得<color=#f29e38ff><unbreak>#2[i]</unbreak></color>点【咬合力】并恢复能量</color>，并对敌方全体造成少量冰属性伤害。",
+        "desc": "使用秘技后进入持续<unbreak>#1[i]</unbreak>秒的【巡游】状态。【巡游】状态下会快速向前移动，在快速移动的过程中可抵挡敌人的所有攻击。【巡游】状态下施放攻击或停止移动可以提前结束【巡游】状态，主动攻击敌人进入战斗后，使自身获得<unbreak>#2[i]</unbreak>点【咬合力】并恢复<unbreak>#3[i]</unbreak>点能量，并对敌方全体造成等同于艾莲<unbreak>#4[i]%</unbreak>攻击力的冰属性伤害。",
+        "simple_desc": "使用秘技后进入【巡游】状态，快速向前移动。【巡游】状态下主动攻击敌人进入战斗后，使自身<color=#f29e38ff>获得【咬合力】并恢复能量</color>，并对敌方全体造成少量冰属性伤害。",
         "type": "Maze",
         "type_name": "秘技",
         "tag": "Enhance",
@@ -874,8 +876,8 @@
       "151408": {
         "id": 151408,
         "name": "冰海潜游式",
-        "desc": "消耗所有【咬合力】，使主目标陷入【咬痕】状态并对其造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，对相邻目标造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害。\\n激活条件：当【咬合力】大于等于3时激活【冰海潜游式】，消耗的【咬合力】大于3时，每额外消耗1个【咬合力】，则对随机敌方单体造成1次等同于艾莲<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>攻击力的冰属性伤害，优先选择本次【冰海潜游式】的主目标及其相邻目标。\\n此次攻击不恢复战技点。",
-        "simple_desc": "消耗所有【咬合力】，对指定敌方单体造成<color=#f29e38ff>大量冰属性伤害</color>，对相邻目标造成冰属性伤害。消耗的【咬合力】大于3时，每额外消耗1个【咬合力】，就对敌方随机单体造成1次冰属性伤害。",
+        "desc": "消耗所有【咬合力】，使主目标陷入【咬痕】状态并对其造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，对相邻目标造成等同于艾莲<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>攻击力的冰属性伤害。\\n激活条件：当【咬合力】大于等于3时激活【冰海潜游式】，消耗的【咬合力】大于3时，每额外消耗1点【咬合力】，则对敌方随机单体造成1次等同于艾莲<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>攻击力的冰属性伤害，优先选择本次【冰海潜游式】的主目标及其相邻目标。\\n此次攻击不恢复战技点。",
+        "simple_desc": "【咬合力】大于等于3时激活。消耗所有【咬合力】，使指定敌方单体陷入【咬痕】状态并对其造成<color=#f29e38ff>大量冰属性伤害</color>，对相邻目标造成冰属性伤害。基于消耗的【咬合力】点数，额外造成多次对敌方随机单体的伤害。",
         "type": "Normal",
         "type_name": "普攻",
         "tag": "Blast",
@@ -2586,12 +2588,18 @@
           ],
           "point_id": 1514101,
           "point_name": "漫游模式",
-          "point_desc": "每有1名除艾莲以外的我方目标为艾莲提供至少1个仍在生效的增益效果，艾莲的暴击伤害提高<unbreak>#1[i]%</unbreak>，最多计入2名我方目标。计入2名我方目标时，艾莲造成的伤害额外提高<unbreak>#2[i]%</unbreak>。",
+          "point_desc": "每有1名除艾莲以外的我方目标为艾莲提供至少1个仍在生效的<u>增益效果</u>，艾莲的暴击伤害提高<unbreak>#1[i]%</unbreak>，最多计入2名我方目标。计入2名我方目标时，艾莲造成的伤害额外提高<unbreak>#2[i]%</unbreak>。",
           "point_trigger_key": "PointB1",
           "point_type": 3,
           "pre_point": [],
           "status_add_list": [],
-          "extra": {}
+          "extra": {
+            "10000009": {
+              "name": "增益效果",
+              "desc": "对战斗有增益效果的所有持续状态，若无特殊说明则可以被解除。",
+              "param": []
+            }
+          }
         }
       },
       "point07": {
@@ -2632,12 +2640,18 @@
           ],
           "point_id": 1514102,
           "point_name": "潜水状态",
-          "point_desc": "战斗开始时，艾莲获得<unbreak>#1[i]</unbreak>点【咬合力】。当【咬合力】达到上限后，艾莲每额外获得 1 点【咬合力】，使艾莲行动提前 <unbreak>#2[i]%</unbreak>，该效果艾莲每回合可触发<unbreak>#3[i]</unbreak>次，艾莲自身回合结束时重置该次数。",
+          "point_desc": "战斗开始时，艾莲获得<unbreak>#1[i]</unbreak>点【咬合力】。当【咬合力】达到上限后，艾莲每额外获得 1 点【咬合力】，使艾莲<u>行动提前</u> <unbreak>#2[i]%</unbreak>，该效果艾莲每回合可触发<unbreak>#3[i]</unbreak>次，艾莲自身回合结束时重置该次数。",
           "point_trigger_key": "PointB2",
           "point_type": 3,
           "pre_point": [],
           "status_add_list": [],
-          "extra": {}
+          "extra": {
+            "10000001": {
+              "name": "行动提前",
+              "desc": "使目标在下次行动前的等待间隔缩短。",
+              "param": []
+            }
+          }
         }
       },
       "point08": {
@@ -3439,17 +3453,22 @@
       "1": {
         "id": 151401,
         "name": "Moods Packed and Ready",
-        "desc": "When Ellen's turn begins, recovers <unbreak>#2[i]</unbreak> point(s) of \"Shark's Gotta Bite.\" When Ellen uses \"Ice Sea Diving,\" all DMG dealt by this use of \"Ice Sea Diving\" to ignore <unbreak>#3[i]%</unbreak> of the target's DEF. If this use of \"Ice Sea Diving\" consumes 6 points of \"Shark's Gotta Bite,\" Ellen's <u>action advances</u> by <unbreak>#1[i]%</unbreak> after this attack ends.",
+        "desc": "When Ellen's turn begins, she gains <unbreak>#2[i]</unbreak> point(s) of \"Shark's Gotta Bite.\" When Ellen uses \"Ice Sea Diving,\" the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" increases by <unbreak>#3[i]%</unbreak>. If this use of \"Ice Sea Diving\" consumes 6 points of \"Shark's Gotta Bite,\" Ellen's <u>action advances</u> by <unbreak>#1[i]%</unbreak> after this attack ends.",
         "icon": "SkillIcon_1514_Rank1.png",
         "param_list": [
           0.25,
           4,
-          0.36
+          0.2
         ],
         "extra": {
           "10000001": {
             "name": "Action Advance",
             "desc": "Reduces the target's waiting interval before the next action.",
+            "param": []
+          },
+          "30000005": {
+            "name": "RES PEN",
+            "desc": "When dealing DMG, ignore a part of the enemy target's resistance to the corresponding damage type.",
             "param": []
           }
         }
@@ -3457,12 +3476,11 @@
       "2": {
         "id": 151402,
         "name": "Pinch a Smile at the Mirror",
-        "desc": "After Ellen uses \"Ice Sea Diving,\" \"Sharkboo\" immediately uses a <u>Follow-Up ATK</u>. When using each attack, \"Sharkboo\" regenerates <unbreak>#1[i]</unbreak> Energy and recovers <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite\" for Ellen, and increases all CRIT DMG dealt by her next \"Ice Sea Diving\" by <unbreak>#2[i]%</unbreak>. This effect does not stack.",
+        "desc": "After Ellen uses \"Ice Sea Diving,\" \"Sharkboo\" immediately uses a <u>Follow-Up ATK</u>. When using each attack, \"Sharkboo\" additionally gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite\" for Ellen, and increases all CRIT DMG dealt by her next \"Ice Sea Diving\" by <unbreak>#2[i]%</unbreak>. This effect does not stack.",
         "icon": "SkillIcon_1514_Rank2.png",
         "param_list": [
-          5,
-          0.4,
-          1
+          1,
+          0.4
         ],
         "extra": {
           "10000004": {
@@ -3483,18 +3501,12 @@
       "4": {
         "id": 151404,
         "name": "A Heart Served All the Same",
-        "desc": "When Ellen uses \"Ice Sea Diving,\" increases the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" by <unbreak>#1[i]%</unbreak>.",
+        "desc": "When Ellen uses \"Ice Sea Diving,\" all DMG dealt by this use of \"Ice Sea Diving\" ignores <unbreak>#1[i]%</unbreak> of the targets' DEF.",
         "icon": "SkillIcon_1514_Rank4.png",
         "param_list": [
-          0.12
+          0.24
         ],
-        "extra": {
-          "30000005": {
-            "name": "RES PEN",
-            "desc": "When dealing DMG, ignore a part of the enemy target's resistance to the corresponding damage type.",
-            "param": []
-          }
-        }
+        "extra": {}
       },
       "5": {
         "id": 151405,
@@ -3507,14 +3519,13 @@
       "6": {
         "id": 151406,
         "name": "Fed, Rested, and Left Alone",
-        "desc": "When Ellen uses \"Ice Sea Diving,\" all DMG dealt by this use of \"Ice Sea Diving\" has its Ice <u>RES PEN</u> increases by <unbreak>#4[i]%</unbreak>, and the number of instances of DMG dealt to random single enemy targets increases by <unbreak>#5[i]</unbreak>. After Ellen uses her Ultimate, she gains <unbreak>#1[i]</unbreak> stack(s) of \"Revelry Instant.\" The max limit of \"Revelry Instant\" stacks is <unbreak>#2[i]</unbreak>. While possessing \"Revelry Instant,\" after Ellen's turn or \"Zoned In on Zero\" ends, 1 stack of \"Revelry Instant\" is immediately consumed, and Ellen gains 1 <u>extra turn</u> during which she can use her Ultimate, and regenerates <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\"",
+        "desc": "When Ellen uses \"Ice Sea Diving,\" the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" increases by <unbreak>#4[i]%</unbreak>. After Ellen uses her Ultimate, she gains <unbreak>#1[i]</unbreak> stack(s) of \"Revelry Instant.\" The max limit of \"Revelry Instant\" stacks is <unbreak>#2[i]</unbreak>. While possessing \"Revelry Instant,\" after Ellen's turn or \"Zoned In on Zero\" ends, 1 stack of \"Revelry Instant\" is immediately consumed, granting Ellen 1 <u>extra turn</u> during which she can use her Ultimate, and she gains <unbreak>#3[i]</unbreak> point(s) of \"Shark's Gotta Bite.\"",
         "icon": "SkillIcon_1514_Rank6.png",
         "param_list": [
           1,
-          1,
+          2,
           6,
-          0.2,
-          3
+          0.2
         ],
         "extra": {
           "10000000": {
@@ -3618,7 +3629,7 @@
         "id": 151402,
         "name": "Blizzard du Jour",
         "desc": "Gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\" Inflicts the \"Bite Mark\" state on one designated enemy target, increasing the Basic ATK DMG taken by <color=#f29e38ff><unbreak>#5[i]%</unbreak></color>. Then, deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to that target, while simultaneously dealing Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to adjacent targets. At the start of an ally target's turn or when they take action, if there are no enemy targets in the \"Bite Mark\" state, Ellen causes the enemy target with the highest current HP to become afflicted with \"Bite Mark.\"",
-        "simple_desc": "<color=#f29e38ff>Gains <color=#f29e38ff><unbreak>#3[i]</unbreak></color> \"Shark's Gotta Bite.\"</color> Inflicts the \"Bite Mark\" state on one enemy, <color=#f29e38ff>increasing the Basic ATK DMG taken</color>. Deals Ice DMG to one enemy and minor Ice DMG to adjacent targets.",
+        "simple_desc": "<color=#f29e38ff>Gains <color=#f29e38ff><unbreak>#3[i]</unbreak></color> \"Shark's Gotta Bite.\"</color> Inflicts the \"Bite Mark\" state on one enemy, <color=#f29e38ff>increasing the Basic ATK DMG taken</color>. Deals massive Ice DMG to one enemy and Ice DMG to adjacent targets.",
         "type": "BPSkill",
         "type_name": "Skill",
         "tag": "Blast",
@@ -3789,8 +3800,8 @@
       "151403": {
         "id": 151403,
         "name": "Welcome to the Ice Age",
-        "desc": "Deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to all enemies. Additionally deals Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to enemy targets in the \"Bite Mark\" state.",
-        "simple_desc": "Deals massive Ice DMG to all enemies and additionally deals massive Ice DMG to enemy targets in the \"Bite Mark\" state.",
+        "desc": "Deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to all enemies, and additionally deals Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to enemy targets in the \"Bite Mark\" state.",
+        "simple_desc": "Deals massive Ice DMG to all enemies and additionally deals Ice DMG to enemy targets in the \"Bite Mark\" state.",
         "type": "Ultra",
         "type_name": "Ultimate",
         "tag": "AoEAttack",
@@ -4088,6 +4099,11 @@
           "10000011": {
             "name": "Crowd Control debuff",
             "desc": "Freeze, Entanglement, Imprisonment, Dominance, Outrage, Strong Reverberation, Alien Dream, Snarelock, Terrified, Action Lock, Happiness Puppet, Grudge Ablaze, Paralysis.",
+            "param": []
+          },
+          "10015115": {
+            "name": null,
+            "desc": null,
             "param": []
           }
         },
@@ -5971,12 +5987,18 @@
           ],
           "point_id": 1514101,
           "point_name": "Roaming Mode",
-          "point_desc": "For every ally target other than Ellen that provides Ellen with at least 1 active buff, Ellen's CRIT DMG increases by <unbreak>#1[i]%</unbreak>, up to a max of 2 ally targets taken into account. When 2 ally targets are taken into account, DMG dealt by Ellen additionally increases by <unbreak>#2[i]%</unbreak>.",
+          "point_desc": "For every ally target other than Ellen that provides Ellen with at least 1 active <u>buff</u>, Ellen's CRIT DMG increases by <unbreak>#1[i]%</unbreak>, up to a max of 2 ally targets taken into account. When 2 ally targets are taken into account, DMG dealt by Ellen additionally increases by <unbreak>#2[i]%</unbreak>.",
           "point_trigger_key": "PointB1",
           "point_type": 3,
           "pre_point": [],
           "status_add_list": [],
-          "extra": {}
+          "extra": {
+            "10000009": {
+              "name": "Buff",
+              "desc": "All status effects that provide beneficial combat buffs, can be dispelled unless stated otherwise.",
+              "param": []
+            }
+          }
         }
       },
       "point07": {
@@ -6017,12 +6039,18 @@
           ],
           "point_id": 1514102,
           "point_name": "Diving Status",
-          "point_desc": "At the start of the battle, Ellen gains <unbreak>#1[i]</unbreak> point(s) of \"Shark's Gotta Bite.\" After \"Shark's Gotta Bite\" reaches its max limit, every 1 excess point of \"Shark's Gotta Bite\" Ellen gains advances her action by <unbreak>#2[i]%</unbreak>. This effect can trigger <unbreak>#3[i]</unbreak> time(s) per Ellen's turn, and this trigger count resets when Ellen's turn ends.",
+          "point_desc": "At the start of the battle, Ellen gains <unbreak>#1[i]</unbreak> point(s) of \"Shark's Gotta Bite.\" After \"Shark's Gotta Bite\" reaches its max limit, every 1 excess point of \"Shark's Gotta Bite\" Ellen gains <u>advances her action</u> by <unbreak>#2[i]%</unbreak>. This effect can trigger <unbreak>#3[i]</unbreak> time(s) per Ellen's turn, and this trigger count resets when Ellen's turn ends.",
           "point_trigger_key": "PointB2",
           "point_type": 3,
           "pre_point": [],
           "status_add_list": [],
-          "extra": {}
+          "extra": {
+            "10000001": {
+              "name": "Action Advance",
+              "desc": "Reduces the target's waiting interval before the next action.",
+              "param": []
+            }
+          }
         }
       },
       "point08": {

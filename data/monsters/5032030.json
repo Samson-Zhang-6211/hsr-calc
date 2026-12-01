@@ -1,9 +1,9 @@
 {
   "id": "5032030",
   "type": "monster",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
-    "zh": "部位右",
+    "zh": "命运的大手",
     "en": "Giant Hand of Destiny"
   },
   "meta": {
@@ -16,8 +16,8 @@
   },
   "zh": {
     "id": 5032030,
-    "name": "部位右",
-    "desc": "...",
+    "name": "命运的大手",
+    "desc": "凭借双手，人类挣扎、掠夺、创造、破坏，他们还妄想用它扼住命运的咽喉。巧了，命运也这么想。",
     "monster_camp_id": null,
     "attack_base": 18,
     "critical_damage_base": 0.2,
@@ -165,7 +165,7 @@
   "en": {
     "id": 5032030,
     "name": "Giant Hand of Destiny",
-    "desc": "...",
+    "desc": "With their own two hands, humans struggle, plunder, create, and destroy. They even harbor the delusion of using them to take destiny by the throat. As it happens, destiny has the exact same idea.",
     "monster_camp_id": null,
     "attack_base": 18,
     "critical_damage_base": 0.2,

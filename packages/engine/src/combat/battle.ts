@@ -3291,23 +3291,25 @@ const TRACE = {
     p06CritDmg: 0.64,
     p06MaxCount: 2,
     p06DmgBonus: 0.48,
-    /** E1（4.7.53 重写，params `[0.25,4,0.36]`）：艾莲回合开始回 4 点咬合力；
-     *  冰海潜游式**无条件**无视 36% 防御；本次**消耗 6 点** → 攻击结束后行动提前 25% */
-    e1DefIgnore: 0.36,
+    /** E1（4.7.54，params `[0.25,4,0.2]`）：艾莲回合开始**获得** 4 点咬合力；
+     *  冰海潜游式**无条件**冰属性抗穿 +20%（4.7.53 的「无视 36% 防御」已改回抗穿）；
+     *  本次**消耗 6 点** → 攻击结束后行动提前 25% */
+    e1ResPen: 0.2,
     e1Advance: 0.25,
     e1TurnStartBite: 4,
-    /** E2（4.7.53 重写，params `[5,0.4,1]`）：冰海潜游式后鲨牙布**立即追加攻击**；
-     *  鲨牙布每次攻击 → 回 5 能 + 1 咬合力 + 下一次冰海潜游式暴伤 +40%（不可叠加） */
-    e2Energy: 5,
+    /** E2（4.7.54，params `[1,0.4]`）：冰海潜游式后鲨牙布**立即追加攻击**；
+     *  鲨牙布每次攻击 → **额外 +1 咬合力** + 下一次冰海潜游式暴伤 +40%（不可叠加）。
+     *  4.7.54 删除「恢复 5 点能量」整句 → 不再回能 */
     e2Bite: 1,
     e2CritDmg: 0.4,
-    /** E4（4.7.53 重写，params `[0.12]`）：冰海潜游式**固定**冰属性抗穿 12%（与消耗量解耦） */
-    e4ResPen: 0.12,
-    /** E6（4.7.53 上限 2→1，params `[1,1,6,0.2,3]`）：冰海潜游式冰抗穿 +20%、随机单体段 +3；
-     *  终结技 +1 层狂宴时刻（**上限 1 层**）；回合结束/零号连线结束消耗 1 层 → 额外回合 + 回 6 咬合力 */
+    /** E4（4.7.54，params `[0.24]`）：冰海潜游式**固定无视目标 24% 防御力**（原冰抗穿 12% 已废） */
+    e4DefIgnore: 0.24,
+    /** E6（4.7.54，params `[1,2,6,0.2]`）：冰海潜游式冰抗穿 +20%；
+     *  终结技 +1 层狂宴时刻（**上限 2 层**，2026-12-01 用户裁定：允许连开两次终结技屯到 2）；
+     *  回合结束/零号连线结束消耗 1 层 → 可插终结技的额外回合 + 回 6 咬合力。
+     *  4.7.54 删除「对敌方随机单体造成伤害次数 +3」→ `e6ExtraHits` 已移除 */
     e6ResPen: 0.2,
-    e6ExtraHits: 3,
-    e6FeastCap: 1,
+    e6FeastCap: 2,
     e6BiteBack: 6,
     /** 秘技151407（参数实读 [20,3,10,0.5]，取后三项） */
     techBite: 3,
@@ -33060,9 +33062,10 @@ const STAGE_NS_ULT_LAUGH = 5;
   }
   /**
    * 【冰海潜游式】（151408，等级=普攻）：主 560% / 相邻 336%；消耗全部咬合力，
-   * 每多消耗 1 点（>3）追加 1 段 280% 随机单体（优先主目标与相邻）；E6 固定 +3 段。
+   * 每多消耗 1 点（>3）追加 1 段 280% 随机单体（优先主目标与相邻）。
+   * 4.7.54：E6 的「随机单体 +3 段」已删除 → 段数只剩「(消耗−3) + 151405 弹射」。
    * consume=false 为【零号连线】触发版：0 消耗、不吃 E1 的「消耗 6 点→行动提前」，
-   * 但 4.7.53 起 E1 无视防御与 E4 抗穿**无条件生效**；并额外按 151405 弹射 (#1=200% × #2=3 次)。
+   * 但 E1/E4/E6 的乘区**无条件生效**；并额外按 151405 弹射 (#1=200% × #2=3 次)。
    */
   function ellenDive(
     consume: boolean,
@@ -33082,11 +33085,10 @@ const STAGE_NS_ULT_LAUGH = 5;
     const adj = resolveAdjacent(main).filter((t) => alive.includes(t));
     const stance = SKILL_TABLES['151408']?.stance ?? [60, 0, 30];
     const critExtra = ellenNextDiveCritDmg;
+    // 4.7.54 乘区换位：E1 冰抗穿 20% + E6 冰抗穿 20% 相加；E4 改为无视 24% 防御
     let resPen = eid >= 6 ? TRACE.ellen.e6ResPen : 0;
-    // E4（4.7.53）：固定 12% 冰抗穿，与消耗量无关
-    if (eid >= 4) resPen += TRACE.ellen.e4ResPen;
-    // E1（4.7.53）：无条件无视 36% 防御（旧口径的 spent>=6 门槛只留「行动提前」）
-    const defIgnore = eid >= 1 ? TRACE.ellen.e1DefIgnore : 0;
+    if (eid >= 1) resPen += TRACE.ellen.e1ResPen;
+    const defIgnore = eid >= 4 ? TRACE.ellen.e4DefIgnore : 0;
     ellenNextDiveCritDmg = 0;
     const skillCode = opts?.skillCode ?? 'ellen.dive';
     const base = {
@@ -33106,8 +33108,8 @@ const STAGE_NS_ULT_LAUGH = 5;
     for (const t of adj) {
       seqs.push(...dealAttack({ ...base, skillCode, multiplier: p[1], stance: stance[2], target: t }));
     }
-    const extraHits =
-      Math.max(0, spent - TRACE.ellen.diveExtraBase) + (eid >= 6 ? TRACE.ellen.e6ExtraHits : 0);
+    // 4.7.54：E6「随机单体 +3 段」已删 → 额外段只剩「每多消耗 1 点」的常规段
+    const extraHits = Math.max(0, spent - TRACE.ellen.diveExtraBase);
     const pool = [main, ...adj].filter((t) => monsters[t].hp > 0);
     for (let i = 0; i < extraHits && pool.length > 0; i += 1) {
       const t = pool[Math.min(pool.length - 1, Math.floor(rand01() * pool.length))];
@@ -33197,9 +33199,9 @@ const STAGE_NS_ULT_LAUGH = 5;
     // 行迹 point08【用餐礼仪】：鲨牙布攻击后艾莲 +1 咬合力（每次鲨牙布行动最多 1 次）
     ellenGainBite(TRACE.ellen.p08BitePerShark, notes);
     notes.push('ellenP08');
-    // E2（4.7.53）：每次鲨牙布攻击 → 艾莲回 5 能 + 1 咬合力 + 下一次【冰海潜游式】暴伤 +40%（不可叠加）
+    // E2（4.7.54）：每次鲨牙布攻击 → 艾莲**额外** +1 咬合力 + 下一次【冰海潜游式】暴伤 +40%（不可叠加）。
+    // 「恢复 5 点能量」整句已删除（2026-12-01 数据）→ 不再 gainEnergy
     if (eid >= 2) {
-      gainEnergy('ellen', TRACE.ellen.e2Energy);
       ellenGainBite(TRACE.ellen.e2Bite, notes);
       ellenNextDiveCritDmg = TRACE.ellen.e2CritDmg;
       notes.push('ellenE2Follow');

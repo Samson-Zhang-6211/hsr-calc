@@ -1,7 +1,7 @@
 {
   "id": "1511",
   "type": "character",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
     "zh": "星神★阿哈",
     "en": "Aeon ★ Aha"
@@ -8055,7 +8055,7 @@
     "memosprite": {},
     "unique": {
       "151104": {
-        "tag": "Support",
+        "tag": "Assist",
         "name": "Aha Instant Incoming",
         "desc": "Effect obtained after acquiring Aeon ★ Aha or when Aeon ★ Aha is in the current team: In combat, Aeon ★ Aha will personally lead the \"Aha Instant\" and can fast-forward the Elation Skill being used. The base SPD of \"Aha Instant\" increases from <unbreak>80</unbreak> to Aeon ★ Aha's base SPD.",
         "param": [

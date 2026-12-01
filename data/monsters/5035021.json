@@ -1,9 +1,9 @@
 {
   "id": "5035021",
   "type": "monster",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
-    "zh": "二相乐园BOSS",
+    "zh": "「哲学的胎儿」疯狂",
     "en": "\"Embryo of Philosophy\" Madness"
   },
   "meta": {
@@ -16,8 +16,8 @@
   },
   "zh": {
     "id": 5035021,
-    "name": "二相乐园BOSS",
-    "desc": "...",
+    "name": "「哲学的胎儿」疯狂",
+    "desc": "新的萌芽 / 在旧日腐泥中开化 / 宇宙！宇宙碎成了万花筒！ / 它锋利的渣落进「我」的眼 / 每一片都唤作「疯狂」？",
     "monster_camp_id": 19,
     "attack_base": 18,
     "critical_damage_base": 0.2,
@@ -69,7 +69,7 @@
         "skill_list": [
           {
             "id": 503502101,
-            "skill_name": "技能1",
+            "skill_name": "乐园坠落的嗤笑",
             "skill_desc": "获得<u>疯狂点</u>，随后对我方全体造成量子属性伤害，若自身已进入【无常之力】状态，则使该技能造成的伤害提高。",
             "damage_type": "Quantum",
             "sp_hit_base": 10,
@@ -88,8 +88,8 @@
           },
           {
             "id": 503502102,
-            "skill_name": "技能2",
-            "skill_desc": "获得大量<u>疯狂点</u>，随后使自身进入【无常之力】状态，若自身已进入【无常之力】状态，则使自身进入【混沌狂乱】状态，并在下次行动时施放【技能3】。",
+            "skill_name": "为死而生的啼哭",
+            "skill_desc": "获得大量<u>疯狂点</u>，随后使自身进入【无常之力】状态，若自身已进入【无常之力】状态，则使自身进入【混沌狂乱】状态，并在下次行动时施放【谵妄痴愚，寰宇笑剧】。",
             "damage_type": "",
             "sp_hit_base": "",
             "extra": {
@@ -107,7 +107,7 @@
           },
           {
             "id": 503502103,
-            "skill_name": "技能3",
+            "skill_name": "谵妄痴愚，寰宇笑剧",
             "skill_desc": "获得<u>疯狂点</u>，随后对我方全体造成大量量子属性伤害，并使我方全体能量减少。",
             "damage_type": "Quantum",
             "sp_hit_base": "",
@@ -126,7 +126,7 @@
           },
           {
             "id": 503502104,
-            "skill_name": "技能4",
+            "skill_name": "衡量欢笑的准绳",
             "skill_desc": "当<u>疯狂点</u>的数量超过我方的<u>笑点</u>数量时，自身行动提前，并进入【<u>疯狂</u>】状态。当我方的<u>笑点</u>数量超过<u>疯狂点</u>的数量时，我方全体行动提前，并进入【<u>欢笑</u>】状态。",
             "damage_type": "",
             "sp_hit_base": "",
@@ -155,8 +155,8 @@
           },
           {
             "id": 503502105,
-            "skill_name": "技能5",
-            "skill_desc": "每损失一定比例的生命值后，立即施放【技能2】，若自身已进入【混沌狂乱】状态，则立即施放【技能3】。",
+            "skill_name": "无故喧嚣的本能",
+            "skill_desc": "每损失一定比例的生命值后，立即施放【为死而生的啼哭】，若自身已进入【混沌狂乱】状态，则立即施放【谵妄痴愚，寰宇笑剧】。",
             "damage_type": "",
             "sp_hit_base": "",
             "extra": {}
@@ -200,7 +200,7 @@
         "skill_list": [
           {
             "id": 503502101,
-            "skill_name": "技能1",
+            "skill_name": "乐园坠落的嗤笑",
             "skill_desc": "获得<u>疯狂点</u>，随后对我方全体造成量子属性伤害，若自身已进入【无常之力】状态，则使该技能造成的伤害提高。",
             "damage_type": "Quantum",
             "sp_hit_base": 10,
@@ -219,8 +219,8 @@
           },
           {
             "id": 503502102,
-            "skill_name": "技能2",
-            "skill_desc": "获得大量<u>疯狂点</u>，随后使自身进入【无常之力】状态，若自身已进入【无常之力】状态，则使自身进入【混沌狂乱】状态，并在下次行动时施放【技能3】。",
+            "skill_name": "为死而生的啼哭",
+            "skill_desc": "获得大量<u>疯狂点</u>，随后使自身进入【无常之力】状态，若自身已进入【无常之力】状态，则使自身进入【混沌狂乱】状态，并在下次行动时施放【谵妄痴愚，寰宇笑剧】。",
             "damage_type": "",
             "sp_hit_base": "",
             "extra": {
@@ -238,7 +238,7 @@
           },
           {
             "id": 503502103,
-            "skill_name": "技能3",
+            "skill_name": "谵妄痴愚，寰宇笑剧",
             "skill_desc": "获得<u>疯狂点</u>，随后对我方全体造成大量量子属性伤害，并使我方全体能量减少。",
             "damage_type": "Quantum",
             "sp_hit_base": "",
@@ -257,7 +257,7 @@
           },
           {
             "id": 503502104,
-            "skill_name": "技能4",
+            "skill_name": "衡量欢笑的准绳",
             "skill_desc": "当<u>疯狂点</u>的数量超过我方的<u>笑点</u>数量时，自身行动提前，并进入【<u>疯狂</u>】状态。当我方的<u>笑点</u>数量超过<u>疯狂点</u>的数量时，我方全体行动提前，并进入【<u>欢笑</u>】状态。",
             "damage_type": "",
             "sp_hit_base": "",
@@ -286,8 +286,8 @@
           },
           {
             "id": 503502105,
-            "skill_name": "技能5",
-            "skill_desc": "每损失一定比例的生命值后，立即施放【技能2】，若自身已进入【混沌狂乱】状态，则立即施放【技能3】。",
+            "skill_name": "无故喧嚣的本能",
+            "skill_desc": "每损失一定比例的生命值后，立即施放【为死而生的啼哭】，若自身已进入【混沌狂乱】状态，则立即施放【谵妄痴愚，寰宇笑剧】。",
             "damage_type": "",
             "sp_hit_base": "",
             "extra": {}
@@ -335,7 +335,7 @@
   "en": {
     "id": 5035021,
     "name": "\"Embryo of Philosophy\" Madness",
-    "desc": "...",
+    "desc": "A new sprout / blooms in the rotting mud of the past / The universe! The universe shattered into a kaleidoscope! / Its sharp shards fall into \"my\" eyes / Is every piece called \"madness\"?",
     "monster_camp_id": 19,
     "attack_base": 18,
     "critical_damage_base": 0.2,

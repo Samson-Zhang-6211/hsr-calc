@@ -24,7 +24,7 @@ in order. No backend, no account, no telemetry: builds and battle logs live in y
 - **Bilingual UI** — Chinese / English, key-symmetric at the type level.
 
 Coverage: **101 characters · 666 enemies · 174 light cones · 64 relic sets · 5 stage packs**,
-game data pinned to **4.7.53**.
+game data pinned to **4.7.54**.
 
 ## Quick start
 

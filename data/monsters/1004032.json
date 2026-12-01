@@ -1,7 +1,7 @@
 {
   "id": "1004032",
   "type": "monster",
-  "version": "4.7.53",
+  "version": "4.7.54",
   "name": {
     "zh": "布洛妮娅（幻象）",
     "en": "Bronya (Illusion)"
@@ -302,7 +302,7 @@
           {
             "id": 100403208,
             "skill_name": "Tacit Teamwork",
-            "skill_desc": "Gepard and Bronya take turns switching between the Main Attacker and Support state. When in the Main Attacker state, their Toughness Protection is removed and they take normal actions. When in Support state, their SPD is reduced, they gain Toughness Protection, and they can only use Coordinated Reinforcement and Combat Redeployment.",
+            "skill_desc": "Gepard and Bronya take turns switching between the Main Attacker and Assist state. When in the Main Attacker state, their Toughness Protection is removed and they take normal actions. When in Assist state, their SPD is reduced, they gain Toughness Protection, and they can only use Coordinated Reinforcement and Combat Redeployment.",
             "damage_type": "Wind",
             "sp_hit_base": 15,
             "extra": {}
