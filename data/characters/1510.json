@@ -1,7 +1,7 @@
 {
   "id": "1510",
   "type": "character",
-  "version": "4.7.54",
+  "version": "4.8.51",
   "name": {
     "zh": "姬子•启行",
     "en": "Himeko • Nova"
@@ -81,7 +81,7 @@
         "extra": {
           "10000031": {
             "name": "开拓同行",
-            "desc": "开拓者、姬子、姬子•启行、三月七、长夜月、丹恒、丹恒•饮月、丹恒•腾荒、瓦尔特、星期日。",
+            "desc": "开拓者、姬子、姬子•启行、三月七、长夜月、丹恒、丹恒•饮月、丹恒•腾荒、瓦尔特、星期日、失乡客。",
             "param": []
           },
           "10000032": {
@@ -1264,7 +1264,7 @@
         "name": "开拓，与你同行",
         "desc": "对敌方全体造成等同于姬子•启行<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的火属性伤害，额外造成<unbreak>#2[i]</unbreak>次伤害，每次伤害对敌方随机单体造成等同于姬子•启行<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>攻击力的火属性伤害。姬子•启行使用时，对敌方全体造成等同于姬子•启行<color=#f29e38ff><unbreak>#4[i]%</unbreak></color>攻击力的火属性伤害，额外造成<unbreak>#5[i]</unbreak>次伤害，每次伤害对敌方随机单体造成等同于姬子•启行<color=#f29e38ff><unbreak>#6[i]%</unbreak></color>攻击力的火属性伤害。\\n若使用者为姬子•启行外的<u>开拓同行</u>角色，则根据使用者的不同，姬子•启行额外获得<color=#DE7A66><u><unbreak><icon SpriteName=AvatarHimekoNova id=0 width=1 height=1>特</unbreak>殊效果</u></color>的其中1种。\\n所有<color=#DE7A66><u><unbreak><icon SpriteName=AvatarHimekoNova id=1 width=1 height=1>特</unbreak>殊效果</u></color>发动的额外<u>助战技</u>单场战斗中最多发动<unbreak>#8[i]</unbreak>次，姬子•启行施放终结技后刷新发动次数。",
         "simple_desc": "对敌方全体造成少量火属性伤害，对随机<color=#f29e38ff><unbreak>#2[i]</unbreak></color>个敌方单体造成少量火属性伤害。姬子•启行使用时，对敌方全体造成少量火属性伤害，对随机<color=#f29e38ff><unbreak>#5[i]</unbreak></color>个敌方单体造成少量火属性伤害。若使用者为姬子•启行外<u>开拓同行</u>角色，姬子•启行会获得<color=#DE7A66><u><unbreak><icon SpriteName=AvatarHimekoNova id=0 width=1 height=1>特</unbreak>殊效果</u></color>的其中1种。",
-        "type": "Assist",
+        "type": "_Count",
         "type_name": "助战技",
         "tag": "AoEAttack",
         "sp_base": 18,
@@ -1280,7 +1280,7 @@
         "extra": {
           "10000031": {
             "name": "开拓同行",
-            "desc": "开拓者、姬子、姬子•启行、三月七、长夜月、丹恒、丹恒•饮月、丹恒•腾荒、瓦尔特、星期日。",
+            "desc": "开拓者、姬子、姬子•启行、三月七、长夜月、丹恒、丹恒•饮月、丹恒•腾荒、瓦尔特、星期日、失乡客。",
             "param": []
           },
           "10000032": {
@@ -1492,7 +1492,7 @@
         "name": "同行协议：裁决",
         "desc": "进入【同行协议：裁决】状态。姬子•启行造成的伤害提高<color=#f29e38ff><unbreak>#8[i]%</unbreak></color>，造成的终结技伤害额外提高<color=#f29e38ff><unbreak>#10[i]%</unbreak></color>。姬子•启行的队友主动施放<unbreak>#9[i]</unbreak>次终结技后，姬子•启行立即对敌方发动1次无消耗的<u>助战技</u>。",
         "simple_desc": "进入【同行协议：裁决】状态。姬子•启行造成的伤害提高，造成的终结技伤害额外提高。姬子•启行的队友主动施放<color=#f29e38ff><unbreak>#9[i]</unbreak></color>次终结技后，姬子•启行立即对敌方发动1次<u>助战技</u>。",
-        "type": "Assist",
+        "type": "_Count",
         "type_name": "助战技",
         "tag": "AoEAttack",
         "sp_base": 18,
@@ -1745,7 +1745,7 @@
         "name": "同行协议：歼破",
         "desc": "进入【同行协议：歼破】状态。我方全体暴击伤害提高<color=#f29e38ff><unbreak>#8[i]%</unbreak></color>，战技造成的暴击伤害额外提高<color=#f29e38ff><unbreak>#10[i]%</unbreak></color>。我方每击中1名敌方目标均可获得1点充能，当充能到达<unbreak>#9[i]</unbreak>点后消耗所有充能，姬子•启行立即对敌方发动1次无消耗的<u>助战技</u>。本次<u>助战技</u>无法获得充能。",
         "simple_desc": "进入【同行协议：歼破】状态。我方全体暴击伤害提高，战技造成的暴击伤害额外提高。我方每击中1名敌方目标均可获得1点充能，当充能到达<color=#f29e38ff><unbreak>#9[i]</unbreak></color>点后，消耗所有充能，姬子•启行立即对敌方发动1次<u>助战技</u>。",
-        "type": "Assist",
+        "type": "_Count",
         "type_name": "助战技",
         "tag": "AoEAttack",
         "sp_base": 18,
@@ -3476,7 +3476,7 @@
             },
             "10000031": {
               "name": "开拓同行",
-              "desc": "开拓者、姬子、姬子•启行、三月七、长夜月、丹恒、丹恒•饮月、丹恒•腾荒、瓦尔特、星期日。",
+              "desc": "开拓者、姬子、姬子•启行、三月七、长夜月、丹恒、丹恒•饮月、丹恒•腾荒、瓦尔特、星期日、失乡客。",
               "param": []
             },
             "10000032": {
@@ -4231,6 +4231,45 @@
         "team_id": 1,
         "position": 1,
         "member_list": [
+          1602,
+          1512,
+          1409
+        ],
+        "backup_list1": [],
+        "backup_list2": [
+          1507,
+          1403,
+          1415,
+          1306,
+          1313,
+          1309,
+          8007
+        ],
+        "backup_list3": [
+          1414,
+          1503,
+          1217,
+          1222,
+          1304,
+          1208,
+          1203,
+          1301
+        ],
+        "backup_group_list1": [
+          104
+        ],
+        "backup_group_list2": [
+          104
+        ],
+        "backup_group_list3": [
+          101
+        ]
+      },
+      {
+        "avatar_id": 1510,
+        "team_id": 2,
+        "position": 1,
+        "member_list": [
           1507,
           1306,
           1414
@@ -4270,7 +4309,7 @@
       },
       {
         "avatar_id": 1510,
-        "team_id": 2,
+        "team_id": 3,
         "position": 1,
         "member_list": [
           1313,
@@ -4368,7 +4407,7 @@
         "extra": {
           "10000031": {
             "name": "Trailblaze Companions",
-            "desc": "Trailblazer, Himeko, Himeko • Nova, March 7th, Evernight, Dan Heng, Dan Heng • Imbibitor Lunae, Dan Heng • Permansor Terrae, Welt, Sunday.",
+            "desc": "Trailblazer, Himeko, Himeko • Nova, March 7th, Evernight, Dan Heng, Dan Heng • Imbibitor Lunae, Dan Heng • Permansor Terrae, Welt, Sunday, Hearthlorn.",
             "param": []
           },
           "10000032": {
@@ -5551,7 +5590,7 @@
         "name": "Trailblaze, By Your Side",
         "desc": "Deals Fire DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Himeko • Nova's ATK to all enemies, and additionally deals <unbreak>#2[i]</unbreak> instances of DMG, with each instance dealing Fire DMG equal to <color=#f29e38ff><unbreak>#3[i]%</unbreak></color> of Himeko • Nova's ATK to one random enemy. When used by Himeko • Nova, deals Fire DMG equal to <color=#f29e38ff><unbreak>#4[i]%</unbreak></color> of Himeko • Nova's ATK to all enemies, and additionally deals <unbreak>#5[i]</unbreak> instances of DMG, with each instance dealing Fire DMG equal to <color=#f29e38ff><unbreak>#6[i]%</unbreak></color> of Himeko • Nova's ATK to one random enemy.\\nIf the user is a <u>Trailblaze Companions</u> character other than Himeko • Nova, then depending on the user, Himeko • Nova additionally gains 1 of the <color=#DE7A66><u><unbreak><icon SpriteName=AvatarHimekoNova id=0 width=1 height=1>Special</unbreak> Effects</u></color>.\\nThe extra <u>Assist Skill</u> via all <color=#DE7A66><u><unbreak><icon SpriteName=AvatarHimekoNova id=1 width=1 height=1>Special</unbreak> Effects</u></color> can be launched up to <unbreak>#8[i]</unbreak> time(s) per battle, and this count is reset after Himeko • Nova uses her Ultimate.",
         "simple_desc": "Deals minor Fire DMG to all enemies, and minor Fire DMG to <color=#f29e38ff><unbreak>#2[i]</unbreak></color> random enemies. When used by Himeko • Nova, deals minor Fire DMG to all enemies, and minor Fire DMG to <color=#f29e38ff><unbreak>#5[i]</unbreak></color> random enemies. If used by a <u>Trailblaze Companions</u> character other than Himeko • Nova, she will gain 1 of the <color=#DE7A66><u><unbreak><icon SpriteName=AvatarHimekoNova id=0 width=1 height=1>Special</unbreak> Effects</u></color>.",
-        "type": "Assist",
+        "type": "_Count",
         "type_name": "Assist Skill",
         "tag": "AoEAttack",
         "sp_base": 18,
@@ -5567,7 +5606,7 @@
         "extra": {
           "10000031": {
             "name": "Trailblaze Companions",
-            "desc": "Trailblazer, Himeko, Himeko • Nova, March 7th, Evernight, Dan Heng, Dan Heng • Imbibitor Lunae, Dan Heng • Permansor Terrae, Welt, Sunday.",
+            "desc": "Trailblazer, Himeko, Himeko • Nova, March 7th, Evernight, Dan Heng, Dan Heng • Imbibitor Lunae, Dan Heng • Permansor Terrae, Welt, Sunday, Hearthlorn.",
             "param": []
           },
           "10000032": {
@@ -5779,7 +5818,7 @@
         "name": "Companion Protocol: Verdict",
         "desc": "Enters the \"Companion Protocol: Verdict\" state. Increases DMG dealt by Himeko • Nova by <color=#f29e38ff><unbreak>#8[i]%</unbreak></color>, and additionally increases her Ultimate DMG dealt by <color=#f29e38ff><unbreak>#10[i]%</unbreak></color>. After Himeko • Nova's teammates actively use their Ultimate <unbreak>#9[i]</unbreak> time(s), Himeko • Nova immediately launches 1 <u>Assist Skill</u> against enemies at no cost.",
         "simple_desc": "Enters the \"Companion Protocol: Verdict\" state. Increases DMG dealt by Himeko • Nova, and additionally increases her Ultimate DMG dealt. After Himeko • Nova's teammates actively use their Ultimate <color=#f29e38ff><unbreak>#9[i]</unbreak></color> time(s), Himeko • Nova immediately launches 1 <u>Assist Skill</u> against enemies.",
-        "type": "Assist",
+        "type": "_Count",
         "type_name": "Assist Skill",
         "tag": "AoEAttack",
         "sp_base": 18,
@@ -6032,7 +6071,7 @@
         "name": "Companion Protocol: Decimation",
         "desc": "Enters the \"Companion Protocol: Decimation\" state. Increases all allies' CRIT DMG by <color=#f29e38ff><unbreak>#8[i]%</unbreak></color>, and additionally increases the CRIT DMG dealt by Skill by <color=#f29e38ff><unbreak>#10[i]%</unbreak></color>. For every 1 enemy target hit by allies, gains 1 Charge. When Charge reaches <unbreak>#9[i]</unbreak>, consumes all Charge, and Himeko • Nova immediately launches 1 <u>Assist Skill</u> against enemies at no cost. This instance of <u>Assist Skill</u> cannot grant Charge.",
         "simple_desc": "Enters the \"Companion Protocol: Decimation\" state. Increases all allies' CRIT DMG, and additionally increases CRIT DMG dealt by Skill. For every 1 enemy target hit by allies, gains 1 Charge. When Charge reaches <color=#f29e38ff><unbreak>#9[i]</unbreak></color>, consumes all Charge, and Himeko • Nova immediately launches 1 <u>Assist Skill</u> against enemies.",
-        "type": "Assist",
+        "type": "_Count",
         "type_name": "Assist Skill",
         "tag": "AoEAttack",
         "sp_base": 18,
@@ -7763,7 +7802,7 @@
             },
             "10000031": {
               "name": "Trailblaze Companions",
-              "desc": "Trailblazer, Himeko, Himeko • Nova, March 7th, Evernight, Dan Heng, Dan Heng • Imbibitor Lunae, Dan Heng • Permansor Terrae, Welt, Sunday.",
+              "desc": "Trailblazer, Himeko, Himeko • Nova, March 7th, Evernight, Dan Heng, Dan Heng • Imbibitor Lunae, Dan Heng • Permansor Terrae, Welt, Sunday, Hearthlorn.",
               "param": []
             },
             "10000032": {
@@ -8518,6 +8557,45 @@
         "team_id": 1,
         "position": 1,
         "member_list": [
+          1602,
+          1512,
+          1409
+        ],
+        "backup_list1": [],
+        "backup_list2": [
+          1507,
+          1403,
+          1415,
+          1306,
+          1313,
+          1309,
+          8007
+        ],
+        "backup_list3": [
+          1414,
+          1503,
+          1217,
+          1222,
+          1304,
+          1208,
+          1203,
+          1301
+        ],
+        "backup_group_list1": [
+          104
+        ],
+        "backup_group_list2": [
+          104
+        ],
+        "backup_group_list3": [
+          101
+        ]
+      },
+      {
+        "avatar_id": 1510,
+        "team_id": 2,
+        "position": 1,
+        "member_list": [
           1507,
           1306,
           1414
@@ -8557,7 +8635,7 @@
       },
       {
         "avatar_id": 1510,
-        "team_id": 2,
+        "team_id": 3,
         "position": 1,
         "member_list": [
           1313,

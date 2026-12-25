@@ -1,7 +1,7 @@
 {
   "id": "5035012",
   "type": "monster",
-  "version": "4.7.54",
+  "version": "4.8.51",
   "name": {
     "zh": "贪欢的神颅",
     "en": "Divine Skull of Indulgence"
@@ -719,7 +719,7 @@
           {
             "id": 503501210,
             "skill_name": "Ravenous Primal Desire",
-            "skill_desc": "Upon taking killing blow for the first time in the second phase, modifies Max HP to a certain percentage of its original value and restores HP in full. Afterward, converts a certain percentage of DMG taken into \"Inglutition\" (overflow DMG is not calculated). If this unit's Maximum Restorable HP is higher than a certain percentage, this unit will not be defeated and will restore HP in full upon taking thee killing blow. Each time this effect is triggered, advances \"Instant of Indulgence's\" action.",
+            "skill_desc": "Upon taking killing blow for the first time in the second phase, modifies Max HP to a certain percentage of its original value and restores HP in full. Afterward, converts a certain percentage of DMG taken into \"Inglutition\" (overflow DMG is not calculated). If this unit's Maximum Restorable HP is higher than a certain percentage, this unit will not be defeated and will restore HP in full upon taking the killing blow. Each time this effect is triggered, advances \"Instant of Indulgence's\" action.",
             "damage_type": "",
             "sp_hit_base": "",
             "extra": {}
@@ -963,7 +963,7 @@
           {
             "id": 503501210,
             "skill_name": "Ravenous Primal Desire",
-            "skill_desc": "Upon taking killing blow for the first time in the second phase, modifies Max HP to a certain percentage of its original value and restores HP in full. Afterward, converts a certain percentage of DMG taken into \"Inglutition\" (overflow DMG is not calculated). If this unit's Maximum Restorable HP is higher than a certain percentage, this unit will not be defeated and will restore HP in full upon taking thee killing blow. Each time this effect is triggered, advances \"Instant of Indulgence's\" action.",
+            "skill_desc": "Upon taking killing blow for the first time in the second phase, modifies Max HP to a certain percentage of its original value and restores HP in full. Afterward, converts a certain percentage of DMG taken into \"Inglutition\" (overflow DMG is not calculated). If this unit's Maximum Restorable HP is higher than a certain percentage, this unit will not be defeated and will restore HP in full upon taking the killing blow. Each time this effect is triggered, advances \"Instant of Indulgence's\" action.",
             "damage_type": "",
             "sp_hit_base": "",
             "extra": {}

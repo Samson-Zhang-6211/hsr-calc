@@ -37,6 +37,8 @@ const SKILL_ICON_ALIAS: Record<string, string> = {
   '8004': '8003',
   '8006': '8005',
   '8008': '8007',
+  // 4.8.51：8012（playergirl6）源站沿用 8011 的 SkillIcon 路径（数据逐条相同），直接借第一形态
+  '8012': '8011',
 };
 
 /** 技能图标 128×128：Normal=普攻 BP=战技 Ultra=终结技 Passive=天赋 */

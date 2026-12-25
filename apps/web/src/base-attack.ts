@@ -117,6 +117,11 @@ export const CHARACTER_BASE: Record<string, BaseStats & { spd: number }> = {
   '8008': { hp: 1048, atk: 543, def: 631, spd: 103 },
   '8009': { hp: 1087, atk: 466, def: 631, spd: 106 },
   '8010': { hp: 1087, atk: 466, def: 631, spd: 106 },
+  // 2026-12-24 4.8.51 新增：1601 流萤•末光 / 1602 失乡客 / 8011·8012 开拓者·Finality
+  '1601': { hp: 1009, atk: 524, def: 631, spd: 105 },
+  '1602': { hp: 1164, atk: 621, def: 485, spd: 102 },
+  '8011': { hp: 1009, atk: 543, def: 582, spd: 106 },
+  '8012': { hp: 1009, atk: 543, def: 582, spd: 106 },
 };
 
 export const LIGHTCONE_BASE: Record<string, BaseStats> = {

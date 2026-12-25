@@ -1,6 +1,6 @@
 {
-  "version": "4.7.54",
-  "count": 666,
+  "version": "4.8.51",
+  "count": 691,
   "items": [
     {
       "id": "1002011",
@@ -3556,6 +3556,20 @@
       }
     },
     {
+      "id": "3024024",
+      "zh": "火烌犹在的夜光虫",
+      "en": "Enduring Embers Glowfly",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ]
+      }
+    },
+    {
       "id": "3024030",
       "zh": "示死祸源：深魇蝗灾",
       "en": "Harbinger of Death: Swarm Nightmare",
@@ -6531,6 +6545,17 @@
       }
     },
     {
+      "id": "5023024",
+      "zh": "吞神后裔",
+      "en": "God-Devourer Scion",
+      "meta": {
+        "rank": "Elite",
+        "weak": [
+          "Fire"
+        ]
+      }
+    },
+    {
       "id": "5024010",
       "zh": "极乐颠倒•邪愿莲华主",
       "en": "Paramount Bliss Inverted: Illwish Archlotus",
@@ -6591,6 +6616,19 @@
         "weak": [
           "Physical",
           "Thunder",
+          "Imaginary"
+        ]
+      }
+    },
+    {
+      "id": "5024020",
+      "zh": "终局•吞神子嗣",
+      "en": "Finale: God-Devourer Offspring",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Physical",
+          "Fire",
           "Imaginary"
         ]
       }
@@ -6877,6 +6915,146 @@
           "Physical",
           "Quantum",
           "Imaginary"
+        ]
+      }
+    },
+    {
+      "id": "6002010",
+      "zh": "篝火游侠",
+      "en": "Campfire Ranger",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Wind"
+        ]
+      }
+    },
+    {
+      "id": "6002020",
+      "zh": "篝火战士",
+      "en": "Campfire Warrior",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Thunder",
+          "Quantum"
+        ]
+      }
+    },
+    {
+      "id": "6012010",
+      "zh": "遗言制造者",
+      "en": "Last-Words Maker",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Wind",
+          "Quantum"
+        ]
+      }
+    },
+    {
+      "id": "6013010",
+      "zh": "迷亡录音师",
+      "en": "Lost Recordist",
+      "meta": {
+        "rank": "Elite",
+        "weak": [
+          "Fire",
+          "Wind",
+          "Quantum"
+        ]
+      }
+    },
+    {
+      "id": "6014010",
+      "zh": "终局•迷亡录音师",
+      "en": "Finale: Lost Recordist",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Fire",
+          "Wind",
+          "Quantum"
+        ]
+      }
+    },
+    {
+      "id": "6023010",
+      "zh": "律动的伪心",
+      "en": "Pulsing False-Heart",
+      "meta": {
+        "rank": "Elite",
+        "weak": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "6023020",
+      "zh": "挽歌的右爪",
+      "en": "Dextral Claw of Dirge",
+      "meta": {
+        "rank": "Elite",
+        "weak": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "6023030",
+      "zh": "夜曲的左爪",
+      "en": "Sinistral Claw of Nocturne",
+      "meta": {
+        "rank": "Elite",
+        "weak": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "6024010",
+      "zh": "「年兽」",
+      "en": "\"Nian Beast\"",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "6024011",
+      "zh": "「年兽」",
+      "en": "\"Nian Beast\"",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "6042020",
+      "zh": "末日蛙钹",
+      "en": "Doomsday Frog Cymbals",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Thunder"
         ]
       }
     },
@@ -7336,6 +7514,31 @@
       }
     },
     {
+      "id": "8002110",
+      "zh": "波普",
+      "en": "Poff",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "8002130",
+      "zh": "波普（蓝调）",
+      "en": "Poff (Blues)",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Wind"
+        ]
+      }
+    },
+    {
       "id": "8003010",
       "zh": "外宇宙之冰",
       "en": "Ice Out of Space",
@@ -7513,6 +7716,15 @@
       "id": "8003060",
       "zh": "虚构集合体",
       "en": "Fictional Ensemble",
+      "meta": {
+        "rank": "Elite",
+        "weak": []
+      }
+    },
+    {
+      "id": "8003062",
+      "zh": "途中的怪物们",
+      "en": "Wayward Monsters",
       "meta": {
         "rank": "Elite",
         "weak": []
@@ -8235,6 +8447,30 @@
       }
     },
     {
+      "id": "8032011",
+      "zh": "基层员工•外勤",
+      "en": "Grunt: Field Personnel",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Imaginary"
+        ]
+      }
+    },
+    {
+      "id": "8032012",
+      "zh": "金牌员工•外勤",
+      "en": "Star Employee: Field Personnel",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Fire",
+          "Imaginary"
+        ]
+      }
+    },
+    {
       "id": "8032020",
       "zh": "基层员工•安保",
       "en": "Grunt: Security Personnel",
@@ -8244,6 +8480,32 @@
           "Physical",
           "Fire",
           "Ice"
+        ]
+      }
+    },
+    {
+      "id": "8032021",
+      "zh": "基层员工•安保",
+      "en": "Grunt: Security Personnel",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Wind"
+        ]
+      }
+    },
+    {
+      "id": "8032022",
+      "zh": "金牌员工•安保",
+      "en": "Star Employee: Security Personnel",
+      "meta": {
+        "rank": "MinionLv2",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Wind"
         ]
       }
     },
@@ -8429,6 +8691,58 @@
           "Physical",
           "Ice",
           "Thunder"
+        ]
+      }
+    },
+    {
+      "id": "8034020",
+      "zh": "「石心十人」盘剥欧泊",
+      "en": "Ten Stonehearts: Opal of Usury",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ]
+      }
+    },
+    {
+      "id": "8034021",
+      "zh": "「石心十人」盘剥欧泊",
+      "en": "Ten Stonehearts: Opal of Usury",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ]
+      }
+    },
+    {
+      "id": "8034022",
+      "zh": "「石心十人」盘剥欧泊",
+      "en": "Ten Stonehearts: Opal of Usury",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ]
+      }
+    },
+    {
+      "id": "8034023",
+      "zh": "「石心十人」盘剥欧泊",
+      "en": "Ten Stonehearts: Opal of Usury",
+      "meta": {
+        "rank": "LittleBoss",
+        "weak": [
+          "Physical",
+          "Fire",
+          "Imaginary"
         ]
       }
     }

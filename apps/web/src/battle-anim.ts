@@ -68,6 +68,9 @@ export const DAMAGE_KIND_COLORS: Readonly<Record<string, string>> = {
   breakTrigger: '#ffd24a',
   breakDot: '#ffd24a',
   superBreak: '#ff9f43',
+  /** 4.8.51 终末：逆击破（橙红，与超击破拉开）/ 逆时伤害（紫青） */
+  finalityBreak: '#ff6a3d',
+  finalityTime: '#9b8cff',
   trueDamage: '#f4f0ff',
 };
 
@@ -254,8 +257,8 @@ function isCrit(h: HitLog): boolean {
   return !!f && f.value > 1.0001;
 }
 
-/** 击破系伤害（游戏里会跳「击破」两个字） */
-const BREAK_KINDS = new Set<string>(['breakTrigger', 'breakDot', 'superBreak']);
+/** 击破系伤害（游戏里会跳「击破」两个字）——4.8.51 起逆击破也视作击破类动画 */
+const BREAK_KINDS = new Set<string>(['breakTrigger', 'breakDot', 'superBreak', 'finalityBreak']);
 
 /** 命中段 → 上方文字标签：击破优先于暴击（击破不吃双暴，两者不会同时出现） */
 function tagOf(h: HitLog): PopTag | undefined {

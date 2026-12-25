@@ -1,7 +1,7 @@
 {
   "id": "1514",
   "type": "character",
-  "version": "4.7.54",
+  "version": "4.8.51",
   "name": {
     "zh": "艾莲",
     "en": "Ellen"
@@ -677,7 +677,7 @@
         "id": 151405,
         "name": "零号连线",
         "desc": "队伍中包含耀嘉音时：\\n艾莲施放终结技后，解除耀嘉音的<u>控制类负面状态</u>，随后触发<u>【零号连线】</u>，自动施放1次【冰海潜游式】，再立即触发耀嘉音的【共舞，跃动轻音】，随后使耀嘉音获得1个可插入施放终结技的<u>额外回合</u>。\\n耀嘉音施放终结技后，解除艾莲的<u>控制类负面状态</u>，随后触发<u>【零号连线】</u>，自动施放1次【高歌，倾落华彩】，再立即触发艾莲的【利齿修剪法】，本次【利齿修剪法】使艾莲额外获得1点【咬合力】，该次攻击结束后，再触发1次艾莲的【冰海潜游式】。\\n由【零号连线】触发的【冰海潜游式】均不消耗【咬合力】，并额外对随机敌方单体造成等同于艾莲<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>攻击力的冰属性伤害，优先选择本次【冰海潜游式】的主目标及其相邻目标，共弹射<unbreak>#2[i]</unbreak>次。",
-        "simple_desc": "队伍中包含耀嘉音时，<color=#f29e38ff>任一方施放终结技后</color>，触发<color=#f29e38ff><u>【零号连线】</u></color>：施放一次强化普攻，随后对方会立即触发一次特殊普攻。\\n艾莲触发的<u>【零号连线】</u>结束后，耀嘉音获得1个<u>额外回合</u>。耀嘉音触发的<u>【零号连线】</u>结束后，艾莲获得【咬合力】并额外触发强化普攻。",
+        "simple_desc": "队伍中包含耀嘉音时，<color=#f29e38ff>任一方施放终结技后</color>，触发<color=#f29e38ff><u>【零号连线】</u></color>：施放一次强化普攻，随后对方会立即触发一次特殊普攻。\\n艾莲触发的<u>【零号连线】</u>结束后，耀嘉音获得1个可插入施放终结技的<u>额外回合</u>。耀嘉音触发的<u>【零号连线】</u>结束后，艾莲获得【咬合力】并额外触发强化普攻。",
         "type": null,
         "type_name": "天赋",
         "tag": "Enhance",
@@ -3426,7 +3426,7 @@
   },
   "en": {
     "name": "Ellen",
-    "desc": "Diligently slacking off, punctually late... Today is just another day of this working gal getting defeated by her alarm clock!\\nDespite having to do holiday homework even in another world, and frequently falling asleep standing up despite being the tour group's bodyguard...\\nBut please, whatever you do, don't mess with her. Aside from that languid tail, she's also got razor-sharp shark teeth.",
+    "desc": "Diligently slacking off, punctually late... Today is just another day of this working gal getting defeated by her alarm clock!\\nEven in another world, she still has to do her holiday homework. And despite being the tour group's bodyguard, she somehow keeps nodding off on her feet...\\nBut please, whatever you do, don't mess with her. Aside from that languid tail, she's also got razor-sharp shark teeth.",
     "chara_info": {
       "camp": null,
       "va": {
@@ -3453,7 +3453,7 @@
       "1": {
         "id": 151401,
         "name": "Moods Packed and Ready",
-        "desc": "When Ellen's turn begins, she gains <unbreak>#2[i]</unbreak> point(s) of \"Shark's Gotta Bite.\" When Ellen uses \"Ice Sea Diving,\" the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" increases by <unbreak>#3[i]%</unbreak>. If this use of \"Ice Sea Diving\" consumes 6 points of \"Shark's Gotta Bite,\" Ellen's <u>action advances</u> by <unbreak>#1[i]%</unbreak> after this attack ends.",
+        "desc": "When Ellen's turn starts, gains <unbreak>#2[i]</unbreak> \"Shark's Gotta Bite.\" When Ellen uses \"Ice Sea Diving,\" the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" increases by <unbreak>#3[i]%</unbreak>. If this use of \"Ice Sea Diving\" consumes 6 \"Shark's Gotta Bite,\" Ellen's <u>action advances</u> by <unbreak>#1[i]%</unbreak> after this attack ends.",
         "icon": "SkillIcon_1514_Rank1.png",
         "param_list": [
           0.25,
@@ -3476,7 +3476,7 @@
       "2": {
         "id": 151402,
         "name": "Pinch a Smile at the Mirror",
-        "desc": "After Ellen uses \"Ice Sea Diving,\" \"Sharkboo\" immediately uses a <u>Follow-Up ATK</u>. When using each attack, \"Sharkboo\" additionally gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite\" for Ellen, and increases all CRIT DMG dealt by her next \"Ice Sea Diving\" by <unbreak>#2[i]%</unbreak>. This effect does not stack.",
+        "desc": "After Ellen uses \"Ice Sea Diving,\" \"Sharkboo\" immediately uses 1 instance of <u>Follow-Up ATK</u>. Every time \"Sharkboo\" attacks, Ellen additionally gains <unbreak>#1[i]</unbreak> \"Shark's Gotta Bite,\" and increases the CRIT DMG of all DMG dealt by her next \"Ice Sea Diving\" by <unbreak>#2[i]%</unbreak>. This effect does not stack.",
         "icon": "SkillIcon_1514_Rank2.png",
         "param_list": [
           1,
@@ -3493,7 +3493,7 @@
       "3": {
         "id": 151403,
         "name": "The Morning Melts Sweet",
-        "desc": "Skill Lv. +2, up to a maximum of Lv. <unbreak>15</unbreak>. Talent Lv. +2, up to a maximum of Lv. <unbreak>15</unbreak>.",
+        "desc": "Skill Lv. +2, up to a maximum of Lv. <unbreak>15</unbreak>.\\nTalent Lv. +2, up to a maximum of Lv. <unbreak>15</unbreak>.",
         "icon": "SkillIcon_1514_BP.png",
         "param_list": [],
         "extra": {}
@@ -3511,7 +3511,7 @@
       "5": {
         "id": 151405,
         "name": "The Ocean Swims Her Home",
-        "desc": "Ultimate Lv. +2, up to a maximum of Lv. <unbreak>15</unbreak>. Basic ATK Lv. +1, up to a maximum of Lv. <unbreak>10</unbreak>.",
+        "desc": "Ultimate Lv. +2, up to a maximum of Lv. <unbreak>15</unbreak>.\\nBasic ATK Lv. +1, up to a maximum of Lv. <unbreak>10</unbreak>.",
         "icon": "SkillIcon_1514_Ultra.png",
         "param_list": [],
         "extra": {}
@@ -3519,7 +3519,7 @@
       "6": {
         "id": 151406,
         "name": "Fed, Rested, and Left Alone",
-        "desc": "When Ellen uses \"Ice Sea Diving,\" the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" increases by <unbreak>#4[i]%</unbreak>. After Ellen uses her Ultimate, she gains <unbreak>#1[i]</unbreak> stack(s) of \"Revelry Instant.\" The max limit of \"Revelry Instant\" stacks is <unbreak>#2[i]</unbreak>. While possessing \"Revelry Instant,\" after Ellen's turn or \"Zoned In on Zero\" ends, 1 stack of \"Revelry Instant\" is immediately consumed, granting Ellen 1 <u>extra turn</u> during which she can use her Ultimate, and she gains <unbreak>#3[i]</unbreak> point(s) of \"Shark's Gotta Bite.\"",
+        "desc": "When Ellen uses \"Ice Sea Diving,\" the Ice <u>RES PEN</u> of all DMG dealt by this use of \"Ice Sea Diving\" increases by <unbreak>#4[i]%</unbreak>. After Ellen uses Ultimate, gains <unbreak>#1[i]</unbreak> stack(s) of \"Revelry Instant.\" The number of \"Revelry Instant\" stacks is capped at <unbreak>#2[i]</unbreak>. While holding \"Revelry Instant,\" after Ellen's turn or \"Zoned In on Zero\" ends, immediately consumes 1 stack of \"Revelry Instant,\" grants Ellen 1 <u>extra turn</u> in which she can insert the use of Ultimate, and gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\"",
         "icon": "SkillIcon_1514_Rank6.png",
         "param_list": [
           1,
@@ -3547,7 +3547,7 @@
         "id": 151401,
         "name": "Saw Teeth Trimming",
         "desc": "Deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to one designated enemy.",
-        "simple_desc": "Deals minor Ice DMG to one designated enemy target.",
+        "simple_desc": "Deals minor Ice DMG to one designated enemy.",
         "type": "Normal",
         "type_name": "Basic ATK",
         "tag": "SingleAttack",
@@ -3628,7 +3628,7 @@
       "151402": {
         "id": 151402,
         "name": "Blizzard du Jour",
-        "desc": "Gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\" Inflicts the \"Bite Mark\" state on one designated enemy target, increasing the Basic ATK DMG taken by <color=#f29e38ff><unbreak>#5[i]%</unbreak></color>. Then, deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to that target, while simultaneously dealing Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to adjacent targets. At the start of an ally target's turn or when they take action, if there are no enemy targets in the \"Bite Mark\" state, Ellen causes the enemy target with the highest current HP to become afflicted with \"Bite Mark.\"",
+        "desc": "Gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\" Inflicts the \"Bite Mark\" state on one designated enemy, increasing the Basic ATK DMG taken by <color=#f29e38ff><unbreak>#5[i]%</unbreak></color>. Then, deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to that target, while simultaneously dealing Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to adjacent targets. At the start of an ally target's turn or when they take action, if there are no enemy targets in the \"Bite Mark\" state, Ellen causes the enemy target with the highest current HP to become afflicted with \"Bite Mark.\"",
         "simple_desc": "<color=#f29e38ff>Gains <color=#f29e38ff><unbreak>#3[i]</unbreak></color> \"Shark's Gotta Bite.\"</color> Inflicts the \"Bite Mark\" state on one enemy, <color=#f29e38ff>increasing the Basic ATK DMG taken</color>. Deals massive Ice DMG to one enemy and Ice DMG to adjacent targets.",
         "type": "BPSkill",
         "type_name": "Skill",
@@ -3927,8 +3927,8 @@
       "151404": {
         "id": 151404,
         "name": "Better Call Bangboo",
-        "desc": "At the start of the battle, summons \"Sharkboo\" with an initial SPD of <unbreak>#1[i]</unbreak>. When \"Sharkboo\" takes action, it launches <u>Follow-Up ATK</u>, dealing Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to one enemy. \"Sharkboo\" will prioritize attacking targets in the \"Bite Mark\" state.\\nEllen has a \"Shark's Gotta Bite\" limit of 6. When an ally character uses a Basic ATK, Skill, or Ultimate to attack, Ellen gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\"\\n\"Ice Sea Diving\" cannot trigger the effects of \"Better Call Bangboo\" to gain \"Shark's Gotta Bite.\"",
-        "simple_desc": "At the start of combat, summons \"Sharkboo.\" \"Sharkboo\" prioritizes attacking targets in the \"Bite Mark\" state, dealing massive Ice DMG. When an ally character attacks with a <color=#f29e38ff>Basic ATK, Skill, or Ultimate</color>, Ellen <color=#f29e38ff>gains <color=#f29e38ff><unbreak>#3[i]</unbreak></color> \"Shark's Gotta Bite.\"</color>\\n\"Ice Sea Diving\" cannot trigger the effects of \"Better Call Bangboo\" to gain \"Shark's Gotta Bite.\"",
+        "desc": "When combat starts, summons \"Sharkboo\" with an initial SPD of <unbreak>#1[i]</unbreak>. When \"Sharkboo\" takes action, they launch <u>Follow-Up ATK</u>, dealing Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to one enemy. \"Sharkboo\" will prioritize attacking targets in the \"Bite Mark\" state.\\nEllen's \"Shark's Gotta Bite\" is capped at 6. When an ally character uses a Basic ATK, Skill, or Ultimate to attack, Ellen gains <unbreak>#3[i]</unbreak> \"Shark's Gotta Bite.\"\\n\"Ice Sea Diving\" cannot trigger this effect of \"Better Call Bangboo\" to gain \"Shark's Gotta Bite.\"",
+        "simple_desc": "When combat starts, summons \"Sharkboo.\" \"Sharkboo\" launches <u>Follow-Up ATK</u> against targets in the \"Bite Mark\" state, dealing massive Ice DMG. When an ally character uses <color=#f29e38ff>Basic ATK, Skill, or Ultimate</color> to attack, Ellen <color=#f29e38ff>gains <color=#f29e38ff><unbreak>#3[i]</unbreak></color> \"Shark's Gotta Bite.\"</color>",
         "type": null,
         "type_name": "Talent",
         "tag": "SingleAttack",
@@ -4075,8 +4075,8 @@
       "151405": {
         "id": 151405,
         "name": "Zoned In on Zero",
-        "desc": "When <unbreak>Astra Yao</unbreak> is in the team:\\nAfter Ellen uses her Ultimate, it dispels <unbreak>Astra Yao</unbreak>'s <u>Crowd Control debuffs</u>, and she automatically uses \"Ice Sea Diving\" 1 time, then immediately triggers <unbreak>Astra Yao</unbreak>'s \"Minuet Pianissimo,\" and grants <unbreak>Astra Yao</unbreak> 1 <u>extra turn</u> that can be used to insert an Ultimate.\\nAfter <unbreak>Astra Yao</unbreak> uses her Ultimate, it dispels <unbreak>Ellen</unbreak>'s <u>Crowd Control debuffs</u>, and she automatically uses \"Cadenza Cascade\" 1 time, and immediately triggers Ellen's \"Saw Teeth Trimming.\" This instance of \"Saw Teeth Trimming\" grants Ellen 1 \"Shark's Gotta Bite,\" and after this attack ends, triggers Ellen's \"Ice Sea Diving\" 1 more time.\\nWhen attacks triggered by \"Zoned In on Zero\" select a primary target, they prioritize enemy targets afflicted with the \"Bite Mark\" state.\\nBasic ATKs triggered by \"Zoned In on Zero\" do not recover Skill Points, \"Ice Sea Diving\" triggered by \"Zoned In on Zero\" does not consume \"Shark's Gotta Bite.\" Additionally deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to one random enemy, prioritizing the primary target of this use of \"Ice Sea Diving\" and its adjacent targets, bouncing <unbreak>#2[i]</unbreak> time(s) in total.",
-        "simple_desc": "When <unbreak>Astra Yao</unbreak> is in the team, <color=#f29e38ff>after Ellen or Astra Yao uses their Ultimate</color>, they dispel <u>Crowd Control debuffs</u> from the other, then trigger <color=#f29e38ff>multiple attacks</color>. After <unbreak>Astra Yao</unbreak> uses her Ultimate, Ellen automatically uses <color=#f29e38ff>Enhanced Basic ATK</color>.\\nAfter <unbreak>Ellen</unbreak> uses her Ultimate, <unbreak>Astra Yao</unbreak> gains 1 <u>Extra Turn</u> after those attacks end, in which she can use her Ultimate.",
+        "desc": "When Astra Yao is in the team:\\nAfter Ellen uses Ultimate, dispels <u>Crowd Control debuffs</u> on Astra Yao, then triggers <u>\"Zoned In on Zero\"</u> and automatically uses 1 instance of \"Ice Sea Diving.\" After that, immediately triggers Astra Yao's \"Minuet Pianissimo\" and grants Astra Yao 1 <u>extra turn</u> in which she can insert the use of Ultimate.\\nAfter Astra Yao uses Ultimate, dispels <u>Crowd Control debuffs</u> on Ellen, then triggers <u>\"Zoned In on Zero\"</u> and automatically uses 1 instance of \"Cadenza Cascade.\" After that, immediately triggers Ellen's \"Saw Teeth Trimming.\" This instance of \"Saw Teeth Trimming\" additionally grants Ellen 1 \"Shark's Gotta Bite.\" After this attack ends, triggers Ellen's \"Ice Sea Diving\" 1 more time.\\n\"Ice Sea Diving\" triggered by \"Zoned In on Zero\" does not consume \"Shark's Gotta Bite\" and additionally deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to one random enemy, prioritizing the primary target of the current \"Ice Sea Diving\" and its adjacent targets, bouncing <unbreak>#2[i]</unbreak> time(s) in total.",
+        "simple_desc": "When Astra Yao is in the team, <color=#f29e38ff>after either character uses their Ultimate</color>, triggers <color=#f29e38ff><u>\"Zoned In on Zero\"</u></color>: Uses one instance of Enhanced Basic ATK, after which the other character will immediately trigger one special instance of their Basic ATK.\\nAfter the <u>\"Zoned In on Zero\"</u> triggered by Ellen ends, Astra Yao gains 1 <u>extra turn</u> during which she can use her Ultimate. After the <u>\"Zoned In on Zero\"</u> triggered by Astra Yao ends, Ellen gains \"Shark's Gotta Bite\" and additionally triggers Enhanced Basic ATK.",
         "type": null,
         "type_name": "Talent",
         "tag": "Enhance",
@@ -4102,8 +4102,8 @@
             "param": []
           },
           "10015115": {
-            "name": null,
-            "desc": null,
+            "name": "Zoned In on Zero",
+            "desc": "A special joint effect launched by Ellen and Astra Yao. Only triggers when both are on the same battlefield and able to take action.\\nWhen attacks triggered by \"Zoned In on Zero\" select a primary target, enemy targets in the \"Bite Mark\" state are prioritized.\\nBasic ATKs triggered by \"Zoned In on Zero\" do not recover Skill Points, and \"Ice Sea Diving\" triggered by \"Zoned In on Zero\" does not consume \"Shark's Gotta Bite.\"",
             "param": []
           }
         },
@@ -4244,8 +4244,8 @@
       "151407": {
         "id": 151407,
         "name": "Roaming Hunt",
-        "desc": "Using the Technique grants the \"Roaming\" state for <unbreak>#1[i]</unbreak> seconds. While in the \"Roaming\" state, this unit moves forward rapidly, blocking all enemy attacks while moving. Using an attack or stopping while in the \"Roaming\" state ends it prematurely. After actively attacking an enemy and entering combat, this unit gains <unbreak>#2[i]</unbreak> \"Shark's Gotta Bite,\" regenerates <unbreak>#3[i]</unbreak> Energy, and deals Ice DMG equal to <unbreak>#4[i]%</unbreak> of Ellen's ATK to all enemies.",
-        "simple_desc": "After using Technique, enters the \"Roaming\" state and moves forward rapidly. After entering combat by actively attacking enemies while in the \"Roaming\" state, this unit <color=#f29e38ff>gains <color=#f29e38ff><unbreak>#2[i]</unbreak></color> \"Shark's Gotta Bite,\" regenerates Energy</color>, and deals minor Ice DMG to all enemies.",
+        "desc": "After using Technique, enters the \"Roaming\" state, lasting for <unbreak>#1[i]</unbreak> seconds. While in the \"Roaming\" state, this unit moves forward rapidly, and can block all enemy attacks during the fast movement. While in the \"Roaming\" state, using an attack or stopping movement can end the \"Roaming\" state prematurely. After actively attacking an enemy to enter combat, this unit gains <unbreak>#2[i]</unbreak> \"Shark's Gotta Bite,\" regenerates <unbreak>#3[i]</unbreak> Energy, and deals Ice DMG equal to <unbreak>#4[i]%</unbreak> of Ellen's ATK to all enemies.",
+        "simple_desc": "After using Technique, enters the \"Roaming\" state and moves forward rapidly. After entering combat via actively attacking enemies during the \"Roaming\" state, this unit <color=#f29e38ff>gains \"Shark's Gotta Bite,\" regenerates Energy</color>, and deals minor Ice DMG to all enemies.",
         "type": "Maze",
         "type_name": "Technique",
         "tag": "Enhance",
@@ -4275,8 +4275,8 @@
       "151408": {
         "id": 151408,
         "name": "Ice Sea Diving",
-        "desc": "Consumes all \"Shark's Gotta Bite,\" inflicting the \"Bite Mark\" state on the primary target and dealing Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to it. Deals Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to adjacent targets.\\nActivation Condition: \"Ice Sea Diving\" activates when \"Shark's Gotta Bite\" is 3 or higher. If the \"Shark's Gotta Bite\" consumed exceeds 3, each additional \"Shark's Gotta Bite\" consumed deals 1 instance of Ice DMG equal to <color=#f29e38ff><unbreak>#3[i]%</unbreak></color> of Ellen's ATK to one random enemy, prioritizing the primary target of this \"Ice Sea Diving\" and its adjacent targets.\\nThis attack does not recover Skill Points.",
-        "simple_desc": "Consumes all \"Shark's Gotta Bite\" to deal <color=#f29e38ff>massive Ice DMG</color> to one designated enemy and Ice DMG to adjacent targets. When the consumed \"Shark's Gotta Bite\" exceeds 3, for each extra \"Shark's Gotta Bite\" consumed, deals 1 instance of Ice DMG to one random enemy.",
+        "desc": "Consumes all \"Shark's Gotta Bite,\" inflicts the \"Bite Mark\" state on the primary target, and deals Ice DMG equal to <color=#f29e38ff><unbreak>#1[i]%</unbreak></color> of Ellen's ATK to it. And deals Ice DMG equal to <color=#f29e38ff><unbreak>#2[i]%</unbreak></color> of Ellen's ATK to adjacent targets.\\nActivation Condition: \"Ice Sea Diving\" activates when \"Shark's Gotta Bite\" is 3 or higher. If the consumed amount of \"Shark's Gotta Bite\" exceeds 3, for every 1 extra point consumed beyond 3, deals 1 instance of Ice DMG equal to <color=#f29e38ff><unbreak>#3[i]%</unbreak></color> of Ellen's ATK to one random enemy, prioritizing the primary target of the current \"Ice Sea Diving\" and its adjacent targets.\\nThis attack does not recover Skill Points.",
+        "simple_desc": "Activates when \"Shark's Gotta Bite\" is 3 or greater. Consumes all \"Shark's Gotta Bite\" to inflict the \"Bite Mark\" state on one designated enemy and deal <color=#f29e38ff>massive Ice DMG</color> to them, as well as Ice DMG to adjacent targets. Based on the amount of \"Shark's Gotta Bite\" consumed, additionally deals multiple instances of DMG to random enemies.",
         "type": "Normal",
         "type_name": "Basic ATK",
         "tag": "Blast",
@@ -5987,7 +5987,7 @@
           ],
           "point_id": 1514101,
           "point_name": "Roaming Mode",
-          "point_desc": "For every ally target other than Ellen that provides Ellen with at least 1 active <u>buff</u>, Ellen's CRIT DMG increases by <unbreak>#1[i]%</unbreak>, up to a max of 2 ally targets taken into account. When 2 ally targets are taken into account, DMG dealt by Ellen additionally increases by <unbreak>#2[i]%</unbreak>.",
+          "point_desc": "For every ally target (excluding Ellen) that provides Ellen with at least 1 active <u>buff</u>, Ellen's CRIT DMG increases by <unbreak>#1[i]%</unbreak>. Up to a max of 2 ally targets can be taken into account for this effect. When 2 ally targets are taken into account, DMG dealt by Ellen additionally increases by <unbreak>#2[i]%</unbreak>.",
           "point_trigger_key": "PointB1",
           "point_type": 3,
           "pre_point": [],
@@ -6039,7 +6039,7 @@
           ],
           "point_id": 1514102,
           "point_name": "Diving Status",
-          "point_desc": "At the start of the battle, Ellen gains <unbreak>#1[i]</unbreak> point(s) of \"Shark's Gotta Bite.\" After \"Shark's Gotta Bite\" reaches its max limit, every 1 excess point of \"Shark's Gotta Bite\" Ellen gains <u>advances her action</u> by <unbreak>#2[i]%</unbreak>. This effect can trigger <unbreak>#3[i]</unbreak> time(s) per Ellen's turn, and this trigger count resets when Ellen's turn ends.",
+          "point_desc": "When combat starts, Ellen gains <unbreak>#1[i]</unbreak> \"Shark's Gotta Bite.\" After \"Shark's Gotta Bite\" reaches its upper limit, for every 1 extra point of \"Shark's Gotta Bite\" Ellen gains, her <u>action advances</u> by <unbreak>#2[i]%</unbreak>. This effect can trigger <unbreak>#3[i]</unbreak> time(s) per Ellen's turn, and this trigger count resets when Ellen's turn ends.",
           "point_trigger_key": "PointB2",
           "point_type": 3,
           "pre_point": [],
@@ -6089,7 +6089,7 @@
           ],
           "point_id": 1514103,
           "point_name": "Dining Etiquette",
-          "point_desc": "After \"Sharkboo\" attacks a target, Ellen gains <unbreak>#1[i]</unbreak> point of \"Shark's Gotta Bite.\" This effect can trigger at most once per \"Sharkboo\" action.",
+          "point_desc": "After \"Sharkboo\" attacks a target, Ellen gains <unbreak>#1[i]</unbreak> \"Shark's Gotta Bite.\" This effect can trigger at most once per \"Sharkboo\" action.",
           "point_trigger_key": "PointB3",
           "point_type": 3,
           "pre_point": [],

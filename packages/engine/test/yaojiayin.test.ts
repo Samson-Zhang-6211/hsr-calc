@@ -223,7 +223,7 @@ describe('耀嘉音 1515', () => {
     expect(trueHit.target).toBe('monster1');
   });
 
-  it('E2（4.7.53 重做）：【切分音】增伤覆盖全攻击类型（战技也吃），旧「结界附加伤害 +80%」已删', () => {
+  it('E2（4.7.55 重做）：每层【切分音】使我方全体暴伤 +4%（10 层封顶 +40%），不再给全攻击类型增伤', () => {
     const mk = (eid: number) =>
       simulateBattle(
         config(['yaojiayin', 'danheng'], {
@@ -233,15 +233,25 @@ describe('耀嘉音 1515', () => {
           policy: () => 'skill',
         }),
       );
-    const sk = (r: ReturnType<typeof simulateBattle>) =>
-      r.events.filter((e) => e.unitId === 'danheng' && e.skillCode === 'danheng.skill').at(-1)!;
+    const skills = (r: ReturnType<typeof simulateBattle>) =>
+      r.events.filter((e) => e.unitId === 'danheng' && e.skillCode === 'danheng.skill');
+    const last = (r: ReturnType<typeof simulateBattle>) => hitsOf(r, skills(r).at(-1)!)[0];
     const r0 = mk(0);
     const r2 = mk(2);
-    const db0 = F(hitsOf(r0, sk(r0))[0], 'damageBonus').value;
-    const db2 = F(hitsOf(r2, sk(r2))[0], 'damageBonus').value;
-    // 战技（非普攻）也吃「切分音层数 ×5%」→ E2 比 E0 多出数层增伤
-    expect(db2 - db0).toBeGreaterThan(0.3);
-    // 结界附加伤害恢复为 151503 #4 原倍率（不再 ×1.8）；E2 战技攻击力 +12% → 自身攻击 4380
+    const r6 = mk(6);
+    const h0 = last(r0);
+    const h2 = last(r2);
+    // 旧「切分音增伤覆盖全攻击类型」（damageBonus）已删：战技增伤与 E0 完全一致
+    expect(F(h2, 'damageBonus').value).toBeCloseTo(F(h0, 'damageBonus').value, 6);
+    // 每层 +4% 暴伤：丹恒暴率 0.5 → crit = 1 + 0.5×(1.5 + 0.04N)；末次战技时 8 层
+    expect(F(h2, 'crit').value).toBeCloseTo(1 + 0.5 * (1.5 + 0.04 * 8), 6);
+    // dump 定锚（本配置 energyRegen 0.6 → 层数依次 0/1/3/5/7/8）
+    expect(skills(r2).map((e) => Number(F(hitsOf(r2, e)[0], 'crit').value.toFixed(2)))).toEqual([
+      1.75, 1.77, 1.81, 1.85, 1.89, 1.91,
+    ]);
+    // E6 开局 10 层 → 封顶 +40%
+    expect(F(last(r6), 'crit').value).toBeCloseTo(1 + 0.5 * (1.5 + 0.4), 6);
+    // E2 的战技攻击力 +12% 仍保留：附伤基数 = 4380 × 40% = 1752
     const basicRun = simulateBattle(
       config(['yaojiayin', 'danheng'], {
         maxTime: 600,

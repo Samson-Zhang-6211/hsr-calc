@@ -363,3 +363,111 @@ export function computeTrueDamage(input: TrueDamageInput): DamageResult {
     { key: 'trueDamage', value: input.ratio },
   ]);
 }
+
+/**
+ * 【逆时伤害】（4.8.51 终末体系，口径 = 文案字面 + 直伤骨架类推；见 HANDOFF-4.8.51 §八）：
+ * 直伤同骨架（基础×增伤×暴击×公共），另叠：
+ * - `finalityTimeBaseMult`：我方「基础逆时伤害提高」（160130/160230/801130；乘在基数）
+ * - `reverseBonus`：逆时伤害加成（大副 / 开拓者 E4 等，加算组）
+ * - `tierBonus`：终阶增幅（独立乘算组）
+ * - `reverseVuln`：「受到的逆时伤害提高」并入易伤区
+ * - 暴伤吃「逆时伤害暴伤」（21063/332；由调用方折进 critDmg）
+ * 逆击破伤害属于逆时伤害，另走 computeFinalityBreak。
+ */
+export interface FinalityTimeInput {
+  statValue: number;
+  multiplier: number;
+  damageBonus: number;
+  critRate: number;
+  critDmg: number;
+  critMode?: CritMode;
+  critRand?: () => number;
+  finalityTimeBaseMult: number;
+  reverseBonus: number;
+  tierBonus: number;
+  reverseVuln?: number;
+  independentMultiplier?: number;
+  common: CommonZonesInput;
+}
+
+export function computeFinalityTime(input: FinalityTimeInput): DamageResult {
+  const r = build('finalityTime', [
+    { key: 'base', value: input.statValue * input.multiplier * input.finalityTimeBaseMult },
+    { key: 'damageBonus', value: bonusZone(input.damageBonus) },
+    {
+      key: 'crit',
+      value: critZone({
+        critRate: input.critRate,
+        critDmg: input.critDmg,
+        mode: input.critMode,
+        rand: input.critRand,
+      }),
+    },
+    { key: 'reverseBonus', value: 1 + input.reverseBonus },
+    { key: 'tierBonus', value: 1 + input.tierBonus },
+    independentFactor(input.independentMultiplier),
+    ...commonFactors(input.common, input.reverseVuln ?? 0),
+  ]);
+  return {
+    ...r,
+    expectedCrit: 1 + Math.max(0, Math.min(1, input.critRate)) * input.critDmg,
+  };
+}
+
+/**
+ * 【逆击破伤害】（4.8.51 终末体系，文案字面 + 超击破模型类推）：
+ * - 基础 = 攻击力 × 技能倍率 × 基础逆击破伤害提高（160130）
+ * - × 削韧系数（本次攻击削韧值 / 30，普攻 30 点为 1）
+ * - × (1 + 击破特攻) × (1 + 击破伤害提高) × (1 + 逆击破伤害加成) × (1 + 终阶增幅)
+ * - **可以暴击**（× 暴击期望；暴伤吃逆时伤害暴伤加成）
+ * - **不受伤害提高类效果影响**（无 damageBonus 项）
+ * - 等级：引擎仅有 80 级击破基数锚（BREAK_BASE_LEVEL_80），公式中不再单列等级因子
+ * - 属于击破伤害（吃 breakVuln/breakDmgBoost）与逆时伤害
+ */
+export interface FinalityBreakInput {
+  statValue: number;
+  multiplier: number;
+  breakEffect: number;
+  breakDmgBoost: number;
+  /** 本次攻击削韧值（点） */
+  stancePoints: number;
+  /** 基础逆击破伤害提高（1 + bonus；160130 #1） */
+  finalityBreakBaseMult: number;
+  /** 逆击破伤害加成（加算组） */
+  breakBonus: number;
+  /** 终阶增幅（独立乘算组） */
+  tierBonus: number;
+  critRate: number;
+  critDmg: number;
+  critMode?: CritMode;
+  critRand?: () => number;
+  breakVuln: number;
+  independentMultiplier?: number;
+  common: CommonZonesInput;
+}
+
+export function computeFinalityBreak(input: FinalityBreakInput): DamageResult {
+  const r = build('finalityBreak', [
+    { key: 'base', value: input.statValue * input.multiplier * input.finalityBreakBaseMult },
+    { key: 'toughnessScale', value: Math.max(0.1, input.stancePoints / TOUGHNESS_POINTS_PER_BASIC) },
+    { key: 'breakEffect', value: 1 + input.breakEffect },
+    { key: 'breakDmgBoost', value: 1 + input.breakDmgBoost },
+    { key: 'finalityBreakBonus', value: 1 + input.breakBonus },
+    { key: 'tierBonus', value: 1 + input.tierBonus },
+    {
+      key: 'crit',
+      value: critZone({
+        critRate: input.critRate,
+        critDmg: input.critDmg,
+        mode: input.critMode,
+        rand: input.critRand,
+      }),
+    },
+    independentFactor(input.independentMultiplier),
+    ...commonFactors(input.common, input.breakVuln),
+  ]);
+  return {
+    ...r,
+    expectedCrit: 1 + Math.max(0, Math.min(1, input.critRate)) * input.critDmg,
+  };
+}

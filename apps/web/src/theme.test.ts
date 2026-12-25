@@ -126,11 +126,12 @@ describe('元素 / 命途 / 稀有度配色', () => {
     expect(elementColor('Physical')).toBe(ELEMENT_COLORS.physical);
   });
 
-  it('九种命途都有配色（与 pathicon 图标同名）', () => {
-    expect(Object.keys(PATH_COLORS)).toHaveLength(9);
+  it('十种命途都有配色（与 pathicon 图标同名）', () => {
+    expect(Object.keys(PATH_COLORS)).toHaveLength(10);
     expect(pathColor('Memory')).toBe(PATH_COLORS.memory);
     expect(pathColor('Elation')).toBe(PATH_COLORS.elation);
     expect(pathColor('Shaman')).toBe(PATH_COLORS.shaman);
+    expect(pathColor('Finality')).toBe(PATH_COLORS.finality);
   });
 
   it('稀有度：5★ 金、4★ 紫，其余回落兜底色', () => {

@@ -1,4 +1,4 @@
-// 由 scripts/gen-monsters.mjs 生成（数据源 static.nanoka.cc，版本 4.7.54），请勿手改
+// 由 scripts/gen-monsters.mjs 生成（数据源 static.nanoka.cc，版本 4.8.51），请勿手改
 export interface RosterMonster {
   id: string;
   zh: string;
@@ -7,7 +7,7 @@ export interface RosterMonster {
   weak: string[];
 }
 
-export const MONSTER_ROSTER_VERSION = '4.7.54';
+export const MONSTER_ROSTER_VERSION = '4.8.51';
 
 export const MONSTER_ROSTER: readonly RosterMonster[] = [
   {
@@ -3002,6 +3002,18 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
     ]
   },
   {
+    "id": "3024024",
+    "zh": "火烌犹在的夜光虫",
+    "en": "Enduring Embers Glowfly",
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Wind",
+      "Imaginary"
+    ]
+  },
+  {
     "id": "3024030",
     "zh": "示死祸源：深魇蝗灾",
     "en": "Harbinger of Death: Swarm Nightmare",
@@ -5507,6 +5519,15 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
     ]
   },
   {
+    "id": "5023024",
+    "zh": "吞神后裔",
+    "en": "God-Devourer Scion",
+    "rank": "Elite",
+    "weak": [
+      "Fire"
+    ]
+  },
+  {
     "id": "5024010",
     "zh": "极乐颠倒•邪愿莲华主",
     "en": "Paramount Bliss Inverted: Illwish Archlotus",
@@ -5558,6 +5579,17 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
     "weak": [
       "Physical",
       "Thunder",
+      "Imaginary"
+    ]
+  },
+  {
+    "id": "5024020",
+    "zh": "终局•吞神子嗣",
+    "en": "Finale: God-Devourer Offspring",
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
       "Imaginary"
     ]
   },
@@ -5800,6 +5832,124 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
       "Physical",
       "Quantum",
       "Imaginary"
+    ]
+  },
+  {
+    "id": "6002010",
+    "zh": "篝火游侠",
+    "en": "Campfire Ranger",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Wind"
+    ]
+  },
+  {
+    "id": "6002020",
+    "zh": "篝火战士",
+    "en": "Campfire Warrior",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Thunder",
+      "Quantum"
+    ]
+  },
+  {
+    "id": "6012010",
+    "zh": "遗言制造者",
+    "en": "Last-Words Maker",
+    "rank": "MinionLv2",
+    "weak": [
+      "Wind",
+      "Quantum"
+    ]
+  },
+  {
+    "id": "6013010",
+    "zh": "迷亡录音师",
+    "en": "Lost Recordist",
+    "rank": "Elite",
+    "weak": [
+      "Fire",
+      "Wind",
+      "Quantum"
+    ]
+  },
+  {
+    "id": "6014010",
+    "zh": "终局•迷亡录音师",
+    "en": "Finale: Lost Recordist",
+    "rank": "LittleBoss",
+    "weak": [
+      "Fire",
+      "Wind",
+      "Quantum"
+    ]
+  },
+  {
+    "id": "6023010",
+    "zh": "律动的伪心",
+    "en": "Pulsing False-Heart",
+    "rank": "Elite",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  {
+    "id": "6023020",
+    "zh": "挽歌的右爪",
+    "en": "Dextral Claw of Dirge",
+    "rank": "Elite",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  {
+    "id": "6023030",
+    "zh": "夜曲的左爪",
+    "en": "Sinistral Claw of Nocturne",
+    "rank": "Elite",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  {
+    "id": "6024010",
+    "zh": "「年兽」",
+    "en": "\"Nian Beast\"",
+    "rank": "LittleBoss",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  {
+    "id": "6024011",
+    "zh": "「年兽」",
+    "en": "\"Nian Beast\"",
+    "rank": "LittleBoss",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  {
+    "id": "6042020",
+    "zh": "末日蛙钹",
+    "en": "Doomsday Frog Cymbals",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Thunder"
     ]
   },
   {
@@ -6186,6 +6336,27 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
     ]
   },
   {
+    "id": "8002110",
+    "zh": "波普",
+    "en": "Poff",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  {
+    "id": "8002130",
+    "zh": "波普（蓝调）",
+    "en": "Poff (Blues)",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Wind"
+    ]
+  },
+  {
     "id": "8003010",
     "zh": "外宇宙之冰",
     "en": "Ice Out of Space",
@@ -6335,6 +6506,13 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
     "id": "8003060",
     "zh": "虚构集合体",
     "en": "Fictional Ensemble",
+    "rank": "Elite",
+    "weak": []
+  },
+  {
+    "id": "8003062",
+    "zh": "途中的怪物们",
+    "en": "Wayward Monsters",
     "rank": "Elite",
     "weak": []
   },
@@ -6943,6 +7121,26 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
     ]
   },
   {
+    "id": "8032011",
+    "zh": "基层员工•外勤",
+    "en": "Grunt: Field Personnel",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  {
+    "id": "8032012",
+    "zh": "金牌员工•外勤",
+    "en": "Star Employee: Field Personnel",
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  {
     "id": "8032020",
     "zh": "基层员工•安保",
     "en": "Grunt: Security Personnel",
@@ -6951,6 +7149,28 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
       "Physical",
       "Fire",
       "Ice"
+    ]
+  },
+  {
+    "id": "8032021",
+    "zh": "基层员工•安保",
+    "en": "Grunt: Security Personnel",
+    "rank": "MinionLv2",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Wind"
+    ]
+  },
+  {
+    "id": "8032022",
+    "zh": "金牌员工•安保",
+    "en": "Star Employee: Security Personnel",
+    "rank": "MinionLv2",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Wind"
     ]
   },
   {
@@ -7106,6 +7326,50 @@ export const MONSTER_ROSTER: readonly RosterMonster[] = [
       "Physical",
       "Ice",
       "Thunder"
+    ]
+  },
+  {
+    "id": "8034020",
+    "zh": "「石心十人」盘剥欧泊",
+    "en": "Ten Stonehearts: Opal of Usury",
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  {
+    "id": "8034021",
+    "zh": "「石心十人」盘剥欧泊",
+    "en": "Ten Stonehearts: Opal of Usury",
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  {
+    "id": "8034022",
+    "zh": "「石心十人」盘剥欧泊",
+    "en": "Ten Stonehearts: Opal of Usury",
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  {
+    "id": "8034023",
+    "zh": "「石心十人」盘剥欧泊",
+    "en": "Ten Stonehearts: Opal of Usury",
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Imaginary"
     ]
   }
 ];

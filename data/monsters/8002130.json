@@ -1,0 +1,384 @@
+{
+  "id": "8002130",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "波普（蓝调）",
+    "en": "Poff (Blues)"
+  },
+  "meta": {
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Wind"
+    ]
+  },
+  "zh": {
+    "id": 8002130,
+    "name": "波普（蓝调）",
+    "desc": "一种友善的终末生物，无名域各处都能见到它们的身影。\\n使用独特的音波语言沟通。每种波普都有自己独特的音乐审美，此类偏好忧郁的蓝调。",
+    "monster_camp_id": 7,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 465,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_8002130.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 100,
+    "stance_base": 300,
+    "stance_count": 1,
+    "status_resistance_base": 0.1,
+    "child": [
+      {
+        "id": 8002130,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 800213001,
+            "skill_name": "乱抓",
+            "skill_desc": "对指定我方单体造成少量物理属性伤害。",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 800213002,
+            "skill_name": "咪…好生气！",
+            "skill_desc": "根据【尾音（蓝调）】充能对除自身外的所有敌方目标造成物理属性伤害。",
+            "damage_type": "Physical",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 800213003,
+            "skill_name": "咪的尾音",
+            "skill_desc": "自身受到的伤害降低，受到的韧性伤害会转化为【尾音（蓝调）】，当【尾音（蓝调）】达到上限或受到致命攻击时，立即施放一次【咪…好生气！】并离开战斗。终末巡唱降临时，【咪…好生气！】造成的伤害提高，且波普自身受到的韧性伤害提高。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 800213001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.5,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 800213001,
+            "skill_name": "乱抓",
+            "skill_desc": "对指定我方单体造成少量物理属性伤害。",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 800213002,
+            "skill_name": "咪…好生气！",
+            "skill_desc": "根据【尾音（蓝调）】充能对除自身外的所有敌方目标造成物理属性伤害。",
+            "damage_type": "Physical",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 800213003,
+            "skill_name": "咪的尾音",
+            "skill_desc": "自身受到的伤害降低，受到的韧性伤害会转化为【尾音（蓝调）】，当【尾音（蓝调）】达到上限或受到致命攻击时，立即施放一次【咪…好生气！】并离开战斗。终末巡唱降临时，【咪…好生气！】造成的伤害提高，且波普自身受到的韧性伤害提高。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 8002130,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 8002130,
+    "name": "Poff (Blues)",
+    "desc": "An amiable Finality creature, found all over Terra Innominata.\\nThey communicate in a unique sonic language. Every poff has its own musical taste, and this particular kind favors melancholic blues.",
+    "monster_camp_id": 7,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 465,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_8002130.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 100,
+    "stance_base": 300,
+    "stance_count": 1,
+    "status_resistance_base": 0.1,
+    "child": [
+      {
+        "id": 8002130,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 800213001,
+            "skill_name": "Wild Swipe",
+            "skill_desc": "Deals minor Physical DMG to one designated target.",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 800213002,
+            "skill_name": "Meow... So Mad!",
+            "skill_desc": "Based on the Charge of \"Final Note (Blues)\", deals Physical DMG to all friendly targets other than this unit.",
+            "damage_type": "Physical",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 800213003,
+            "skill_name": "A Cat's Final Note",
+            "skill_desc": "DMG taken by this unit is reduced. Toughness DMG taken is converted into \"Final Note (Blues)\". When \"Final Note (Blues)\" reaches its cap or this unit takes a killing blow, it immediately uses \"Meow... So Mad!\" once and leaves combat. When Finality Chorus arrives, the DMG dealt by \"Meow... So Mad!\" increases, and Toughness DMG taken by the poff itself also increases.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 800213001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.5,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 800213001,
+            "skill_name": "Wild Swipe",
+            "skill_desc": "Deals minor Physical DMG to one designated target.",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 800213002,
+            "skill_name": "Meow... So Mad!",
+            "skill_desc": "Based on the Charge of \"Final Note (Blues)\", deals Physical DMG to all friendly targets other than this unit.",
+            "damage_type": "Physical",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 800213003,
+            "skill_name": "A Cat's Final Note",
+            "skill_desc": "DMG taken by this unit is reduced. Toughness DMG taken is converted into \"Final Note (Blues)\". When \"Final Note (Blues)\" reaches its cap or this unit takes a killing blow, it immediately uses \"Meow... So Mad!\" once and leaves combat. When Finality Chorus arrives, the DMG dealt by \"Meow... So Mad!\" increases, and Toughness DMG taken by the poff itself also increases.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 8002130,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8002130,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}

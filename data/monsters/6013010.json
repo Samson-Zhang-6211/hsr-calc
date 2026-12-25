@@ -1,0 +1,897 @@
+{
+  "id": "6013010",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "迷亡录音师",
+    "en": "Lost Recordist"
+  },
+  "meta": {
+    "rank": "Elite",
+    "weak": [
+      "Fire",
+      "Wind",
+      "Quantum"
+    ]
+  },
+  "zh": {
+    "id": 6013010,
+    "name": "迷亡录音师",
+    "desc": "篝火协会的外勤无名客，曾是拥有喜怒的人类，就像你我。受到严重的终末侵蚀后沦为终末的走卒，身体产生异变。其情绪和记忆化作存录终末波的磁盘，会将污染传递给其他生命。",
+    "monster_camp_id": 21,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 1395,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6013010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "Elite",
+    "speed_base": 100,
+    "stance_base": 480,
+    "stance_count": 2,
+    "status_resistance_base": 0.2,
+    "child": [
+      {
+        "id": 6013010,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 601301001,
+            "skill_name": "失温之触",
+            "skill_desc": "对指定我方单体造成量子属性伤害。",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301002,
+            "skill_name": "寻觅拥抱",
+            "skill_desc": "对我方全体造成量子属性伤害。",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301003,
+            "skill_name": "呓语循环往复",
+            "skill_desc": "施放该技能时，若处于【<u>磁化</u>】状态，对我方全体造成量子属性伤害，且自身每有1层【刻痕】效果，都会使我方全体降低一定比例的能量。随后，优先选择最后一个攻击过迷亡录音师的我方单体为目标，立即施放【失温之触】，随后施放【寻觅拥抱】；若处于【<u>录制</u>】状态，按【录制】期间记录的伤害降低生命值，若依然存活，对我方全体造成少量量子属性伤害。施放后移除【磁化】或【录制】状态，但由【刻痕】触发时不移除【磁化】状态。",
+            "damage_type": "Quantum",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              },
+              "601301002": {
+                "name": "录制",
+                "desc": "按一定比例记录自身受到的伤害，<color=#8492fa><u>逆时伤害</u></color>按更高比例记录，在下一次施放【呓语循环往复】时，损失相当于记录值的生命值。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301010,
+            "skill_name": "为何我被抛弃？",
+            "skill_desc": "进入【<u>磁化</u>】状态，恢复所有韧性并解除控制状态。每次受到我方攻击后叠加1层【刻痕】效果，【刻痕】达到<unbreak>15</unbreak>层且仍处于【磁化】状态时，立即解除自身的控制类负面状态并施放【呓语循环往复】。【刻痕】的层数在自身回合结束时清空。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301011,
+            "skill_name": "无魂的麻木",
+            "skill_desc": "【<u>磁化</u>】状态期间，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。被击破时，移除【磁化】状态，进入【<u>录制</u>】状态，并使自身下次行动延后，下次行动时施放【呓语循环往复】。【录制】状态下会按一定比例记录自身受到的伤害（<color=#8492fa><u>逆时伤害</u></color>比例更高），在下一次施放【呓语循环往复】时，损失相当于记录值的生命值。若记录伤害达到当前生命值，立即施放【呓语循环往复】。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "10000039": {
+                "name": "逆时伤害",
+                "desc": "受终末影响的角色造成的伤害。逆击破伤害属于逆时伤害。",
+                "param": []
+              },
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              },
+              "601301002": {
+                "name": "录制",
+                "desc": "按一定比例记录自身受到的伤害，<color=#8492fa><u>逆时伤害</u></color>按更高比例记录，在下一次施放【呓语循环往复】时，损失相当于记录值的生命值。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301013,
+            "skill_name": "受弃的执念",
+            "skill_desc": "【<u>磁化</u>】状态下自身受到的伤害大幅降低。受击破退出【磁化】状态时，受到等同于【磁化】期间所受伤害的一定比例的伤害，<color=#31b4b9><u>逆击破伤害</u></color>计入比例更高。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 601301001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.6,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 601301001,
+            "skill_name": "失温之触",
+            "skill_desc": "对指定我方单体造成量子属性伤害。",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301002,
+            "skill_name": "寻觅拥抱",
+            "skill_desc": "对我方全体造成量子属性伤害。",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301003,
+            "skill_name": "呓语循环往复",
+            "skill_desc": "施放该技能时，若处于【<u>磁化</u>】状态，对我方全体造成量子属性伤害，且自身每有1层【刻痕】效果，都会使我方全体降低一定比例的能量。随后，优先选择最后一个攻击过迷亡录音师的我方单体为目标，立即施放【失温之触】，随后施放【寻觅拥抱】；若处于【<u>录制</u>】状态，按【录制】期间记录的伤害降低生命值，若依然存活，对我方全体造成少量量子属性伤害。施放后移除【磁化】或【录制】状态，但由【刻痕】触发时不移除【磁化】状态。",
+            "damage_type": "Quantum",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              },
+              "601301002": {
+                "name": "录制",
+                "desc": "按一定比例记录自身受到的伤害，<color=#8492fa><u>逆时伤害</u></color>按更高比例记录，在下一次施放【呓语循环往复】时，损失相当于记录值的生命值。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301010,
+            "skill_name": "为何我被抛弃？",
+            "skill_desc": "进入【<u>磁化</u>】状态，恢复所有韧性并解除控制状态。每次受到我方攻击后叠加1层【刻痕】效果，【刻痕】达到<unbreak>15</unbreak>层且仍处于【磁化】状态时，立即解除自身的控制类负面状态并施放【呓语循环往复】。【刻痕】的层数在自身回合结束时清空。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301011,
+            "skill_name": "无魂的麻木",
+            "skill_desc": "【<u>磁化</u>】状态期间，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。被击破时，移除【磁化】状态，进入【<u>录制</u>】状态，并使自身下次行动延后，下次行动时施放【呓语循环往复】。【录制】状态下会按一定比例记录自身受到的伤害（<color=#8492fa><u>逆时伤害</u></color>比例更高），在下一次施放【呓语循环往复】时，损失相当于记录值的生命值。若记录伤害达到当前生命值，立即施放【呓语循环往复】。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "10000039": {
+                "name": "逆时伤害",
+                "desc": "受终末影响的角色造成的伤害。逆击破伤害属于逆时伤害。",
+                "param": []
+              },
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              },
+              "601301002": {
+                "name": "录制",
+                "desc": "按一定比例记录自身受到的伤害，<color=#8492fa><u>逆时伤害</u></color>按更高比例记录，在下一次施放【呓语循环往复】时，损失相当于记录值的生命值。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301013,
+            "skill_name": "受弃的执念",
+            "skill_desc": "【<u>磁化</u>】状态下自身受到的伤害大幅降低。受击破退出【磁化】状态时，受到等同于【磁化】期间所受伤害的一定比例的伤害，<color=#31b4b9><u>逆击破伤害</u></color>计入比例更高。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "601301001": {
+                "name": "磁化",
+                "desc": "受到的伤害大幅降低，但受到的<color=#31b4b9><u>逆击破伤害</u></color> 的削韧值大幅提高。每次受到我方攻击后叠加1层【刻痕】，叠加到指定层数后立即施放【呓语循环往复】。被击破时解除该状态并陷入【<u>录制</u>】状态。",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6013010,
+        "avatar_exp_reward": 150,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 1,
+        "avatar_exp_reward": 200,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 2,
+        "avatar_exp_reward": 250,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 3,
+        "avatar_exp_reward": 300,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 4,
+        "avatar_exp_reward": 350,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 5,
+        "avatar_exp_reward": 400,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 6,
+        "avatar_exp_reward": 400,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "id": 6013010,
+    "name": "Lost Recordist",
+    "desc": "A field Nameless of the Campfire Society, once human with joy and anger just like any other. Severe Finality contamination reduced them to a pawn of Finality, warping their flesh. Their emotions and memories became discs storing Finality waves, passing the contamination onto other living beings.",
+    "monster_camp_id": 21,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 1395,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6013010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "Elite",
+    "speed_base": 100,
+    "stance_base": 480,
+    "stance_count": 2,
+    "status_resistance_base": 0.2,
+    "child": [
+      {
+        "id": 6013010,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 601301001,
+            "skill_name": "Hypothermic Touch",
+            "skill_desc": "Deals Quantum DMG to one designated target.",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301002,
+            "skill_name": "Seeking Embrace",
+            "skill_desc": "Deals Quantum DMG to all targets.",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301003,
+            "skill_name": "Murmurs on Repeat",
+            "skill_desc": "When this ability is used, if in the \"<u>Magnetized</u>\" state, deals Quantum DMG to all targets, and for each stack of \"Notch\" this unit has, reduces all targets' Energy by a certain percentage. Then prioritizes the one target who last attacked the Lost Recordist to immediately use \"Hypothermic Touch\" on, before using \"Seeking Embrace.\" If in the \"<u>Recording</u>\" state, reduces HP based on the DMG recorded during \"Recording.\" If the target is still alive, deals minor Quantum DMG to all targets. Removes the \"Magnetized\" or \"Recording\" state after use, except when triggered by \"Notch,\" in which case the \"Magnetized\" state is not removed.",
+            "damage_type": "Quantum",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              },
+              "601301002": {
+                "name": "Recording",
+                "desc": "Records a certain percentage of DMG taken by this unit, with <color=#8492fa><u>Contra-Time DMG</u></color> recorded at a higher percentage. When next using \"Murmurs on Repeat,\" loses HP equal to the recorded value.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301010,
+            "skill_name": "Why Was I Abandoned?",
+            "skill_desc": "Enters the \"<u>Magnetized</u>\" state, restores all Toughness, and dispels Crowd Control debuffs. Gains 1 stack of \"Notch\" after each attack received from a target. When \"Notch\" reaches <unbreak>15</unbreak> stacks while this unit is still in the \"Magnetized\" state, immediately dispels all Crowd Control debuffs on this unit and uses \"Murmurs on Repeat.\" All stacks of \"Notch\" are removed at the end of this unit's turn.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301011,
+            "skill_name": "Soulless Apathy",
+            "skill_desc": "While in the \"<u>Magnetized</u>\" state, the Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. When Weakness Broken, removes the \"Magnetized\" state, enters the \"<u>Recording</u>\" state, and this unit's next action is delayed. When taking the next action, uses \"Murmurs on Repeat.\" While in the \"Recording\" state, records a percentage of DMG taken by this unit (<color=#8492fa><u>Contra-Time DMG</u></color> is recorded at a higher ratio). When \"Murmurs on Repeat\" is used next, loses HP equal to the recorded amount. If the recorded DMG reaches the current HP, \"Murmurs on Repeat\" is immediately used.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "10000039": {
+                "name": "Contra-Time DMG",
+                "desc": "DMG dealt by characters affected by the Finality. Contra-Break DMG falls under Contra-Time DMG.",
+                "param": []
+              },
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              },
+              "601301002": {
+                "name": "Recording",
+                "desc": "Records a certain percentage of DMG taken by this unit, with <color=#8492fa><u>Contra-Time DMG</u></color> recorded at a higher percentage. When next using \"Murmurs on Repeat,\" loses HP equal to the recorded value.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301013,
+            "skill_name": "Forsaken Obsession",
+            "skill_desc": "While in the \"<u>Magnetized</u>\" state, DMG taken by this unit greatly decreases. When exiting the \"Magnetized\" state from being Weakness Broken, takes DMG equal to a certain percentage of the DMG taken during the \"Magnetized\" state, with <color=#31b4b9><u>Contra-Break DMG</u></color> taken into account at a higher ratio.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 601301001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.6,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 601301001,
+            "skill_name": "Hypothermic Touch",
+            "skill_desc": "Deals Quantum DMG to one designated target.",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301002,
+            "skill_name": "Seeking Embrace",
+            "skill_desc": "Deals Quantum DMG to all targets.",
+            "damage_type": "Quantum",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 601301003,
+            "skill_name": "Murmurs on Repeat",
+            "skill_desc": "When this ability is used, if in the \"<u>Magnetized</u>\" state, deals Quantum DMG to all targets, and for each stack of \"Notch\" this unit has, reduces all targets' Energy by a certain percentage. Then prioritizes the one target who last attacked the Lost Recordist to immediately use \"Hypothermic Touch\" on, before using \"Seeking Embrace.\" If in the \"<u>Recording</u>\" state, reduces HP based on the DMG recorded during \"Recording.\" If the target is still alive, deals minor Quantum DMG to all targets. Removes the \"Magnetized\" or \"Recording\" state after use, except when triggered by \"Notch,\" in which case the \"Magnetized\" state is not removed.",
+            "damage_type": "Quantum",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              },
+              "601301002": {
+                "name": "Recording",
+                "desc": "Records a certain percentage of DMG taken by this unit, with <color=#8492fa><u>Contra-Time DMG</u></color> recorded at a higher percentage. When next using \"Murmurs on Repeat,\" loses HP equal to the recorded value.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301010,
+            "skill_name": "Why Was I Abandoned?",
+            "skill_desc": "Enters the \"<u>Magnetized</u>\" state, restores all Toughness, and dispels Crowd Control debuffs. Gains 1 stack of \"Notch\" after each attack received from a target. When \"Notch\" reaches <unbreak>15</unbreak> stacks while this unit is still in the \"Magnetized\" state, immediately dispels all Crowd Control debuffs on this unit and uses \"Murmurs on Repeat.\" All stacks of \"Notch\" are removed at the end of this unit's turn.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301011,
+            "skill_name": "Soulless Apathy",
+            "skill_desc": "While in the \"<u>Magnetized</u>\" state, the Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. When Weakness Broken, removes the \"Magnetized\" state, enters the \"<u>Recording</u>\" state, and this unit's next action is delayed. When taking the next action, uses \"Murmurs on Repeat.\" While in the \"Recording\" state, records a percentage of DMG taken by this unit (<color=#8492fa><u>Contra-Time DMG</u></color> is recorded at a higher ratio). When \"Murmurs on Repeat\" is used next, loses HP equal to the recorded amount. If the recorded DMG reaches the current HP, \"Murmurs on Repeat\" is immediately used.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "10000039": {
+                "name": "Contra-Time DMG",
+                "desc": "DMG dealt by characters affected by the Finality. Contra-Break DMG falls under Contra-Time DMG.",
+                "param": []
+              },
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              },
+              "601301002": {
+                "name": "Recording",
+                "desc": "Records a certain percentage of DMG taken by this unit, with <color=#8492fa><u>Contra-Time DMG</u></color> recorded at a higher percentage. When next using \"Murmurs on Repeat,\" loses HP equal to the recorded value.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 601301013,
+            "skill_name": "Forsaken Obsession",
+            "skill_desc": "While in the \"<u>Magnetized</u>\" state, DMG taken by this unit greatly decreases. When exiting the \"Magnetized\" state from being Weakness Broken, takes DMG equal to a certain percentage of the DMG taken during the \"Magnetized\" state, with <color=#31b4b9><u>Contra-Break DMG</u></color> taken into account at a higher ratio.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "601301001": {
+                "name": "Magnetized",
+                "desc": "DMG taken is greatly reduced, but Toughness Reduction of <color=#31b4b9><u>Contra-Break DMG<u></color> received greatly increases. Gains 1 stack of \"Notch\" after every attack received from an ally. After reaching a certain number of stacks, immediately uses \"Murmurs on Repeat.\" When Weakness Broken, dispels this state and enters the \"Recording\" state.",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6013010,
+        "avatar_exp_reward": 150,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 1,
+        "avatar_exp_reward": 200,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 2,
+        "avatar_exp_reward": 250,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 3,
+        "avatar_exp_reward": 300,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 4,
+        "avatar_exp_reward": 350,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 5,
+        "avatar_exp_reward": 400,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6013010,
+        "world_level": 6,
+        "avatar_exp_reward": 400,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 182014
+          },
+          {
+            "item_id": 183002
+          }
+        ]
+      }
+    ]
+  }
+}

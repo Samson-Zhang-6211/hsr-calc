@@ -181,6 +181,11 @@ const MANUAL_DEFAULTS: Record<CharId, { speed: string; energyRegen: string }> = 
   /** 4.7.51 新增：艾莲 1514（基础速度 96）/ 耀嘉音 1515（基础速度 99） */
   ellen: { speed: '96', energyRegen: '0' },
   yaojiayin: { speed: '99', energyRegen: '0' },
+  /** 4.8.51 终末新增 4 人（基础速度：流萤•末光 105 / 失乡客 102 / 开拓者 106） */
+  fireflyAfterflare: { speed: '105', energyRegen: '0' },
+  hearthlorn: { speed: '102', energyRegen: '0' },
+  trailblazerFinality: { speed: '106', energyRegen: '0' },
+  trailblazerFinality2: { speed: '106', energyRegen: '0' },
 };
 
 /** 战斗支持的全部角色（引擎 SUPPORTED_IDS 白名单；槽位可从这里添加） */
@@ -286,6 +291,10 @@ const BATTLE_CHAR_IDS: CharId[] = [
   'aventurine',
   'ellen',
   'yaojiayin',
+  'fireflyAfterflare',
+  'hearthlorn',
+  'trailblazerFinality',
+  'trailblazerFinality2',
 ];
 
 /** 队伍人数上限 = 引擎口径（`battle.ts` 的 1-4 名角色；游戏一场最多 4 人） */
@@ -392,6 +401,11 @@ export const BATTLE_ROSTER_ID: Record<CharId, string> = {
   /** 4.7.51 新增两人（名册 id = 数据文件名） */
   ellen: '1514',
   yaojiayin: '1515',
+  /** 4.8.51 终末新增 4 人（名册 id = 数据文件名） */
+  fireflyAfterflare: '1601',
+  hearthlorn: '1602',
+  trailblazerFinality: '8011',
+  trailblazerFinality2: '8012',
 };
 
 /** 战斗明细的一行：按伤害类型分组后的合计（isTotal = 多类型时的「总伤」行） */
@@ -499,6 +513,10 @@ export default function FullSimPage() {
   ashveil: '',
   ellen: '',
   yaojiayin: '',
+  fireflyAfterflare: '',
+  hearthlorn: '',
+  trailblazerFinality: '',
+  trailblazerFinality2: '',
   sanyueqi2: '',
   moze: '',
   feixiao: '',
@@ -1367,6 +1385,19 @@ export default function FullSimPage() {
       tech: t('timeline.team.actions.technique'),
       memSkill: t('timeline.team.actions.memSkill'),
       support: t('timeline.team.actions.memSupport'),
+      // 4.8.51 终末：终末技 / 强化战技 / 连携追加 / 逆时序曲 / 追击等
+      assist: t('timeline.team.actions.assist'),
+      skill2: t('timeline.team.actions.skill'),
+      skillHit: t('timeline.team.actions.skill'),
+      skill2Hit: t('timeline.team.actions.skill'),
+      ultHit: t('timeline.team.kinds.ult'),
+      xingyuan: t('timeline.team.actions.talent'),
+      nixu: t('timeline.team.actions.talent'),
+      dafuUltFollow: t('timeline.team.actions.talent'),
+      p06Follow: t('timeline.team.actions.talent'),
+      e6True: t('timeline.team.actions.talent'),
+      talentExtra: t('timeline.team.actions.talent'),
+      niPo: t('timeline.team.noteLabels.finNiPo'),
     };
     // 真实技能名（i18n skillNames 收录的角色技能码 → 「通用名·真实名」；未收录码回退通用名）
     const realName = t(`skillNames.${code}`, { defaultValue: '' });

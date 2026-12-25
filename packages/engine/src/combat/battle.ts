@@ -8,6 +8,8 @@ import {
   computeDirectDamage,
   computeDotDamage,
   computeElation,
+  computeFinalityBreak,
+  computeFinalityTime,
   computeSuperBreak,
   computeTrueDamage,
 } from '../damage.js';
@@ -273,6 +275,13 @@ export const ENERGY_MAX: Record<CharId, number> = {
   ellen: 240,
   /** 耀嘉音 1515：sp_need=240（1515.json zh.sp_need）——专武23067「消耗≥240」必然满足 */
   yaojiayin: 240,
+  /** 流萤•末光 1601：sp_need=100（1601.json zh.sp_need） */
+  fireflyAfterflare: 100,
+  /** 失乡客 1602：sp_need=220（1602.json zh.sp_need） */
+  hearthlorn: 220,
+  /** 开拓者•终末 8011/8012：sp_need=110（8011/8012.json zh.sp_need） */
+  trailblazerFinality: 110,
+  trailblazerFinality2: 110,
 };
 /** 晴歌大招【特邀嘉宾】额外气氛（151203 #2，全等级恒 2） */
 const GUEST_MOOD = 2;
@@ -3316,12 +3325,16 @@ const TRACE = {
     techEnergy: 10,
     techMult: 0.5,
   },
-  /** 耀嘉音 1515（1515.json 实读 2026-11-13；**4.7.53 E1/E2 重做** 2026-11-25；量子·同谐） */
+  /** 耀嘉音 1515（1515.json 实读 2026-11-13；**4.7.53 E1/E2 重做** 2026-11-25；**4.7.55 E2 二次重做** 2026-12-08；量子·同谐） */
   yaojiayin: {
     /** 战技151502：全队攻击力 += 自身攻击 ×#1 + #3（快照），持续 #2 回合（自身回合开始减 1） */
     skillAtkTurns: 3,
-    /** E2：战技攻击力额外 +12% 自身攻击 */
+    /** E2（4.7.55，params `[0.12,0.04,0.4]`）：战技攻击力额外 +12% 自身攻击（#1，保留）；
+     *  **每个【切分音】使我方全体暴伤 +#2=4%，上限 +#3=40%**（10 层封顶）。
+     *  ⚠ 4.7.53 的「切分音增伤覆盖全攻击类型」（`damageBonus` / `yaoE2All`）已由本版删除 */
     e2SkillAtkExtra: 0.12,
+    e2CritPerStack: 0.04,
+    e2CritCap: 0.4,
     /** 结界151503：#2 回合（自身回合开始减 1）、敌方易伤 #3、普攻附加伤害 #4 */
     fieldTurns: 4,
     /** 天赋151504：每次攻击 +1 层切分音、上限 #3=10、持续 #2=3 回合（整体刷新） */
@@ -3595,6 +3608,13 @@ export const ALLY_TARGET_KINDS: Readonly<Record<CharId, Readonly<Record<AllyActi
   /** 耀嘉音 1515：战技无敌方目标（支援）；普攻常态单体、战技强化后为【高歌，倾落华彩】全体
    *  → 记 aoe（强化态是常态）；终结技全体 */
   yaojiayin: { basic: 'aoe', skill: 'none', ult: 'aoe' },
+  /** 4.8.51 流萤•末光 1601：普攻单体 / 战技全体 / 终结技全体 */
+  fireflyAfterflare: { basic: 'single', skill: 'aoe', ult: 'aoe' },
+  /** 失乡客 1602：普攻单体 / 战技我方单体【大副】（无伤害段）/ 终结技全体 */
+  hearthlorn: { basic: 'single', skill: 'none', ult: 'aoe' },
+  /** 开拓者•终末 8011/8012：普攻单体 / 战技我方单体【末日信使】（无伤害段）/ 终结技全体 */
+  trailblazerFinality: { basic: 'single', skill: 'none', ult: 'aoe' },
+  trailblazerFinality2: { basic: 'single', skill: 'none', ult: 'aoe' },
 };
 
 /** 召唤物 → 主人（BattleStatus.summons 顺序；仅列主人已入队的召唤物，UI 排在主人卡右侧） */
@@ -3737,6 +3757,11 @@ const CHAR_PATH: Record<string, string> = {
   ellen: 'Warrior',
   /** 耀嘉音 1515：meta.path=Shaman（量子·同谐），嘲讽 100 */
   yaojiayin: 'Shaman',
+  // 4.8.51 终末：新命途 Finality（流萤•末光 1601 / 开拓者•终末 8011、8012）；失乡客 1602 仍是同谐 Shaman
+  fireflyAfterflare: 'Finality',
+  hearthlorn: 'Shaman',
+  trailblazerFinality: 'Finality',
+  trailblazerFinality2: 'Finality',
 };
 
 /** 命途等价名：CHAR_PATH 里 6 个旧名（瓦尔特/佩拉/桑博/卢卡/桂乃芬/赛飞儿）写的是 'Nihility'，
@@ -4033,6 +4058,8 @@ interface AttackSpec {
   /** 星魂附加乘区（zone 按 spec.source 的 holder 读取时的显式补充通道；
    * 腾荒E6无视防御/E1抗穿的龙灵同袍段——source='longling' 的 holder 读不到同袍身上的效果） */
   zoneExtras?: { defIgnore?: number; resPenetration?: number };
+  /** 4.8.51 终末：本段伤害的类型覆盖（'time'=逆时伤害 / 'break'=逆击破伤害；缺省=自动判定） */
+  finalityKind?: 'time' | 'break';
   /** 欢愉伤害通道（非空时走 computeElation，kind='elation'）：
    * 不吃攻击力/常规增伤区，base = 欢愉基础值(7535.107)×multiplier，吃双暴与公共乘区 */
   elation?: {
@@ -4065,6 +4092,7 @@ const DEFAULT_LEVELS: SkillLevels = {
   memoSkill: 6,
   memoTalent: 6,
   elationSkill: 10,
+  assist: 10,
 };
 
 /** 技能等级上限（星魂 E3/E5 提高后按 rank 文本括注封顶：普攻/忆灵技/忆灵天赋 ≤10，其余 ≤15） */
@@ -4076,6 +4104,7 @@ const SKILL_LEVEL_CAP: Record<keyof SkillLevels, number> = {
   memoSkill: 10,
   memoTalent: 10,
   elationSkill: 15,
+  assist: 15,
 };
 
 /** 星魂 E3/E5 技能等级提高（data/characters/{id}.json zh.ranks[3]/[5].desc；E3 ≥3 星魂生效、E5 ≥5 生效）。
@@ -4236,6 +4265,13 @@ const EIDOLON_SKILL_UP: Partial<
   ellen: { e3: { skill: 2, talent: 2 }, e5: { ult: 2, basic: 1 } },
   // 耀嘉音 1515 E3 战技+2/天赋+2；E5 终结技+2/普攻+1（1515.json zh.ranks[3]/[5].desc 实读）
   yaojiayin: { e3: { skill: 2, talent: 2 }, e5: { ult: 2, basic: 1 } },
+  // 4.8.51 终末：流萤•末光 1601 E3 战技+2/天赋+2/终末技+1；E5 终结技+2/普攻+1/终末技+1
+  fireflyAfterflare: { e3: { skill: 2, talent: 2, assist: 1 }, e5: { ult: 2, basic: 1, assist: 1 } },
+  // 失乡客 1602 E3 战技+2/天赋+2；E5 终结技+2/普攻+1（无终末技）
+  hearthlorn: { e3: { skill: 2, talent: 2 }, e5: { ult: 2, basic: 1 } },
+  // 开拓者•终末 8011/8012 E3 战技+2/天赋+2/终末技+1；E5 终结技+2/普攻+1/终末技+1
+  trailblazerFinality: { e3: { skill: 2, talent: 2, assist: 1 }, e5: { ult: 2, basic: 1, assist: 1 } },
+  trailblazerFinality2: { e3: { skill: 2, talent: 2, assist: 1 }, e5: { ult: 2, basic: 1, assist: 1 } },
     topaz: { e3: { skill: 2, basic: 1 }, e5: { ult: 2, talent: 2 } },
   };
 
@@ -4794,6 +4830,16 @@ function* battleSteps(
       case 'yaojiayin':
         // 战技（全队攻击 + 强化普攻）到期 → 补战技；强化期间普攻自动走【高歌，倾落华彩】
         return yaoSkillTurns <= 0 && ctx.sp >= 1 ? 'skill' : 'basic';
+      case 'fireflyAfterflare':
+        // 4.8.51：战技（全体逆击破+削韧）为主 → SP 足时战技，否则普攻（终结技由能量/萤火激活自动插队）
+        return ctx.sp >= 1 ? 'skill' : 'basic';
+      case 'hearthlorn':
+        // 4.8.51：战技=指定【大副】+进入【远航】（强化战技）→【远航】中施放强化战技；否则未挂大副且 SP 足时开战技
+        return finYuanHang > 0 || (ctx.sp >= 1 && finDaFu === '') ? 'skill' : 'basic';
+      case 'trailblazerFinality':
+      case 'trailblazerFinality2':
+        // 4.8.51：战技=指定【末日信使】→ 未挂信使且 SP 足时战技，否则普攻
+        return ctx.sp >= 1 && finMoRi === '' ? 'skill' : 'basic';
       case 'blade':
         // 地狱变中普攻=强化普攻；否则战技进入地狱变
         return bladeInHell() ? 'basic' : 'skill';
@@ -4944,7 +4990,7 @@ function* battleSteps(
     const add = (bonus?: Partial<Record<keyof SkillLevels, number>>): void => {
       if (!bonus) return;
       for (const k of Object.keys(bonus) as (keyof SkillLevels)[]) {
-        out[k] = Math.min(SKILL_LEVEL_CAP[k], out[k] + (bonus[k] ?? 0));
+        out[k] = Math.min(SKILL_LEVEL_CAP[k], (out[k] ?? 0) + (bonus[k] ?? 0));
       }
     };
     add(up.e3);
@@ -5144,6 +5190,13 @@ function* battleSteps(
     ellen: ENERGY_MAX.ellen / 2,
     /** 耀嘉音 1515：无开局回能行迹 → 初始=上限50%（120/240） */
     yaojiayin: ENERGY_MAX.yaojiayin / 2,
+    /** 流萤•末光 1601：不靠能量（萤火 0..100 激活终结技）→ 能量恒 0 */
+    fireflyAfterflare: 0,
+    /** 失乡客 1602：无开局回能行迹 → 初始=上限50% */
+    hearthlorn: ENERGY_MAX.hearthlorn / 2,
+    /** 开拓者•终末 8011/8012：无开局回能行迹 → 初始=上限50% */
+    trailblazerFinality: ENERGY_MAX.trailblazerFinality / 2,
+    trailblazerFinality2: ENERGY_MAX.trailblazerFinality2 / 2,
   };
   let stacks = techniques ? 6 : 3;
   let mood = 0;
@@ -16072,6 +16125,8 @@ const STAGE_NS_ULT_LAUGH = 5;
   const moduleReviveUsed = new Set<string>();
   /** 模块回合开始产生的散落备注（charAction 后并入本次行动事件——tailsPendingNotes 同款） */
   let modulePendingNotes: string[] = [];
+  /** 4.8.51 终末：逆击破等散落备注（由 record 并入下一个事件 note） */
+  let finPendingNotes: string[] = [];
 
   /** 角色模块 ctx 组装：把本闭包里已有的状态/helper 映射成 `CharModuleCtx`。
    *  模块不 import battle.ts（避免循环依赖），所需状态全由这里传入；只做接线，不改任何数值。 */
@@ -16394,6 +16449,8 @@ const STAGE_NS_ULT_LAUGH = 5;
     '20023', '20024', '21064', '21065', '21066', '22007', '22009', '23055', '23057', '23058', '24006',
     // 4.7.51 新增专武（2026-11-13 接入）：23066 雨天请勿排班（毁灭/艾莲）、23067 闪亮如她（同谐/耀嘉音）
     '23066', '23067',
+    // 4.8.51 终末批（2026-12-25 接入）：21063 / 21067（4★）、23068 / 23069 / 23070（5★）
+    '21063', '21067', '23068', '23069', '23070',
   ]) {
     const wearers = members.filter((m) => m.lightconeId === lcId && lcPathOk(m.id, lcId));
     if (wearers.length === 0) continue;
@@ -17641,6 +17698,8 @@ const STAGE_NS_ULT_LAUGH = 5;
     if (id === 'firefly' && fireflyCombustion) return false;
     // 白厄：火种 12 激活；变身期间禁终结技
     if (id === 'phainon') return !phainonForm && phainonSeed >= TRACE.phainon.seedNeed;
+    // 4.8.51 流萤•末光：不靠能量 →【萤火】达到 100 可激活终结技（160104 #3）
+    if (id === 'fireflyAfterflare') return finYingHuo >= 100 - 1e-9;
     return energy[id] >= ENERGY_MAX[id] || (id === 'qingge' && qgCharges > 0);
   }
   const statusOf = (): BattleStatus => ({
@@ -17827,6 +17886,11 @@ const STAGE_NS_ULT_LAUGH = 5;
   };
 
   const record = (e: Omit<CombatEvent, 'note'> & { note?: string[] }): void => {
+    // 4.8.51 终末散落备注（finPendingNotes）并入当前事件
+    if (finPendingNotes.length > 0) {
+      e.note = [...(e.note ?? []), ...finPendingNotes];
+      finPendingNotes = [];
+    }
     // 遗器 134「贪噬禁果的异端」4pc：装备者施放普攻后 → 攻击力 +20%（2 回合）
     if (e.kind === 'action' && e.action === 'basic' && e.unitId && ids.has(e.unitId as CharId)) {
       relic134OnBasic(e.unitId as CharId);
@@ -26323,6 +26387,16 @@ const STAGE_NS_ULT_LAUGH = 5;
     // 2026-11-06 裁定③：破韧不再瞬间回满韧性条（否则同一破韧窗口会反复击破）；
     // 改由敌方【恢复回合】回满（monsterTurn 开头），窗口内不再扣条、不再触发击破。
     mon.toughness = 0;
+    // 4.8.51 终末：终末巡唱期间弱点被击破 → 【入梦】；流萤 point06 破韧回萤火；E2 强化战技破韧 → 额外回合
+    if (finSing && ids.has('fireflyAfterflare')) finApplyRuMeng(target);
+    finFfP06OnBreak(mon.enemyClass === 'elite');
+    if (
+      finSing &&
+      spec.source === 'fireflyAfterflare' &&
+      (spec.attackKind ?? '') === 'skill'
+    ) {
+      finFfE2Extra();
+    }
     // 【强化防御】（皮糙肉厚 406401208）：被弱点击破后解除
     if (mon.buffs.buffs.some((b) => b.labelKey === 'hardenedDefence')) {
       removeBuffInstance(mon.buffs, { key: 'dmgReduction', source: 'judge', labelKey: 'hardenedDefence' });
@@ -26411,11 +26485,19 @@ const STAGE_NS_ULT_LAUGH = 5;
       boothillEndStandoff(pocketNotes);
     }
     const breakSkillCode = `${spec.skillCode}.break`;
+    // 4.8.51：终末巡唱期间（终末•逆击破状态）上述四人的击破伤害升级为逆击破伤害（enhanced.1 近似）
+    const finBreakUp =
+      finSing &&
+      (ids.has('fireflyAfterflare') ||
+        breakOwner === 'lingsha' ||
+        breakOwner === 'boothill' ||
+        breakOwner === 'rappa' ||
+        breakOwner === 'fireflyAfterflare');
     seqs.push(
       pushHit(
         trigger,
         { ...spec, skillCode: breakSkillCode, note: 'break', target },
-        'breakTrigger',
+        finBreakUp ? 'finalityBreak' : 'breakTrigger',
       ),
     );
     const breakTrue = pushTrueDamage(trigger.total, {
@@ -26992,8 +27074,11 @@ const STAGE_NS_ULT_LAUGH = 5;
     const critLocked = !!spec.critFixed;
     const fjCritSource = (spec.panelSource ?? spec.source) === 'fengjin' || spec.source === 'xiaoyika';
     const wcb = warriorCritBonus(spec.panelSource ?? spec.source);
+    const finOwnerUnit = ownerOfUnit(spec.panelSource ?? spec.source);
     let critRate0 = spec.critRate + (critLocked ? 0 : buffSum(holder.buffs, 'critRate'));
     if (!critLocked) critRate0 += wcb.rate;
+    // 4.8.51 终末：新角色/光锥/遗器的静态暴击率加成（160104/21063/E2 等）
+    if (!critLocked && ids.has(finOwnerUnit)) critRate0 += finCritRateDynamic(finOwnerUnit);
     // 风堇 point06「...」：风堇/小伊卡暴击率 +100%（上限 100%，2026-10 接入）
     if (!critLocked && fjCritSource) {
       critRate0 = Math.min(1, critRate0 + TRACE.fengjin.point06CritRate);
@@ -27019,6 +27104,8 @@ const STAGE_NS_ULT_LAUGH = 5;
     }
     let critDmg = spec.critDmg + (critLocked ? 0 : buffSum(holder.buffs, 'critDmg'));
     if (!critLocked) critDmg += wcb.dmg;
+    // 4.8.51 终末：新角色/光锥/遗器的动态暴伤加成（23068/23069/21067/160202 航迹/开拓者 E2）
+    if (!critLocked && ids.has(finOwnerUnit)) critDmg += finCritDmgDynamic(finOwnerUnit);
     // 耀嘉音 1515 行迹 point06「幻想音阶」暴伤半句：攻击力 >2000 时每超 200 点 → 暴伤 +20%，
     // 上限 +200%（2026-11-13 用户裁定：param #5=2 按 200% 解释）
     if (!critLocked && (spec.panelSource ?? spec.source) === 'yaojiayin') {
@@ -27442,33 +27529,97 @@ const STAGE_NS_ULT_LAUGH = 5;
       const xlP08Pen = xilianP08ResPen();
       if (xlP08Pen > 0) snapshot.resPenetration += xlP08Pen;
     }
-    const result = computeDirectDamage({
-      statValue,
-      multiplier: spec.multiplier,
-      damageBonus,
-      critRate,
-      critDmg,
-      critMode,
-      critRand: rand01,
-      // 批5·315都兰：每层【功勋】→ 装备者追加攻击伤害+5%（独立乘区）
-      // 那刻夏 E6：最终伤害 ×1.3（仅直伤；与都兰独立乘区相乘）
-      independentMultiplier:
-        (relic315Followup !== null
-          ? 1 + relic315Stacks(relic315Followup) * RS315_FOLLOWUP_DMG_PER
-          : 1) *
-        ((spec.panelSource ?? spec.source) === 'anaxa' && anaxaEidolon() >= 6
-          ? TRACE.anaxa.eidolon6Mult
-          : 1) *
-        // 远坂凛 E2：我方全体造成的战技伤害 ×1.3（独立乘区）
-        (ids.has('rin') && rinEidolon() >= 2 && spec.attackKind === 'skill'
-          ? TRACE.rin.eidolon2TeamSkillMult
-          : 1) *
-        // 长夜月 E1「睡吧，长夜有所梦」：我方忆灵伤害为原伤害的 120/125/130/150%（按场上敌方目标数）
-        (isMemoSpirit(spec.source) ? changyeyueE1Mult() : 1),
-      common: { ...snapshot, vulnerability: snapshot.vulnerability },
-    });
+    const finKind = spec.finalityKind ?? finAutoKind(spec, finOwnerUnit, lcAttackKind);
+    if (finKind === 'break' && finIsActive()) snapshot.defIgnore += finLcDefIgnore(finOwnerUnit, 'break');
+    const finSnap = snapshot;
+    const baseIndependent =
+      (relic315Followup !== null
+        ? 1 + relic315Stacks(relic315Followup) * RS315_FOLLOWUP_DMG_PER
+        : 1) *
+      ((spec.panelSource ?? spec.source) === 'anaxa' && anaxaEidolon() >= 6
+        ? TRACE.anaxa.eidolon6Mult
+        : 1) *
+      // 远坂凛 E2：我方全体造成的战技伤害 ×1.3（独立乘区）
+      (ids.has('rin') && rinEidolon() >= 2 && spec.attackKind === 'skill'
+        ? TRACE.rin.eidolon2TeamSkillMult
+        : 1) *
+      // 长夜月 E1「睡吧，长夜有所梦」：我方忆灵伤害为原伤害的 120/125/130/150%（按场上敌方目标数）
+      (isMemoSpirit(spec.source) ? changyeyueE1Mult() : 1);
+    let result: {
+      total: number;
+      factors: readonly { key: string; value: number }[];
+      expectedCrit?: number;
+    };
+    if (finKind === 'break') {
+      // 4.8.51 逆击破伤害：攻击×倍率×削韧系数×(1+击破特攻/击破增伤/逆击破加成/终阶增幅)×暴击×公共；不吃增伤
+      const finHold = holderOf(finOwnerUnit);
+      const beNow =
+        panelOf(finOwnerUnit).breakEffect +
+        buffSum(finHold.buffs, 'breakEffect') +
+        finLcBreakEffect(finOwnerUnit) +
+        // 乱破 point06（enhanced 近似）：1106? 略；1601 point07 对弱点无效目标已走倍率
+        0;
+      const stanceEff = finEffectiveStanceFor(spec, mon);
+      result = computeFinalityBreak({
+        statValue,
+        multiplier: spec.multiplier,
+        breakEffect: beNow,
+        breakDmgBoost: buffSum(holder.buffs, 'breakDmgBoost'),
+        stancePoints: stanceEff > 0 ? stanceEff : 30,
+        finalityBreakBaseMult: finBaseBreakMult(),
+        breakBonus: finBreakBonus(spec.panelSource ?? spec.source),
+        tierBonus: finTierBonus(spec.panelSource ?? spec.source),
+        critRate,
+        critDmg: critDmg + finRevCritDmg(spec.panelSource ?? spec.source),
+        critMode,
+        critRand: rand01,
+        breakVuln: finSnap.breakVulnerability ?? 0,
+        // 流萤 point07：我方对处于弱点无效状态的敌方目标造成的逆击破伤害倍率 ×2.5（p[0]=2.5，假设见 HANDOFF）
+        independentMultiplier:
+          baseIndependent *
+          (ids.has('fireflyAfterflare') && finWeakVoid(target as MonsterId) ? 2.5 : 1),
+        common: { ...finSnap, vulnerability: finSnap.vulnerability },
+      });
+    } else if (finKind === 'time') {
+      // 4.8.51 逆时伤害：直伤骨架 + 基础逆时/逆时加成/终阶增幅/逆时暴伤/受到逆时伤害
+      result = computeFinalityTime({
+        statValue,
+        multiplier: spec.multiplier,
+        damageBonus,
+        critRate,
+        critDmg: critDmg + finRevCritDmg(spec.panelSource ?? spec.source),
+        critMode,
+        critRand: rand01,
+        finalityTimeBaseMult: finBaseTimeMult(),
+        reverseBonus: finReverseBonus(spec.panelSource ?? spec.source),
+        tierBonus: finTierBonus(spec.panelSource ?? spec.source),
+        reverseVuln: finReverseVuln(target as MonsterId),
+        independentMultiplier: baseIndependent,
+        common: { ...finSnap, vulnerability: finSnap.vulnerability },
+      });
+    } else {
+      result = computeDirectDamage({
+        statValue,
+        multiplier: spec.multiplier,
+        damageBonus,
+        critRate,
+        critDmg,
+        critMode,
+        critRand: rand01,
+        // 批5·315都兰：每层【功勋】→ 装备者追加攻击伤害+5%（独立乘区）
+        // 那刻夏 E6：最终伤害 ×1.3（仅直伤；与都兰独立乘区相乘）
+        independentMultiplier: baseIndependent,
+        common: { ...snapshot, vulnerability: snapshot.vulnerability },
+      });
+    }
     const seqs: number[] = [];
-    seqs.push(pushHit(result, { ...spec, target }, 'direct'));
+    seqs.push(
+      pushHit(
+        result,
+        { ...spec, target },
+        finKind === 'break' ? 'finalityBreak' : finKind === 'time' ? 'finalityTime' : 'direct',
+      ),
+    );
     // ===== 削韧分段（2026-11-06 用户裁定①）：破韧那一击拆成「击破前段 / 破韧后段」，
     //   前段归大丽花结界，后段（含溢出段）归忘归人 / 共舞者 / 流萤β ─────────────────
     const { preToughPortion, postToughPortion } = toughnessPortionsOf(spec, mon);
@@ -27562,7 +27713,10 @@ const STAGE_NS_ULT_LAUGH = 5;
     }
     // 削韧
     if (spec.stance > 0) {
-      const beff = 1 + buffSum(spec.attackerBuffs.buffs, 'breakEfficiency');
+      const beff =
+        1 +
+        buffSum(spec.attackerBuffs.buffs, 'breakEfficiency') +
+        (finIsActive() ? finBreakEfficiencyBonus(spec.panelSource ?? spec.source) : 0);
         const eff =
           (spec.ignoreWeakness || mon.weaknesses.has(spec.element)
             ? spec.stance
@@ -27590,6 +27744,11 @@ const STAGE_NS_ULT_LAUGH = 5;
               mon.cloudToughness = mon.maxToughness * TRACE.fugue.talentCloudToughnessPct;
             }
           }
+          // 4.8.51 终末：终末能/萤火（按削韧值）
+          if (finIsActive()) finOnToughness(spec, target as MonsterId, eff, false);
+        } else if (finSing && ids.has('fireflyAfterflare')) {
+          // 4.8.51：终末巡唱期间，已破韧目标按受到的削韧值累积【逆韧性】（满上限 → 逆击破）
+          finOnToughness(spec, target as MonsterId, eff, true);
         }
     }
     // 虚无批 on-hit 挂载（直伤段：21015攻陷 / 23006游丝 / 23024泡影 / 23022先知层）
@@ -32536,6 +32695,72 @@ const STAGE_NS_ULT_LAUGH = 5;
           notes.push('yaoZeroSolo');
         }
         notes.push('yaojiayinUlt');
+      } else if (m.id === 'fireflyAfterflare') {
+        // 4.8.51 流萤•末光 终结技 160103：消耗全部【萤火】；全体 320% 火逆击破 + 6 次对最高血目标
+        // 5 点削韧 + 160% 火逆击破；E2 追加全属性固定削韧（原韧性上限 20%，10~300）
+        const p = skillParams('160103', lv.ult);
+        finYingHuo = 0;
+        energy[m.id] = 0;
+        const stanceFf = stanceOf('160103', lv.ult);
+        for (const t of aliveMonsters()) {
+          hitSeqs.push(
+            ...finDeal('fireflyAfterflare', {
+              skillCode: 'fireflyAfterflare.ult',
+              element: 'Fire',
+              multiplier: p[0] ?? 3.2,
+              stance: stanceFf,
+              target: t,
+              attackKind: 'ult',
+              mode: 'break',
+            }),
+          );
+        }
+        const nHit = Math.round(p[2] ?? 6);
+        for (let i = 0; i < nHit; i += 1) {
+          const alive = aliveMonsters();
+          if (alive.length === 0) break;
+          const t = alive.reduce((a, b) => (monsters[a].hp >= monsters[b].hp ? a : b));
+          hitSeqs.push(
+            ...finDeal('fireflyAfterflare', {
+              skillCode: 'fireflyAfterflare.ultHit',
+              element: 'Fire',
+              multiplier: p[3] ?? 1.6,
+              stance: p[1] ?? 5,
+              target: t,
+              attackKind: 'ult',
+              mode: 'break',
+            }),
+          );
+        }
+        if (fireflyEid() >= 2) {
+          for (const t of aliveMonsters()) {
+            const mon = monsters[t];
+            const cut = Math.min(300, Math.max(10, mon.maxToughness * 0.2));
+            hitSeqs.push(...finDirectToughnessCut(t, cut));
+          }
+          notes.push('finFfE2');
+        }
+        finOnUltCast('fireflyAfterflare', notes, hitSeqs);
+        notes.push('fireflyAfterflareUlt');
+      } else if (m.id === 'hearthlorn') {
+        // 4.8.51 失乡客 终结技 160203
+        energy[m.id] = 0;
+        gainEnergy(m.id, 5);
+        finHearthUlt(notes, hitSeqs);
+      } else if (m.id === 'trailblazerFinality' || m.id === 'trailblazerFinality2') {
+        // 4.8.51 开拓者•终末 终结技 801103/801203
+        finTbUlt(m.id, notes, hitSeqs);
+      }
+      // 4.8.51 失乡客 160204：开拓片场 大副施放终结技 → 失乡客立即施放 1 次视为追加攻击的强化战技（每回合 1 次）
+      if (
+        ids.has('hearthlorn') &&
+        m.id === finDaFu &&
+        !finFinalityStage() &&
+        finYuanHang > 0 &&
+        !finDafuUltUsed
+      ) {
+        finDafuUltUsed = true;
+        finDafuUltPending = true;
       }
       // 专武23066 雨天请勿排班（毁灭）：4.7.53 起【冰饮】**战斗开始时或施放终结技时**获得 3 回合
       //（删除旧「单次消耗 ≥200 能量」门槛；普攻与终结技伤害无视 #3 防御，与【零食】同时在手 → 额外无视 #4）
@@ -33297,13 +33522,17 @@ const STAGE_NS_ULT_LAUGH = 5;
    * 切分音（天赋151504）派生 buff 同步：
    * - `basicDmgBonus` ×层数（仅普攻通道消费，见 dealAttackInner）；
    * - 行迹 point08：持有层数时全队造成的伤害 +40%（damageBonus）；
-   * - E2（4.7.53 重做）：该增伤对**除普攻外的其他攻击类型**同样生效 → 不再要求结界、不再要求 E1，
-   *   直接以 `damageBonus` ×层数覆盖全攻击类型。
+   * - E2（4.7.55 重做）：**每层切分音 → 我方全体暴伤 +4%，上限 +40%**（`critDmg`，全攻击类型自然受益）。
+   *   ⚠ 4.7.53 的「该增伤覆盖全攻击类型」（`damageBonus` / `yaoE2All`）已删除。
    */
   function yaojiayinSyncStacks(): void {
     if (!ids.has('yaojiayin')) return;
     const p = skillParams('151504', levelsOf('yaojiayin').talent);
     const eid = yaojiayinEidolon();
+    const e2Crit = Math.min(
+      TRACE.yaojiayin.e2CritCap,
+      TRACE.yaojiayin.e2CritPerStack * yaoStacks,
+    );
     for (const h of allHolders()) {
       if (yaoStacks > 0) {
         addBuff(h, {
@@ -33326,21 +33555,21 @@ const STAGE_NS_ULT_LAUGH = 5;
         });
         if (eid >= 2) {
           addBuff(h, {
-            key: 'damageBonus',
-            value: p[0],
-            stacks: yaoStacks,
+            key: 'critDmg',
+            value: e2Crit,
+            stacks: 1,
             duration: -1,
             tick: 'permanent',
             source: 'yaojiayin',
-            labelKey: 'yaoE2All',
+            labelKey: 'yaoE2Crit',
           });
         } else {
-          removeBuffInstance(h, { key: 'damageBonus', source: 'yaojiayin', labelKey: 'yaoE2All' });
+          removeBuffInstance(h, { key: 'critDmg', source: 'yaojiayin', labelKey: 'yaoE2Crit' });
         }
       } else {
         removeBuffInstance(h, { key: 'basicDmgBonus', source: 'yaojiayin', labelKey: 'yaoSeg' });
         removeBuffInstance(h, { key: 'damageBonus', source: 'yaojiayin', labelKey: 'yaoP08' });
-        removeBuffInstance(h, { key: 'damageBonus', source: 'yaojiayin', labelKey: 'yaoE2All' });
+        removeBuffInstance(h, { key: 'critDmg', source: 'yaojiayin', labelKey: 'yaoE2Crit' });
       }
     }
   }
@@ -33518,6 +33747,1036 @@ const STAGE_NS_ULT_LAUGH = 5;
       zeroLineGuard = false;
     }
     return seqs;
+  }
+
+  // ==========================================================================
+  // ===================== 4.8.51 终末（Finality）体系 =========================
+  // 口径：按文案字面 + 引擎既有超击破/直伤骨架类推（全部假设见
+  // docs/HANDOFF-4.8.51-impact.md 第八节；用户 2026-12-24 裁定「先落一版」）。
+  // ==========================================================================
+  const FINALITY_PATH_IDS: readonly CharId[] = [
+    'fireflyAfterflare',
+    'trailblazerFinality',
+    'trailblazerFinality2',
+  ];
+  const FINALITY_ENERGY_MAX = 1000;
+  /** 终末能（0..1000，全队共享） */
+  let finEnergy = 0;
+  /** 终末巡唱进行中 */
+  let finSing = false;
+  /** 本次巡唱：终焉计时基础速度（160132 #1=70 / 801132 #1=80） */
+  let finClockSpeed = 70;
+  /** 本次巡唱的开唱者（终末领队） */
+  let finSinger: CharId | null = null;
+  /** 流萤•末光【萤火】（0..100 → 可激活终结技；判定见 ultReadyOf 特例） */
+  let finYingHuo = 0;
+  /** 【星愿】（2 点触发连携追加攻击） */
+  let finXingYuan = 0;
+  /** 失乡客【航迹】 */
+  let finHangJi = 0;
+  let finHangJiCap: number;
+  /** 【大副】/【远航】剩余回合 /【末日信使】 */
+  let finDaFu: CharId | '' = '';
+  let finYuanHang = 0;
+  let finMoRi: CharId | '' = '';
+  /** 开拓者【充能】（0..6，达 6 消耗并发天赋追加攻击） */
+  let finChongNeng = 0;
+  /** 巡唱内计数 */
+  let finP07Count = 0;
+  let finE1EnergySum = 0;
+  /** 失乡客回合内计数（回合开始时重置） */
+  let finDafuUltUsed = false;
+  let finNiXuUsed = 0;
+  let finP06Used = false;
+  /** 开拓片场：大副施放终结技 → 失乡客追击（160204；主循环按标记补结算） */
+  let finDafuUltPending = false;
+  /** 流萤 E2 每回合 1 次额外回合 */
+  let finE2ExtraUsed = false;
+  let finTbP07Count = 0;
+  let finTbWeakActor: CharId | null = null;
+  let finTbWeakUsedAction = 0;
+  let finTbE4Left = 0;
+  let finNiXuBuffTurns = 0;
+  /** 开拓者当前终末状态（801130：逆击破 or 逆时） */
+  let finTbState: 'break' | 'time' = 'break';
+  /** 23068【曦光】持有（键=装备者） */
+  const finXiGuang = new Map<string, boolean>();
+  /** 流萤 E1 判定「流萤施加的逆韧性」= 队内有流萤 */
+  function finNote(n: string): void {
+    finPendingNotes.push(n);
+  }
+  function finLeaderId(): CharId | null {
+    for (const m of members) if (FINALITY_PATH_IDS.includes(m.id)) return m.id;
+    return null;
+  }
+  function finIsActive(): boolean {
+    return finLeaderId() !== null;
+  }
+  /** 终末片场（队伍中存在终末命途角色）＝终末片场；否则开拓片场 */
+  function finFinalityStage(): boolean {
+    return finIsActive();
+  }
+  function fireflyEid(): number {
+    return ids.has('fireflyAfterflare')
+      ? (memberOf('fireflyAfterflare').eidolonLevel ?? 0)
+      : 0;
+  }
+  function hearthEid(): number {
+    return ids.has('hearthlorn') ? (memberOf('hearthlorn').eidolonLevel ?? 0) : 0;
+  }
+  function tbFinId(): CharId | null {
+    return ids.has('trailblazerFinality')
+      ? 'trailblazerFinality'
+      : ids.has('trailblazerFinality2')
+        ? 'trailblazerFinality2'
+        : null;
+  }
+  function tbFinEid(): number {
+    const id = tbFinId();
+    return id ? (memberOf(id).eidolonLevel ?? 0) : 0;
+  }
+  /** 失乡客【航迹】上限：基础 20（160202 #4）；E2 再 +10 且入场 +10 */
+  function finHangJiMax(): number {
+    return 20 + (hearthEid() >= 2 ? 10 : 0);
+  }
+  /** 终末能获取效率：23069（终末片场 +p[4]）+ 160132 #4（巡唱外 +1%） */
+  function finEnergyEff(): number {
+    let eff = 1;
+    if (finFinalityStage()) {
+      for (const m of members) {
+        const p = lcWearerParamOf('23069', m.id);
+        if (p) eff += p[4] ?? 0;
+      }
+    }
+    if (!finSing && ids.has('fireflyAfterflare')) {
+      const p = skillParams('160132', levelsOf('fireflyAfterflare').assist ?? 10);
+      eff += (p[3] ?? 0) * 0.01;
+    }
+    return eff;
+  }
+  function finGainEnergy(base: number): void {
+    if (base <= 0) return;
+    finEnergy = Math.min(FINALITY_ENERGY_MAX, finEnergy + base * finEnergyEff());
+  }
+  /** 基础逆击破伤害提高（160130 #1，流萤在场）：所有逆击破伤害 × (1+Σ) */
+  function finBaseBreakMult(): number {
+    if (!ids.has('fireflyAfterflare')) return 1;
+    return 1 + (skillParams('160130', levelsOf('fireflyAfterflare').talent)[0] ?? 0);
+  }
+  /** 基础逆时伤害提高（8011/8012 的 801130 #2 + 失乡客 160230 终末片场 #2） */
+  function finBaseTimeMult(): number {
+    let v = 0;
+    const tb = tbFinId();
+    if (tb) {
+      const p = skillParams(
+        tb === 'trailblazerFinality' ? '801130' : '801230',
+        levelsOf(tb).talent,
+      );
+      v += p[1] ?? 0;
+    }
+    if (ids.has('hearthlorn') && finFinalityStage()) {
+      const p = skillParams('160230', levelsOf('hearthlorn').talent);
+      v += p[1] ?? 0;
+    }
+    return 1 + v;
+  }
+  /** 逆时伤害加成（加算组）：开拓者 E4 / 大副（160204 #3 + E2 航迹 + 逆时序曲 #4） */
+  function finReverseBonus(attacker: CombatUnitId): number {
+    const owner = ownerOfUnit(attacker);
+    let v = 0;
+    if (owner === 'trailblazerFinality' || owner === 'trailblazerFinality2') {
+      if (finTbE4Left > 0) v += 0.15; // E4 #2=15%（命中≥2弱点目标后 3 回合）
+    }
+    if (ids.has('hearthlorn') && owner === finDaFu) {
+      const p = skillParams('160204', levelsOf('hearthlorn').talent);
+      v += p[2] ?? 0; // 终末片场 大副逆时伤害加成 #3=25%
+      if (hearthEid() >= 2) v += 0.01 * finHangJi; // E2 #2=1%/点航迹
+      if (finNiXuBuffTurns > 0) v += p[3] ?? 0; // 逆时序曲 #4=15%（3 回合）
+    }
+    return v;
+  }
+  /** 逆击破伤害加成（加算组）：23070（开拓者 + 终末领队 p[4]） */
+  function finBreakBonus(attacker: CombatUnitId): number {
+    const owner = ownerOfUnit(attacker);
+    let v = 0;
+    const leader = finLeaderId();
+    for (const m of members) {
+      const p = lcWearerParamOf('23070', m.id);
+      if (p && (owner === 'trailblazerFinality' || owner === 'trailblazerFinality2' || owner === leader)) {
+        v += p[4] ?? 0;
+      }
+    }
+    return v;
+  }
+  /** 终阶增幅（独立乘算组）：流萤 E6 #1=25%；失乡客 E6 给大副 #2=15% */
+  function finTierBonus(attacker: CombatUnitId): number {
+    const owner = ownerOfUnit(attacker);
+    let v = 0;
+    if (owner === 'fireflyAfterflare' && fireflyEid() >= 6) v += 0.25;
+    if (owner === finDaFu && ids.has('hearthlorn') && hearthEid() >= 6) v += 0.15;
+    return v;
+  }
+  /** 逆时伤害暴伤加成：21063（巡唱期间我方全体 p[1]）+ 位面套332（攻击力阈值） */
+  function finRevCritDmg(attacker: CombatUnitId): number {
+    const owner = ownerOfUnit(attacker);
+    let v = 0;
+    if (finSing) {
+      for (const m of members) {
+        const p = lcWearerParamOf('21063', m.id);
+        if (p) v += p[1] ?? 0;
+      }
+    }
+    if (relicPlanarOf(owner) === '332') {
+      const atk = panelOf(owner).attack;
+      v += atk >= 3000 ? 0.4 : atk >= 2000 ? 0.24 : 0;
+    }
+    return v;
+  }
+  /** 光锥 / 遗器的静态面板加成（新 4.8.51 装备；dealAttackInner 与击破/逆击破公式共用） */
+  function finLcCritRate(owner: CharId): number {
+    let v = 0;
+    const p63 = lcWearerParamOf('21063', owner);
+    if (p63) v += p63[0] ?? 0; // 21063 暴击率
+    return v;
+  }
+  function finLcCritDmg(owner: CharId): number {
+    let v = 0;
+    const p68 = lcWearerParamOf('23068', owner);
+    if (p68) v += p68[0] ?? 0; // 23068 暴伤
+    const p69 = lcWearerParamOf('23069', owner);
+    if (p69) v += p69[0] ?? 0; // 23069 暴伤
+    const p67 = lcWearerParamOf('21067', owner);
+    if (p67 && finSing) {
+      v += p67[0] ?? 0; // 21067 巡唱期间装备者暴伤
+      if (owner === finLeaderId()) v += p67[1] ?? 0; // 开启时为终末领队额外
+    }
+    return v;
+  }
+  function finLcBreakEffect(owner: CharId): number {
+    const p70 = lcWearerParamOf('23070', owner);
+    return p70 ? (p70[0] ?? 0) : 0; // 23070 击破特攻
+  }
+  /** 侵蚀：所有增伤来源汇总的静态暴伤（136 四件套等通过 buff 处理，不在此） */
+  function finLcDefIgnore(owner: CharId, kind: 'time' | 'break'): number {
+    let v = 0;
+    if (kind === 'break') {
+      // 23068 终末•逆击破：装备者为终末领队 & 我方造成逆击破伤害后获【曦光】→ 无视 p[2] 防御
+      const p68 = lcWearerParamOf('23068', owner);
+      if (p68 && finXiGuang.get(owner)) v += p68[2] ?? 0;
+      // 遗器 135 四件套：装备者造成的逆击破伤害无视 15% 防御
+      if (relicFourOf(owner) === '135') v += 0.15;
+    }
+    return v;
+  }
+  /** 弱点击破效率加成（23068 装备者为终末领队时全队 +p[1]；随巡唱/领队实时判定） */
+  function finBreakEfficiencyBonus(attacker: CombatUnitId): number {
+    const owner = ownerOfUnit(attacker);
+    void owner;
+    for (const m of members) {
+      const p = lcWearerParamOf('23068', m.id);
+      if (p && m.id === finLeaderId()) return p[1] ?? 0;
+    }
+    return 0;
+  }
+  function finCritRateExtra(owner: CharId): number {
+    let v = finLcCritRate(owner);
+    if (owner === 'fireflyAfterflare') {
+      const p = skillParams('160104', levelsOf('fireflyAfterflare').talent);
+      v += p[4] ?? 0.2; // 160104 #5=20% 暴击率
+    }
+    return v;
+  }
+  function finCritDmgExtra(attacker: CombatUnitId, target: MonsterId, kind: 'time' | 'break' | 'direct'): number {
+    const owner = ownerOfUnit(attacker);
+    let v = finLcCritDmg(owner);
+    if (kind === 'time' || kind === 'break') {
+      v += finRevCritDmg(attacker);
+      if (ids.has('hearthlorn')) {
+        // 大副/失乡客：暴伤提高 20% + 航迹×3%（160202 #5/#6）
+        if (owner === finDaFu) {
+          const p = skillParams('160202', levelsOf('hearthlorn').skill);
+          v += (p[4] ?? 0.2) + finHangJi * (p[5] ?? 0.03);
+        }
+        if (owner === 'hearthlorn' && finDaFu !== '') {
+          // 失乡客也吃自身为「大副」/航迹的暴伤？文案仅「失乡客和【大副】的暴击伤害提高」→ 双方都吃
+          const p = skillParams('160202', levelsOf('hearthlorn').skill);
+          v += (p[4] ?? 0.2) + finHangJi * (p[5] ?? 0.03);
+        }
+      }
+    }
+    void target;
+    return v;
+  }
+  /** 敌方「受到的逆时伤害提高」（801128 按弱点数 10%/15%/25%；开拓者 E1 终结技后 10%；开拓者 E4 命中?） */
+  function finReverseVuln(target: MonsterId): number {
+    const mon = monsters[target];
+    let v = mon.states.finRevVuln ?? 0;
+    // 801128 终末巡唱期间：按目标当前弱点数给对应档位
+    if (finSing && finSinger && (finSinger === 'trailblazerFinality' || finSinger === 'trailblazerFinality2')) {
+      const sk = finSinger === 'trailblazerFinality' ? '801128' : '801228';
+      const p = skillParams(sk, levelsOf(finSinger).assist ?? 10);
+      const wc = mon.weaknesses.size;
+      if (wc >= (p[4] ?? 7)) v += p[6] ?? 0.25;
+      else if (wc >= (p[2] ?? 5)) v += p[5] ?? 0.15;
+      else if (wc >= (p[0] ?? 3)) v += p[4] ?? 0.1;
+    }
+    return v;
+  }
+  /** 入梦：可恢复韧性上限降低 50%、速度降低 20%（160128 #2/#3）；巡唱结束/转阶段移除 */
+  function finApplyRuMeng(target: MonsterId): void {
+    if (!finSing || !ids.has('fireflyAfterflare')) return;
+    const mon = monsters[target];
+    if (mon.states.finRuMeng) return;
+    mon.states.finRuMeng = 1;
+    const p = skillParams('160128', levelsOf('fireflyAfterflare').assist ?? 10);
+    const slow = p[2] ?? 0.2;
+    mon.states.finRuMengSlow = slow;
+    if (tl.has(target)) {
+      tl.speedChange(target, Math.max(1, mon.speed * (1 - slow)));
+    }
+  }
+  function finClearRuMeng(): void {
+    const monKeys: MonsterId[] = ['monster1', 'monster2', 'monster3', 'monster4', 'monster5'];
+    for (const mid of monKeys) {
+      const mon = monsters[mid];
+      if (!mon) continue;
+      if (mon.states.finRuMeng) {
+        const slow = mon.states.finRuMengSlow ?? 0.2;
+        if (tl.has(mid)) tl.speedChange(mid, Math.max(1, mon.speed * (1 - slow)) / Math.max(0.05, 1 - slow));
+        delete mon.states.finRuMeng;
+        delete mon.states.finRuMengSlow;
+      }
+    }
+  }
+  /** 弱点无效状态（假设口径：终末巡唱期间、流萤在场 → 敌方全体视为「弱点无效」） */
+  function finWeakVoid(target: MonsterId): boolean {
+    return finSing && ids.has('fireflyAfterflare') && monsters[target].hp > 0;
+  }
+  /** 流萤 E2：施放强化战技使目标陷入弱点击破状态 / 触发逆击破 / 命中处于弱点无效状态的目标
+   *  → 立即获得 1 个可插入施放终结技的额外回合，每回合 1 次（她自己的回合开始重置） */
+  function finFfE2Extra(): void {
+    if (fireflyEid() < 2 || finE2ExtraUsed) return;
+    if (!ids.has('fireflyAfterflare') || isDead('fireflyAfterflare')) return;
+    finE2ExtraUsed = true;
+    if (tl.has('fireflyAfterflare')) {
+      tl.insertExtraTurn('fireflyAfterflare', 'finFfE2', true);
+    }
+  }
+  /** 获得【萤火】（上限 100；终结技期间不可获得；达到 100 可激活终结技） */
+  function finGainYingHuo(n: number): void {
+    if (!ids.has('fireflyAfterflare') || n <= 0) return;
+    finYingHuo = Math.min(100, finYingHuo + n);
+  }
+  /** 流萤 point06：我方使敌方韧性削至 0 或触发逆击破 → +1 萤火（精英/首领额外 +4） */
+  function finFfP06OnBreak(isElite: boolean): void {
+    if (!ids.has('fireflyAfterflare')) return;
+    finGainYingHuo(1 + (isElite ? 4 : 0));
+  }
+  /** 逆击破触发（逆韧性满）：终末领队按目标韧性上限造成一次逆击破伤害 */
+  function finTriggerNiPo(target: MonsterId, cap: number): void {
+    const mon = monsters[target];
+    const leader = finLeaderId();
+    if (!leader || mon.hp <= 0) return;
+    const lp = panelOf(leader);
+    const hold = holderOf(leader);
+    const snap = zoneSnapshot(lp.element, lp.level, leader, target);
+    const critRate = Math.min(
+      1,
+      lp.critRate + buffSum(hold.buffs, 'critRate') + finCritRateExtra(leader),
+    );
+    const critDmg = lp.critDmg + buffSum(hold.buffs, 'critDmg') + finCritDmgExtra(leader, target, 'break');
+    const be = lp.breakEffect + buffSum(hold.buffs, 'breakEffect') + finLcBreakEffect(leader);
+    let mult = (BREAK_BASE_LEVEL_80 / 30) * cap;
+    if (leader === 'fireflyAfterflare' && fireflyEid() >= 1) mult *= 1.5; // E1 #3=50%
+    if (leader === 'fireflyAfterflare' && finWeakVoid(target)) {
+      // point07 #1=2.5 → 倍率 250%（假设见 HANDOFF）
+      mult *= 2.5;
+    }
+    const result = computeFinalityBreak({
+      statValue: 1,
+      multiplier: mult,
+      breakEffect: be,
+      breakDmgBoost: buffSum(hold.buffs, 'breakDmgBoost'),
+      stancePoints: 30,
+      finalityBreakBaseMult: finBaseBreakMult(),
+      breakBonus: finBreakBonus(leader),
+      tierBonus: finTierBonus(leader),
+      critRate,
+      critDmg,
+      critMode,
+      critRand: rand01,
+      breakVuln: buffSum(mon.buffs, 'breakVulnerability') + (snap.breakVulnerability ?? 0),
+      common: { ...snap, vulnerability: snap.vulnerability },
+    });
+    pushHit(
+      result,
+      { source: leader, skillCode: 'finality.niPo', target, attackKind: 'followup', note: 'finNiPo' },
+      'finalityBreak',
+    );
+    finNote('finNiPo');
+    // 流萤 point06：逆击破触发 → +萤火
+    if (leader === 'fireflyAfterflare') finFfP06OnBreak(mon.enemyClass === 'elite');
+    // 流萤 E2：触发逆击破 → 额外回合
+    finFfE2Extra();
+    // 入梦（弱点被击破或触发逆击破时获得；160128 规则）
+    finApplyRuMeng(target);
+    // 23068【曦光】：我方目标造成逆击破伤害后，装备者获得【曦光】（终末•逆击破状态结束时移除）
+    for (const m of members) {
+      if (lcWearerParamOf('23068', m.id)) finXiGuang.set(m.id, true);
+    }
+  }
+  /** 逆韧性累积（终末巡唱期间、目标处于弱点击破状态时，按受到的削韧值增加；满当前韧性上限 → 逆击破） */
+  function finAddNiRenXing(mon: MonsterState, target: MonsterId, eff: number): void {
+    if (eff <= 0 || mon.hp <= 0) return;
+    const mul = mon.states.finRuMeng ? 0.5 : 1;
+    const cap = (mon.toughnessUiMax ?? mon.maxToughness) * mul;
+    if (cap <= 0) return;
+    mon.states.finNiRenXing = (mon.states.finNiRenXing ?? 0) + eff;
+    let guard = 0;
+    while ((mon.states.finNiRenXing ?? 0) >= cap - 1e-9 && guard < 5 && mon.hp > 0) {
+      guard += 1;
+      mon.states.finNiRenXing -= cap;
+      finTriggerNiPo(target, cap);
+    }
+  }
+  /** 攻击命中后的终末钩子（在 dealAttackInner 削韧块调用） */
+  function finOnToughness(spec: AttackSpec, target: MonsterId, eff: number, wasBroken: boolean): void {
+    if (!finIsActive() || eff <= 0) return;
+    const mon = monsters[target];
+    // 160132：我方攻击按削韧值获得终末能（每 10 点 → 20 点）
+    if (!finSing && ids.has('fireflyAfterflare')) {
+      const p = skillParams('160132', levelsOf('fireflyAfterflare').assist ?? 10);
+      finGainEnergy((eff / (p[1] || 10)) * (p[2] ?? 20));
+    }
+    // 801132：终末巡唱外，我方目标攻击命中属性弱点 → +100 终末能（每次开拓者回合最多 5 次；
+    // 按「每次攻击行动最多 1 次」近似：spActor 变化视为新行动）
+    const tb = tbFinId();
+    if (tb && !finSing && spec.stance > 0 && mon.weaknesses.has(spec.element)) {
+      if (spActor !== finTbWeakActor) {
+        finTbWeakActor = spActor;
+        finTbWeakUsedAction = 0;
+      }
+      if (finTbWeakUsedAction === 0 && finTbP07Count < 5) {
+        finTbWeakUsedAction = 1;
+        finTbP07Count += 1;
+        const p = skillParams(tb === 'trailblazerFinality' ? '801132' : '801232', levelsOf(tb).assist ?? 10);
+        finGainEnergy(p[1] ?? 100);
+      }
+    }
+    // 160104：我方攻击按削韧值的 8% 获得萤火，每次最多 #4=20 点
+    if (ids.has('fireflyAfterflare') && !castingUlt) {
+      const p = skillParams('160104', levelsOf('fireflyAfterflare').talent);
+      finGainYingHuo(Math.min(p[3] ?? 20, eff * (p[0] ?? 0.08)));
+    }
+    // 逆韧性（巡唱期间、已破韧目标）
+    if (finSing && (wasBroken || mon.broken)) {
+      finAddNiRenXing(mon, target, eff);
+    }
+  }
+  /** 终末巡唱：开启（终末领队施放终末技时） */
+  function finOpenSing(leaderId: CharId): void {
+    if (finSing) return;
+    finSing = true;
+    finSinger = leaderId;
+    finEnergy = Math.max(0, finEnergy - FINALITY_ENERGY_MAX);
+    finClockSpeed = leaderId === 'fireflyAfterflare' ? 70 : 80;
+    finP07Count = 0;
+    finTbP07Count = 0;
+    finE1EnergySum = 0;
+    finXiGuang.clear();
+    finTbState =
+      finMoRi !== '' && finMoRi !== leaderId ? 'break' : 'time';
+    if (leaderId === 'fireflyAfterflare') {
+      // 160128 #1=30% 我方全体击破特攻
+      const p = skillParams('160128', levelsOf('fireflyAfterflare').assist ?? 10);
+      for (const h of allHolders()) {
+        addBuff(h, {
+          key: 'breakEffect',
+          value: p[0],
+          stacks: 1,
+          duration: -1,
+          tick: 'permanent',
+          source: 'fireflyAfterflare',
+          labelKey: 'finSingBE',
+        });
+      }
+      // 160130：流萤进入终末•逆击破 → point08 行动提前（p[0]=1 → 100%）
+      const p08 = 1;
+      if (tl.has('fireflyAfterflare')) tl.actionAdvance('fireflyAfterflare', p08);
+      // 流萤 E4（160104）：终末•逆击破期间全属性抗性穿透 +10%、我方全体受到伤害降低 10%（控制免疫略）
+      if (fireflyEid() >= 4) {
+        for (const h of allHolders()) {
+          addBuff(h, {
+            key: 'resPenetration',
+            value: 0.1,
+            stacks: 1,
+            duration: -1,
+            tick: 'permanent',
+            source: 'fireflyAfterflare',
+            labelKey: 'finFfE4',
+          });
+          addBuff(h, {
+            key: 'dmgReduction',
+            value: 0.1,
+            stacks: 1,
+            duration: -1,
+            tick: 'permanent',
+            source: 'fireflyAfterflare',
+            labelKey: 'finFfE4',
+          });
+        }
+      }
+    }
+    if (leaderId === 'trailblazerFinality' || leaderId === 'trailblazerFinality2') {
+      // 801128：开拓者与【末日信使】速度提高 #2=10%（巡唱期间）
+      const sk = leaderId === 'trailblazerFinality' ? '801128' : '801228';
+      const p = skillParams(sk, levelsOf(leaderId).assist ?? 10);
+      const spd = p[1] ?? 0.1;
+      for (const id of [leaderId, finMoRi]) {
+        if (!id || !tl.has(id)) continue;
+        const base = panelOf(id).speed;
+        tl.speedChange(id, Math.max(1, base * (1 + spd)));
+      }
+    }
+    // 160230/160204：终末巡唱开始 → 触发逆时序曲（失乡客立即施放 1 次视为追加攻击的强化战技；
+    // 大副获 #4=15% 逆时伤害加成 3 回合）
+    if (ids.has('hearthlorn') && finFinalityStage()) {
+      finNiXuBuffTurns = 3;
+      finNiXuQueued = true;
+    }
+    // 终焉计时：全新行动条单位，速度=基础行动速度（70/80），行动时结束终末巡唱
+    if (tl.has('finalityClock')) tl.removeUnit('finalityClock');
+    tl.addUnit({ id: 'finalityClock', side: 'ally', speed: finClockSpeed, order: nextOrder++ });
+    // 遗器 136 四件套：巡唱期间全队暴伤 +18%
+    for (const m of members) {
+      if (relicFourOf(m.id) === '136' && CHAR_PATH[m.id] === 'Finality') {
+        for (const h of allHolders()) {
+          addBuff(h, {
+            key: 'critDmg',
+            value: 0.18,
+            stacks: 1,
+            duration: -1,
+            tick: 'permanent',
+            source: m.id,
+            labelKey: 'relic136Sing',
+          });
+        }
+      }
+    }
+  }
+  /** 逆时序曲（失乡客）待结算：由主循环在开唱事件后立刻执行（追加攻击） */
+  let finNiXuQueued = false;
+  function finCloseSing(): void {
+    if (!finSing) return;
+    finSing = false;
+    finSinger = null;
+    finNiXuBuffTurns = 0;
+    finPendingNotes.push('finSingEnd');
+    finClearRuMeng();
+    // 移除巡唱期间挂在全体身上的击破特攻 buff / 136 巡唱暴伤
+    for (const h of allHolders()) {
+      removeBuffInstance(h, { key: 'breakEffect', source: 'fireflyAfterflare', labelKey: 'finSingBE' });
+      removeBuffInstance(h, { key: 'resPenetration', source: 'fireflyAfterflare', labelKey: 'finFfE4' });
+      removeBuffInstance(h, { key: 'dmgReduction', source: 'fireflyAfterflare', labelKey: 'finFfE4' });
+      for (const m of members) {
+        removeBuffInstance(h, { key: 'critDmg', source: m.id, labelKey: 'relic136Sing' });
+      }
+    }
+    finXiGuang.clear();
+    if (tl.has('finalityClock')) tl.removeUnit('finalityClock');
+  }
+  /** 自动尝试：终末能满 1000 且未在巡唱 → 终末领队施放终末技（开唱；消耗 1000 终末能） */
+  function finTryAssist(): boolean {
+    if (finSing || finEnergy < FINALITY_ENERGY_MAX - 1e-6) return false;
+    const leader = finLeaderId();
+    if (!leader) return false;
+    if (leader !== 'fireflyAfterflare' && leader !== 'trailblazerFinality' && leader !== 'trailblazerFinality2') {
+      return false;
+    }
+    if (isDead(leader)) return false;
+    const notes: string[] = [];
+    finOpenSing(leader);
+    notes.push('finSingOpen');
+    const skCode = leader === 'fireflyAfterflare' ? 'fireflyAfterflare.assist' : `${leader}.assist`;
+    record({
+      time: tl.time,
+      round: tl.round,
+      kind: 'action',
+      unitId: leader,
+      action: 'assist',
+      skillCode: skCode,
+      spAfter: sp,
+      note: notes,
+    });
+    // 失乡客 160230/160204：终末巡唱开始 → 逆时序曲：失乡客立即施放 1 次视为追加攻击的强化战技
+    if (finNiXuQueued && finSing) {
+      finNiXuQueued = false;
+      if (
+        ids.has('hearthlorn') &&
+        !isDead('hearthlorn') &&
+        finFinalityStage() &&
+        aliveMonsters().length > 0 &&
+        finNiXuUsed < 4
+      ) {
+        finNiXuUsed += 1;
+        const nxNotes: string[] = [];
+        const nxSeqs = finHearthEnhancedSkill(nxNotes, true);
+        record({
+          time: tl.time,
+          round: tl.round,
+          kind: 'action',
+          unitId: 'hearthlorn',
+          action: 'talent',
+          skillCode: 'hearthlorn.nixu',
+          spAfter: sp,
+          note: ['finNiXu', ...nxNotes],
+          hitSeqs: nxSeqs.length > 0 ? nxSeqs : undefined,
+        });
+        checkVictory();
+      }
+    }
+    return true;
+  }
+
+  // ===================== 4.8.51 终末四人：helpers =====================
+  /** 某角色是否为当前【大副】 */
+  function finIsDaFu(id: CharId): boolean {
+    return finDaFu !== '' && finDaFu === id;
+  }
+  /** 终末巡唱期间：特定角色/来源的伤害升级（enhanced.1「终末•逆击破/逆时」近似切换）。 */
+  function finAutoKind(
+    spec: AttackSpec,
+    owner: CharId,
+    attackKind?: 'basic' | 'skill' | 'ult' | 'followup',
+  ): 'time' | 'break' | undefined {
+    if (!finSing || !ids.has(owner)) return undefined;
+    const ak = spec.attackKind ?? attackKind;
+    const sc = spec.skillCode;
+    // 罗刹：直接伤害升级为逆时伤害
+    if (owner === 'luocha') return 'time';
+    // 灵砂：击破伤害、战技、终结技、天赋（浮元）伤害升级为逆击破伤害；普攻不升级
+    if (owner === 'lingsha') {
+      if (sc.includes('.basic')) return undefined;
+      if (spec.source === 'fuyuan' || sc.startsWith('lingsha.') || ak === 'skill' || ak === 'ult' || ak === 'followup') return 'break';
+      return undefined;
+    }
+    // 波提欧：击破伤害、强化普攻、终结技升级为逆击破伤害（普攻不升级）
+    if (owner === 'boothill') {
+      if (sc.startsWith('boothill.enhanced') || sc.includes('.ult') || ak === 'ult' || sc.includes('.break')) return 'break';
+      if (ak === 'basic' || sc.startsWith('boothill.basic')) return undefined;
+      return undefined;
+    }
+    // 乱破：强化普攻升级为逆击破伤害
+    if (owner === 'rappa') return sc.startsWith('rappa.enhanced') || ak === 'basic' && sc.startsWith('rappa.enhanced') ? 'break' : undefined;
+    // 失乡客：终末巡唱期间进入终末•逆时 → 直接伤害升级为逆时伤害
+    if (owner === 'hearthlorn') return 'time';
+    // 失乡客 160204 终末片场：大副直接伤害升级为逆时伤害（失乡客处于终末•逆时=巡唱期间）
+    if (ids.has('hearthlorn') && owner === finDaFu && finFinalityStage()) return 'time';
+    // 开拓者（终末）：逆时状态时直接伤害升级为逆时伤害；逆击破状态由各技能显式传 break
+    if (owner === tbFinId()) return finTbState === 'time' ? 'time' : undefined;
+    return undefined;
+  }
+  function finEffectiveStanceFor(spec: AttackSpec, mon: MonsterState): number {
+    if (spec.stance <= 0) return 0;
+    const beff =
+      1 +
+      buffSum(spec.attackerBuffs.buffs, 'breakEfficiency') +
+      finBreakEfficiencyBonus(spec.panelSource ?? spec.source);
+    return (
+      (spec.ignoreWeakness || mon.weaknesses.has(spec.element)
+        ? spec.stance
+        : spec.stance *
+          (spec.stanceNoWeaknessMult ??
+            (fugueHuqiApplies(spec.panelSource ?? spec.source) ? 0.5 : 0.2))) * beff
+    );
+  }
+  interface FinHitOpt {
+    skillCode: string;
+    element?: Element;
+    multiplier: number;
+    stance?: number;
+    target?: MonsterId;
+    attackKind?: 'basic' | 'skill' | 'ult' | 'followup';
+    mode: 'time' | 'break' | 'auto';
+    note?: string;
+    statValue?: number;
+    panelId?: CharId;
+  }
+  function finDeal(source: CharId, o: FinHitOpt): number[] {
+    const p = panelOf(o.panelId ?? source);
+    const spec: AttackSpec = {
+      source,
+      skillCode: o.skillCode,
+      element: o.element ?? p.element,
+      level: p.level,
+      statValue: o.statValue ?? p.attack,
+      multiplier: o.multiplier,
+      damageBonusExtra: 0,
+      critRate: p.critRate,
+      critDmg: p.critDmg,
+      stance: o.stance ?? 0,
+      attackerBuffs: holderOf(source),
+      target: o.target,
+      attackKind: o.attackKind ?? 'skill',
+      note: o.note,
+      ...(o.mode === 'auto' ? {} : { finalityKind: o.mode }),
+    };
+    return dealAttack(spec);
+  }
+  /** 动态暴击率（新角色/光锥/遗器条件项；dealAttackInner 调用） */
+  function finCritRateDynamic(owner: CharId): number {
+    let v = finLcCritRate(owner);
+    if (owner === 'fireflyAfterflare') {
+      v += skillParams('160104', levelsOf('fireflyAfterflare').talent)[4] ?? 0.2;
+    }
+    const tb = tbFinId();
+    if (owner === tb && tbFinEid() >= 2 && finSing) v += 0.2; // 开拓者 E2：任意终末状态 +20%
+    return v;
+  }
+  /** 动态暴击伤害（新角色/光锥/遗器条件项；dealAttackInner 调用） */
+  function finCritDmgDynamic(owner: CharId): number {
+    let v = finLcCritDmg(owner);
+    const tb = tbFinId();
+    if (owner === tb && tbFinEid() >= 2 && finSing) v += 0.5; // 开拓者 E2：+50%
+    // 失乡客 160202：失乡客与【大副】暴伤提高 (#5=20% + 航迹 × #6=3%)
+    if (ids.has('hearthlorn') && finDaFu !== '' && (owner === 'hearthlorn' || owner === finDaFu)) {
+      const p = skillParams('160202', levelsOf('hearthlorn').skill);
+      v += (p[4] ?? 0.2) + finHangJi * (p[5] ?? 0.03);
+    }
+    return v;
+  }
+  /** 开拓者攻击命中：为目标添加 1 个随机属性弱点（优先编队角色持有属性） */
+  function finTbAddWeakness(target: MonsterId): void {
+    if (!finIsActive() || monsters[target].hp <= 0) return;
+    const mon = monsters[target];
+    const prefer: Element[] = [];
+    for (const m of members) {
+      const el = panelOf(m.id).element;
+      if (!mon.weaknesses.has(el)) prefer.push(el);
+    }
+    const pool: Element[] = [...prefer];
+    if (pool.length === 0) {
+      for (const el of ['Physical', 'Fire', 'Ice', 'Thunder', 'Wind', 'Quantum', 'Imaginary'] as Element[]) {
+        if (!mon.weaknesses.has(el)) pool.push(el);
+      }
+    }
+    if (pool.length === 0) return;
+    const pick = pool[Math.floor(rand01() * pool.length)]!;
+    mon.weaknesses.add(pick);
+    mon.states.finWeakAdded = 1;
+  }
+  /** 开拓者天赋追加攻击（充能满 6 且处于终末状态） */
+  function finTbTryFollowup(tb: CharId, notes: string[]): number[] {
+    const sk = tb === 'trailblazerFinality' ? '801104' : '801204';
+    const p = skillParams(sk, levelsOf(tb).talent);
+    const need = Math.round(p[2] ?? 6);
+    if (!finSing || finChongNeng < need) return [];
+    finChongNeng -= need;
+    const inBreak = finTbState === 'break';
+    const seqs: number[] = [];
+    for (const t of aliveMonsters()) {
+      seqs.push(
+        ...finDeal(tb, {
+          skillCode: `${tb}.talent`,
+          element: 'Wind',
+          multiplier: inBreak ? (p[4] ?? 3) : (p[3] ?? 2),
+          target: t,
+          attackKind: 'followup',
+          mode: inBreak ? 'break' : 'time',
+        }),
+      );
+      if (monsters[t].weaknesses.size >= (p[7] ?? 3)) {
+        seqs.push(
+          ...finDeal(tb, {
+            skillCode: `${tb}.talentExtra`,
+            element: 'Wind',
+            multiplier: inBreak ? (p[5] ?? 1) : (p[6] ?? 1),
+            target: t,
+            attackKind: 'followup',
+            mode: inBreak ? 'break' : 'time',
+          }),
+        );
+      }
+    }
+    notes.push('finTbTalent');
+    return seqs;
+  }
+  /** 开拓者当前状态刷新：巡唱期间依【末日信使】决定 终末•逆击破 / 终末•逆时 */
+  function finRefreshTbState(): void {
+    finTbState = finSing && finMoRi !== '' && finMoRi !== tbFinId() ? 'break' : 'time';
+  }
+  /** 开拓者战技：指定我方单体【末日信使】（暴击率 +20%；逆击破态击破特攻 +40% / 他态增伤 +40%） */
+  function finTbCastSkill(tb: CharId): void {
+    const sk = tb === 'trailblazerFinality' ? '801102' : '801202';
+    const p = skillParams(sk, levelsOf(tb).skill);
+    const want = config.mainC;
+    let tgt: CharId | null = null;
+    if (want && ids.has(want)) tgt = want;
+    if (!tgt) tgt = members[0]?.id ?? null;
+    if (!tgt) return;
+    if (finMoRi && finMoRi !== tgt) {
+      removeBuffInstance(holderOf(finMoRi), { key: 'critRate', source: tb, labelKey: 'finMoRiCrit' });
+      removeBuffInstance(holderOf(finMoRi), { key: 'breakEffect', source: tb, labelKey: 'finMoRiBE' });
+      removeBuffInstance(holderOf(finMoRi), { key: 'damageBonus', source: tb, labelKey: 'finMoRiDmg' });
+    }
+    finMoRi = tgt;
+    finRefreshTbState();
+    const h = holderOf(tgt);
+    addBuff(h, {
+      key: 'critRate',
+      value: p[0] ?? 0.2,
+      stacks: 1,
+      duration: -1,
+      tick: 'permanent',
+      source: tb,
+      labelKey: 'finMoRiCrit',
+    });
+    if (finSing && finTbState === 'break') {
+      removeBuffInstance(h, { key: 'damageBonus', source: tb, labelKey: 'finMoRiDmg' });
+      addBuff(h, {
+        key: 'breakEffect',
+        value: p[2] ?? 0.4,
+        stacks: 1,
+        duration: -1,
+        tick: 'permanent',
+        source: tb,
+        labelKey: 'finMoRiBE',
+      });
+    } else {
+      removeBuffInstance(h, { key: 'breakEffect', source: tb, labelKey: 'finMoRiBE' });
+      addBuff(h, {
+        key: 'damageBonus',
+        value: p[3] ?? 0.4,
+        stacks: 1,
+        duration: -1,
+        tick: 'permanent',
+        source: tb,
+        labelKey: 'finMoRiDmg',
+      });
+    }
+  }
+  function finTbUlt(tb: CharId, notes: string[], hitSeqs: number[]): void {
+    const lv = levelsOf(tb);
+    const sk = tb === 'trailblazerFinality' ? '801103' : '801203';
+    const p = skillParams(sk, lv.ult);
+    energy[tb] = 0;
+    gainEnergy(tb, 5);
+    finGainEnergy(p[1] ?? 100);
+    const inBreak = finSing && finTbState === 'break';
+    for (const t of aliveMonsters()) {
+      hitSeqs.push(
+        ...finDeal(tb, {
+          skillCode: `${tb}.ult`,
+          element: 'Wind',
+          multiplier: inBreak ? (p[2] ?? 2) : (p[0] ?? 2),
+          stance: stanceOf(sk, lv.ult),
+          target: t,
+          attackKind: 'ult',
+          mode: inBreak ? 'break' : 'time',
+        }),
+      );
+    }
+    // E1：使敌方目标受到的逆时伤害提高 10%，持续 3 回合（简化为状态值；命中即挂）
+    if (tbFinEid() >= 1) {
+      for (const t of aliveMonsters()) {
+        const mon = monsters[t];
+        mon.states.finRevVuln = (mon.states.finRevVuln ?? 0) + 0.1;
+      }
+      notes.push('finTbE1');
+    }
+    // point07：任意终末状态 施放攻击 +25 终末能（单次巡唱最多 4 次）
+    if (finSing && finP07Count < 4) {
+      finP07Count += 1;
+      finGainEnergy(25);
+    }
+    // 天赋追加攻击判定（充能满）
+    hitSeqs.push(...finTbTryFollowup(tb, notes));
+    finOnUltCast(tb, notes, hitSeqs);
+    notes.push('finTbUlt');
+  }
+  /** 直接削韧（不视为攻击、不吃削韧效率）：用于"固定削韧"效果（流萤 E2 终结技）。返回可能产生的击破段 */
+  function finDirectToughnessCut(target: MonsterId, cut: number): number[] {
+    const mon = monsters[target];
+    if (mon.hp <= 0 || cut <= 0) return [];
+    if (mon.broken) {
+      if (finSing && ids.has('fireflyAfterflare')) finAddNiRenXing(mon, target, cut);
+      return [];
+    }
+    mon.toughness = Math.max(0, mon.toughness - cut);
+    if (mon.toughness > 0) return [];
+    const lp = panelOf('fireflyAfterflare');
+    const spec: AttackSpec = {
+      source: 'fireflyAfterflare',
+      skillCode: 'fireflyAfterflare.ult',
+      element: 'Fire',
+      level: lp.level,
+      statValue: 0,
+      multiplier: 0,
+      damageBonusExtra: 0,
+      critRate: 0,
+      critDmg: 0,
+      stance: 0,
+      attackerBuffs: holderOf('fireflyAfterflare'),
+      target,
+      attackKind: 'ult',
+    };
+    return applyBreak(spec);
+  }
+  /** 1601 / 8011 终结技后：星愿 +1（160105），满 2 点 → 连携追加攻击 */
+  function finOnUltCast(caster: CharId, notes: string[], hitSeqs: number[]): void {
+    if (!ids.has('fireflyAfterflare')) return;
+    if (caster !== 'fireflyAfterflare' && caster !== 'trailblazerFinality' && caster !== 'trailblazerFinality2') return;
+    const p = skillParams('160105', levelsOf('fireflyAfterflare').talent);
+    finXingYuan += Math.round(p[3] ?? 1);
+    const req = Math.round(p[0] ?? 2);
+    const tb = tbFinId();
+    if (finXingYuan >= req && tb) {
+      finXingYuan -= req;
+      for (const t of aliveMonsters()) {
+        hitSeqs.push(
+          ...finDeal('fireflyAfterflare', {
+            skillCode: 'fireflyAfterflare.xingyuan',
+            element: 'Fire',
+            multiplier: p[1] ?? 3.5,
+            target: t,
+            attackKind: 'followup',
+            mode: 'break',
+          }),
+        );
+        hitSeqs.push(
+          ...finDeal(tb, {
+            skillCode: `${tb}.xingyuan`,
+            element: 'Wind',
+            multiplier: p[2] ?? 2.5,
+            target: t,
+            attackKind: 'followup',
+            mode: 'break',
+          }),
+        );
+      }
+      notes.push('finXingYuan');
+    }
+  }
+  /** 1602 战技：指定除自身外队友为【大副】并进入【远航】；终末片场回 350 终末能 / 开拓片场给大副回 20 能 */
+  function finHearthCastSkill(notes: string[]): number[] {
+    const lv = levelsOf('hearthlorn');
+    const p = skillParams('160202', lv.skill);
+    const want = config.mainC;
+    let tgt: CharId | null = null;
+    if (want && want !== 'hearthlorn' && ids.has(want)) tgt = want;
+    if (!tgt) {
+      for (const m of members) {
+        if (m.id !== 'hearthlorn') {
+          tgt = m.id;
+          break;
+        }
+      }
+    }
+    if (!tgt) return [];
+    finDaFu = tgt;
+    finYuanHang = Math.max(1, Math.round(p[2] ?? 3) - (hearthEid() >= 1 ? 1 : 0));
+    finP06Used = false;
+    notes.push('finDaFu');
+    if (finFinalityStage()) {
+      finGainEnergy(p[1] ?? 350);
+      notes.push('finHearthFieldFin');
+    } else {
+      gainEnergy(tgt, p[0] ?? 20);
+      notes.push('finHearthFieldOpen');
+    }
+    const seqs: number[] = [];
+    if (hearthEid() >= 1) {
+      seqs.push(...finHearthEnhancedSkill(notes, true));
+      if (finYuanHang > 0) finYuanHang -= 1;
+      notes.push('finHearthE1');
+    }
+    return seqs;
+  }
+  /** 失乡客强化战技 160209：+1 航迹、全体 200% 物理（不耗 SP）；E6 追加 3 段 120% 随机单体 */
+  function finHearthEnhancedSkill(notes: string[], followup = false): number[] {
+    if (!ids.has('hearthlorn')) return [];
+    const lv = levelsOf('hearthlorn');
+    const p = skillParams('160209', lv.skill);
+    finHangJi = Math.min(finHangJiMax(), finHangJi + Math.round(p[1] ?? 1));
+    const seqs: number[] = [];
+    for (const t of aliveMonsters()) {
+      seqs.push(
+        ...finDeal('hearthlorn', {
+          skillCode: 'hearthlorn.skill2',
+          element: 'Physical',
+          multiplier: p[0] ?? 2,
+          stance: stanceOf('160209', lv.skill),
+          target: t,
+          attackKind: followup ? 'followup' : 'skill',
+          mode: 'auto',
+        }),
+      );
+    }
+    if (hearthEid() >= 6) {
+      for (let i = 0; i < 3; i += 1) {
+        const alive = aliveMonsters();
+        if (alive.length === 0) break;
+        const t = alive[Math.floor(rand01() * alive.length)]!;
+        seqs.push(
+          ...finDeal('hearthlorn', {
+            skillCode: 'hearthlorn.skill2Hit',
+            element: 'Physical',
+            multiplier: 1.2,
+            target: t,
+            attackKind: 'followup',
+            mode: 'auto',
+          }),
+        );
+      }
+      notes.push('finHearthE6');
+    }
+    // E1：强化战技使目标防御降低 15%，持续 3 回合
+    if (hearthEid() >= 1) {
+      for (const t of aliveMonsters()) {
+        addBuff(monsters[t].buffs, {
+          key: 'defReduction',
+          value: 0.15,
+          stacks: 1,
+          duration: 3,
+          tick: 'holderEnd',
+          source: 'hearthlorn',
+          labelKey: 'finHearthE1Def',
+        });
+      }
+    }
+    notes.push('finHearthSkill2');
+    return seqs;
+  }
+  /** 1602 终结技 160203：+3 航迹、全体 25% 抗穿 3 回合、全体 300% 物理 */
+  function finHearthUlt(notes: string[], hitSeqs: number[]): void {
+    const lv = levelsOf('hearthlorn');
+    const p = skillParams('160203', lv.ult);
+    finHangJi = Math.min(finHangJiMax(), finHangJi + Math.round(p[3] ?? 3));
+    for (const h of allHolders()) {
+      addBuff(h, {
+        key: 'resPenetration',
+        value: p[0] ?? 0.25,
+        stacks: 1,
+        duration: Math.round(p[1] ?? 3),
+        tick: 'holderEnd',
+        source: 'hearthlorn',
+        labelKey: 'finHearthUltPen',
+      });
+    }
+    for (const t of aliveMonsters()) {
+      hitSeqs.push(
+        ...finDeal('hearthlorn', {
+          skillCode: 'hearthlorn.ult',
+          element: 'Physical',
+          multiplier: p[2] ?? 3,
+          stance: stanceOf('160203', lv.ult),
+          target: t,
+          attackKind: 'ult',
+          mode: 'auto',
+        }),
+      );
+    }
+    notes.push('finHearthUlt');
   }
 
   const charAction = (
@@ -38918,6 +40177,155 @@ const STAGE_NS_ULT_LAUGH = 5;
         gainEnergy('yaojiayin', 20);
         notes.push('yaojiayinBasic');
         return { type: 'basic', notes, hitSeqs, targetId: picks?.enemyTarget, skillCode: 'yaojiayin.basic' };
+      }
+      case 'fireflyAfterflare': {
+        // 4.8.51 流萤•末光 1601
+        if (decision === 'skill') {
+          spendSp(1, 'fireflyAfterflare');
+          const enhanced = finSing; // 终末•逆击破状态（巡唱期间）：战技强化 160109
+          const skId = enhanced ? '160109' : '160102';
+          const p = skillParams(skId, lv.skill);
+          const st = stanceOf(skId, lv.skill);
+          const mainMult = enhanced ? (p[0] ?? 1.6) : (p[1] ?? 0.5);
+          const repMult = enhanced ? (p[2] ?? 1.6) : (p[0] ?? 0.5);
+          const repN = Math.round(enhanced ? (p[1] ?? 5) : (p[2] ?? 5));
+          const repSt = p[3] ?? 5;
+          for (const t of aliveMonsters()) {
+            hitSeqs.push(
+              ...finDeal('fireflyAfterflare', {
+                skillCode: enhanced ? 'fireflyAfterflare.skill2' : 'fireflyAfterflare.skill',
+                element: 'Fire',
+                multiplier: mainMult,
+                stance: st,
+                target: t,
+                attackKind: 'skill',
+                mode: 'break',
+              }),
+            );
+          }
+          for (let i = 0; i < repN; i += 1) {
+            const alive = aliveMonsters();
+            if (alive.length === 0) break;
+            const t = alive[Math.floor(rand01() * alive.length)]!;
+            hitSeqs.push(
+              ...finDeal('fireflyAfterflare', {
+                skillCode: 'fireflyAfterflare.skillHit',
+                element: 'Fire',
+                multiplier: repMult,
+                stance: repSt,
+                target: t,
+                attackKind: 'skill',
+                mode: 'break',
+              }),
+            );
+          }
+          notes.push(enhanced ? 'finFfSkill2' : 'finFfSkill');
+          return {
+            type: 'skill',
+            notes,
+            hitSeqs,
+            skillCode: enhanced ? 'fireflyAfterflare.skill2' : 'fireflyAfterflare.skill',
+          };
+        }
+        // 普攻 160101：单体 140% 火属性逆击破伤害
+        gainSp(1);
+        const pB = skillParams('160101', lv.basic);
+        const mainFf = resolveMain();
+        hitSeqs.push(
+          ...finDeal('fireflyAfterflare', {
+            skillCode: 'fireflyAfterflare.basic',
+            element: 'Fire',
+            multiplier: pB[0] ?? 1.4,
+            stance: stanceOf('160101', lv.basic),
+            target: mainFf,
+            attackKind: 'basic',
+            mode: 'break',
+          }),
+        );
+        notes.push('finFfBasic');
+        return { type: 'basic', notes, hitSeqs, targetId: mainFf, skillCode: 'fireflyAfterflare.basic' };
+      }
+      case 'hearthlorn': {
+        // 4.8.51 失乡客 1602
+        // 【远航】状态下无法施放普攻 → 普攻槽改结算强化战技（不消耗战技点）
+        if (decision === 'skill' || (decision === 'basic' && finYuanHang > 0)) {
+          if (finYuanHang > 0) {
+            // 【远航】状态下战技强化为 160209（不消耗战技点）
+            hitSeqs.push(...finHearthEnhancedSkill(notes, false));
+            gainEnergy('hearthlorn', 30);
+            return { type: 'skill', notes, hitSeqs, skillCode: 'hearthlorn.skill2' };
+          }
+          spendSp(1, 'hearthlorn');
+          hitSeqs.push(...finHearthCastSkill(notes));
+          gainEnergy('hearthlorn', 30);
+          return { type: 'skill', notes, hitSeqs, skillCode: 'hearthlorn.skill' };
+        }
+        // 普攻 160201：单体 140% 物理直接伤害
+        gainSp(1);
+        const pB = skillParams('160201', lv.basic);
+        const mainH = resolveMain();
+        hitSeqs.push(
+          ...finDeal('hearthlorn', {
+            skillCode: 'hearthlorn.basic',
+            element: 'Physical',
+            multiplier: pB[0] ?? 1.4,
+            stance: stanceOf('160201', lv.basic),
+            target: mainH,
+            attackKind: 'basic',
+            mode: 'auto',
+          }),
+        );
+        gainEnergy('hearthlorn', 20);
+        notes.push('finHearthBasic');
+        return { type: 'basic', notes, hitSeqs, targetId: mainH, skillCode: 'hearthlorn.basic' };
+      }
+      case 'trailblazerFinality':
+      case 'trailblazerFinality2': {
+        // 4.8.51 开拓者•终末 8011/8012
+        const tbId = id;
+        const skBasic = tbId === 'trailblazerFinality' ? '801101' : '801201';
+        const skTalent = tbId === 'trailblazerFinality' ? '801104' : '801204';
+        const pT = skillParams(skTalent, lv.talent);
+        // 开拓者行动时获得充能（801104 #2=1）
+        finChongNeng += Math.round(pT[1] ?? 1);
+        if (decision === 'skill') {
+          spendSp(1, tbId);
+          finTbCastSkill(tbId);
+          gainEnergy(tbId, 30);
+          notes.push('finTbSkill');
+          return { type: 'skill', notes, hitSeqs, skillCode: `${tbId}.skill` };
+        }
+        gainSp(1);
+        const pB = skillParams(skBasic, lv.basic);
+        const inBreak = finSing && finTbState === 'break';
+        const mainT = resolveMain();
+        hitSeqs.push(
+          ...finDeal(tbId, {
+            skillCode: `${tbId}.basic`,
+            element: 'Wind',
+            multiplier: inBreak ? (pB[1] ?? 2.8) : (pB[0] ?? 1.4),
+            stance: stanceOf(skBasic, lv.basic),
+            target: mainT,
+            attackKind: 'basic',
+            mode: inBreak ? 'break' : 'time',
+          }),
+        );
+        // 天赋：攻击时为目标添加 1 个随机弱点
+        finTbAddWeakness(mainT);
+        // 星魂 E4：施放攻击命中拥有至少 2 个弱点的敌方目标时，获得 15% 逆时伤害加成（3 回合）
+        if (tbFinEid() >= 4 && monsters[mainT].weaknesses.size >= 2) finTbE4Left = 3;
+        // 行迹 point08：施放普攻额外 +1 充能
+        finChongNeng += 1;
+        // 行迹 point07：任意终末状态 施放攻击 +25 终末能（单次巡唱最多 4 次）
+        if (finSing && finP07Count < 4) {
+          finP07Count += 1;
+          finGainEnergy(25);
+        }
+        // 天赋追加攻击判定（充能满 6 且处于终末状态）
+        hitSeqs.push(...finTbTryFollowup(tbId, notes));
+        gainEnergy(tbId, 20);
+        notes.push('finTbBasic');
+        return { type: 'basic', notes, hitSeqs, targetId: mainT, skillCode: `${tbId}.basic` };
       }
     }
     } finally {
@@ -44491,6 +45899,150 @@ if (ids.has('fugue')) {
   /** 被额外回合挤后的跟放终结技（额外回合链跑完后由主循环补放） */
   const deferredAfterUlts: { id: CharId; target?: TargetPicks }[] = [];
 
+  // ===================== 4.8.51 终末：进战初始化 =====================
+  {
+    // 1601：160104 速度 +60 点（进战即生效）
+    if (ids.has('fireflyAfterflare') && tl.has('fireflyAfterflare')) {
+      tl.speedChange('fireflyAfterflare', panelOf('fireflyAfterflare').speed + 60);
+    }
+    // 801107/801207 秘技：下一次战斗开始固定获得 250 终末能（若开拓者为终末领队额外 +250）
+    const tbInit = tbFinId();
+    if (tbInit && techniques) {
+      const pn = skillParams(tbInit === 'trailblazerFinality' ? '801107' : '801207', 1);
+      finGainEnergy(pn[0] ?? 250);
+      if (finLeaderId() === tbInit) finGainEnergy(pn[1] ?? 250);
+    }
+    // 1601 E1：流萤•末光为终末领队时，战斗开始时固定获得 300 终末能
+    if (finLeaderId() === 'fireflyAfterflare' && fireflyEid() >= 1) finGainEnergy(300);
+    // 1602：E2 速度 +20%、航迹上限 +10 且入场 +10 航迹；160207 秘技 +5 航迹
+    if (ids.has('hearthlorn')) {
+      if (hearthEid() >= 2) {
+        if (tl.has('hearthlorn')) tl.speedChange('hearthlorn', panelOf('hearthlorn').speed * 1.2);
+        finHangJiCap = 30;
+        finHangJi = Math.min(finHangJiCap, 10);
+      }
+      if (techniques) {
+        const pn = skillParams('160207', 1);
+        finHangJi = Math.min(finHangJiMax(), finHangJi + Math.round(pn[1] ?? 5));
+      }
+      // 160230：开拓片场（无终末命途角色）→ 全队暴击伤害 +35%
+      if (!finFinalityStage()) {
+        const pn = skillParams('160230', levelsOf('hearthlorn').talent);
+        for (const h of allHolders()) {
+          addBuff(h, {
+            key: 'critDmg',
+            value: pn[0] ?? 0.35,
+            stacks: 1,
+            duration: -1,
+            tick: 'permanent',
+            source: 'hearthlorn',
+            labelKey: 'finHearthOpenDmg',
+          });
+        }
+      }
+    }
+    // 新装备（135/136/331/332）静态效果
+    for (const m of members) {
+      const h = holderOf(m.id);
+      const four = relicFourOf(m.id);
+      if (four === '135' && tl.has(m.id)) {
+        // 135 二件套：速度 +6%
+        tl.speedChange(m.id, panelOf(m.id).speed * 1.06);
+      }
+      if (four === '136') {
+        // 136 二件套：暴击率 +8%；四件套：装备者有终末固有行迹（Finality）→ 速度 +8%、全队暴伤 +10%
+        addBuff(h, {
+          key: 'critRate',
+          value: 0.08,
+          stacks: 1,
+          duration: -1,
+          tick: 'permanent',
+          source: m.id,
+          labelKey: 'relic136',
+        });
+        if (CHAR_PATH[m.id] === 'Finality') {
+          if (tl.has(m.id)) tl.speedChange(m.id, panelOf(m.id).speed * 1.08);
+          for (const hh of allHolders()) {
+            addBuff(hh, {
+              key: 'critDmg',
+              value: 0.1,
+              stacks: 1,
+              duration: -1,
+              tick: 'permanent',
+              source: m.id,
+              labelKey: 'relic136Team',
+            });
+          }
+        }
+      }
+      const planar = relicPlanarOf(m.id);
+      if (planar === '331') {
+        addBuff(h, {
+          key: 'breakEffect',
+          value: 0.4,
+          stacks: 1,
+          duration: -1,
+          tick: 'permanent',
+          source: m.id,
+          labelKey: 'relic331',
+        });
+        const beNow = panelOf(m.id).breakEffect + 0.4;
+        if (beNow >= 1.6 || beNow >= 1.0) {
+          addBuff(h, {
+            key: 'critRate',
+            value: beNow >= 1.6 ? 0.12 : 0.08,
+            stacks: 1,
+            duration: -1,
+            tick: 'permanent',
+            source: m.id,
+            labelKey: 'relic331Crit',
+          });
+        }
+      }
+      if (planar === '332') {
+        addBuff(h, {
+          key: 'atkPct',
+          value: 0.12,
+          stacks: 1,
+          duration: -1,
+          tick: 'permanent',
+          source: m.id,
+          labelKey: 'relic332',
+        });
+      }
+    }
+    // 1601 秘技 160107：进入战斗每个波次开始时对敌方全体造成 20% 火属性逆击破伤害
+    if (ids.has('fireflyAfterflare') && techniques) {
+      const pn = skillParams('160107', 1);
+      const techSeqs: number[] = [];
+      for (const t of aliveMonsters()) {
+        techSeqs.push(
+          ...finDeal('fireflyAfterflare', {
+            skillCode: 'fireflyAfterflare.tech',
+            element: 'Fire',
+            multiplier: pn[1] ?? 0.2,
+            target: t,
+            attackKind: 'skill',
+            mode: 'break',
+          }),
+        );
+      }
+      if (techSeqs.length > 0) {
+        record({
+          time: tl.time,
+          round: tl.round,
+          kind: 'action',
+          unitId: 'fireflyAfterflare',
+          action: 'technique',
+          skillCode: 'fireflyAfterflare.tech',
+          spAfter: sp,
+          note: ['finFfTech'],
+          hitSeqs: techSeqs,
+        });
+      }
+    }
+  }
+
   const guardMax = MAX_EVENTS * 2;
   // 波次模式：开战即发「第 1 波」事件（2026-10-22 用户裁定），
   // 波次/轮次/回合三者独立：此事件不改轮次计数，只标出当前波次与首批怪。
@@ -44528,6 +46080,34 @@ if (ids.has('fugue')) {
       const list = deferredAfterUlts.splice(0);
       for (const u of list) castQueuedUlt({ id: u.id, target: u.target, afterSkill: true });
       continue;
+    }
+    // 4.8.51 终末：终末能满 1000 → 终末领队自动施放终末技开启终末巡唱（消耗 1000 终末能）
+    if (finIsActive() && finTryAssist()) continue;
+    // 4.8.51 失乡客 160204（开拓片场）：大副终结技后失乡客追击强化战技（每回合 1 次）
+    if (finDafuUltPending) {
+      finDafuUltPending = false;
+      if (
+        ids.has('hearthlorn') &&
+        !isDead('hearthlorn') &&
+        !finFinalityStage() &&
+        finYuanHang > 0 &&
+        aliveMonsters().length > 0
+      ) {
+        const fNotes: string[] = [];
+        const fSeqs = finHearthEnhancedSkill(fNotes, true);
+        record({
+          time: tl.time,
+          round: tl.round,
+          kind: 'action',
+          unitId: 'hearthlorn',
+          action: 'talent',
+          skillCode: 'hearthlorn.dafuUltFollow',
+          spAfter: sp,
+          note: ['finDafuUltFollow', ...fNotes],
+          hitSeqs: fSeqs.length > 0 ? fSeqs : undefined,
+        });
+        checkVictory();
+      }
     }
     if (interactive) {
       // 终结技插队：每个循环迭代开头处理 UI 队列（「当前回合输出完之后立即释放」语义）
@@ -44768,6 +46348,22 @@ if (ids.has('fugue')) {
     tl.finishAction(id);
     continue;
   }
+
+    // 4.8.51 终焉计时（终末巡唱倒计时单位）：行动时结束终末巡唱
+    if (id === 'finalityClock') {
+      finCloseSing();
+      record({
+        time: ev.time,
+        round: ev.round,
+        kind: 'action',
+        unitId: 'finalityClock',
+        spAfter: sp,
+        note: ['finSingEnd'],
+      });
+      tl.finishAction('finalityClock');
+      if (tl.has('finalityClock')) tl.removeUnit('finalityClock');
+      continue;
+    }
 
     if (id === 'countdown') {
       const notes: string[] = [];
@@ -46399,6 +47995,28 @@ if (ids.has('fugue')) {
         if (yaoSegTurns <= 0) yaojiayinClearSeg(modulePendingNotes);
       }
     }
+    // ===== 4.8.51 终末：回合开始重置 / 递减 =====
+    if (charId === 'fireflyAfterflare') finE2ExtraUsed = false;
+    if (charId === 'hearthlorn' && ids.has('hearthlorn')) {
+      finDafuUltUsed = false;
+      finNiXuUsed = 0;
+      if (finYuanHang > 0) {
+        finYuanHang -= 1;
+        if (finYuanHang <= 0) {
+          finYuanHang = 0;
+          // 【远航】结束：扣除 75% 航迹（E1 不再扣除）
+          if (hearthEid() < 1) finHangJi = Math.floor(finHangJi * 0.25);
+          finDaFu = '';
+          finP06Used = false;
+          modulePendingNotes.push('finYuanHangEnd');
+        }
+      }
+      if (finNiXuBuffTurns > 0) finNiXuBuffTurns -= 1;
+    }
+    if (tbFinId() && charId === tbFinId()) {
+      if (finTbE4Left > 0) finTbE4Left -= 1;
+      finTbP07Count = 0;
+    }
     // 青雀天赋：我方目标回合开始抽 1 张；青雀自己的战技额外行动不重复抽牌/暗杠判定
     if (ids.has('qingque') && charId !== 'qingque') {
       qingqueDraw(1, qingqueTurnNotes);
@@ -46681,6 +48299,39 @@ if (ids.has('fugue')) {
         allNotes.push('enemyRetarget');
       }
     }
+    // ===== 4.8.51 终末：行动后钩子（在 record 之前，可并入本次行动 hitSeqs）=====
+    if (charId === 'fireflyAfterflare') {
+      // E6：施放攻击后，对本次攻击命中的每个敌方目标额外造成 1 次真实伤害 = 本次攻击期间
+      // 对其造成逆击破伤害总量的 20%
+      if (fireflyEid() >= 6 && result.hitSeqs.length > 0) {
+        const perTgt = new Map<string, number>();
+        for (const sq of result.hitSeqs) {
+          const h = hits.find((x) => x.seq === sq);
+          if (!h || h.kind !== 'finalityBreak' || h.source !== 'fireflyAfterflare' || !h.target) continue;
+          perTgt.set(h.target, (perTgt.get(h.target) ?? 0) + h.total);
+        }
+        for (const [tgt, sum] of perTgt) {
+          const tSeq = pushTrueDamage(sum * 0.2, {
+            source: 'fireflyAfterflare',
+            skillCode: 'fireflyAfterflare.e6True',
+            target: tgt as MonsterId,
+          });
+          if (tSeq !== undefined) {
+            result.hitSeqs.push(tSeq);
+            allNotes.push('finFfE6True');
+          }
+        }
+      }
+      // E1：终末巡唱期间每次行动后固定 +50 终末能（单次巡唱最多 800）
+      if (finSing && fireflyEid() >= 1) {
+        const add = Math.min(50, Math.max(0, 800 - finE1EnergySum));
+        if (add > 0) {
+          finE1EnergySum += add;
+          finGainEnergy(add);
+          allNotes.push('finE1Energy');
+        }
+      }
+    }
     record({
       time: ev.time,
       round: ev.round,
@@ -46702,6 +48353,35 @@ if (ids.has('fugue')) {
     // 的 av 归 0 会被 finishAction（av 重置一圈）覆盖，大招后行动不再紧接（2026-10 修复）
     // 额外回合（2026-11 裁定）：与跑道无关 → **不结算跑道位置**（不调 finishAction，av 原样保留）
     if (!isExtraTurn) tl.finishAction(id);
+    // ===== 4.8.51 失乡客 point06：大副施放战技 → 失乡客立即追击强化战技（每次【远航】1 次）=====
+    if (
+      !isExtraTurn &&
+      ids.has('hearthlorn') &&
+      !isDead('hearthlorn') &&
+      finIsDaFu(charId) &&
+      charId !== 'hearthlorn' &&
+      result.type === 'skill' &&
+      finYuanHang > 0 &&
+      !finP06Used &&
+      !victory &&
+      aliveMonsters().length > 0
+    ) {
+      finP06Used = true;
+      const fNotes: string[] = [];
+      const fSeqs = finHearthEnhancedSkill(fNotes, true);
+      record({
+        time: ev.time,
+        round: ev.round,
+        kind: 'action',
+        unitId: 'hearthlorn',
+        action: 'talent',
+        skillCode: 'hearthlorn.p06Follow',
+        spAfter: sp,
+        note: ['finP06Follow', ...fNotes],
+        hitSeqs: fSeqs.length > 0 ? fSeqs : undefined,
+      });
+      checkVictory();
+    }
     // 预计算回满的终结技：技能输出后立即按点选顺序释放
     //（tl.time/round 未变 → 终结技事件与该技能同刻同轮次，事件带 afterSkill）
     // 额外回合优先（2026-11 用户裁定）：本行动若已挣得额外回合，跟放的终结技让位——
@@ -47383,7 +49063,7 @@ export function createInteractiveBattle(config: BattleConfig): InteractiveBattle
   };
 }
 
-  const SUPPORTED_IDS = new Set<string>(['qingge', 'sunday', 'jingyuan', 'himeko', 'rappa', 'tenghuang', 'aglaea', 'aha', 'yaoguang', 'huohua', 'langzun', 'feiying', 'shuisha', 'zhenzhu', 'trailblazer', 'trailblazer2', 'trailblazerMem', 'trailblazerMem2', 'tibao', 'huahuo', 'tails', 'xiedie', 'fengjin', 'changyeyue', 'xilian', 'luocha', 'lingsha', 'natasha', 'lynx', 'bailu', 'gallagher', 'cerdra', 'robin', 'ruanmei', 'trailblazerShaman', 'trailblazerShaman2', 'hysilens', 'blackswan', 'kafka', 'welt', 'pela', 'sampo', 'luka', 'guinaifen', 'saifeir', 'yinlang', 'jiaoqiu', 'huangquan', 'qianye', 'dahlia', 'fugue', 'asta', 'bronya', 'tingyun', 'yukong', 'hanya', 'sanyueqi', 'gepard', 'aventurine', 'herta', 'himekoNova', 'herta4', 'serval', 'anaxa', 'jade', 'argenti', 'qingque', 'rin', 'blade', 'jingliu', 'mydei', 'saber', 'gilgamesh', 'misha', 'firefly', 'xueyi', 'yunli', 'clara', 'arlan', 'hook', 'trailblazerDestroy', 'trailblazerDestroy2', 'danhengIL', 'phainon', 'ratio', 'topaz', 'fuxuan', 'trailblazerKnight', 'trailblazerKnight2', 'sushang', 'yanqing', 'danheng', 'seele', 'archer', 'boothill', 'feixiao', 'moze', 'sanyueqi2', 'ashveil', 'ellen', 'yaojiayin']);
+  const SUPPORTED_IDS = new Set<string>(['qingge', 'sunday', 'jingyuan', 'himeko', 'rappa', 'tenghuang', 'aglaea', 'aha', 'yaoguang', 'huohua', 'langzun', 'feiying', 'shuisha', 'zhenzhu', 'trailblazer', 'trailblazer2', 'trailblazerMem', 'trailblazerMem2', 'tibao', 'huahuo', 'tails', 'xiedie', 'fengjin', 'changyeyue', 'xilian', 'luocha', 'lingsha', 'natasha', 'lynx', 'bailu', 'gallagher', 'cerdra', 'robin', 'ruanmei', 'trailblazerShaman', 'trailblazerShaman2', 'hysilens', 'blackswan', 'kafka', 'welt', 'pela', 'sampo', 'luka', 'guinaifen', 'saifeir', 'yinlang', 'jiaoqiu', 'huangquan', 'qianye', 'dahlia', 'fugue', 'asta', 'bronya', 'tingyun', 'yukong', 'hanya', 'sanyueqi', 'gepard', 'aventurine', 'herta', 'himekoNova', 'herta4', 'serval', 'anaxa', 'jade', 'argenti', 'qingque', 'rin', 'blade', 'jingliu', 'mydei', 'saber', 'gilgamesh', 'misha', 'firefly', 'xueyi', 'yunli', 'clara', 'arlan', 'hook', 'trailblazerDestroy', 'trailblazerDestroy2', 'danhengIL', 'phainon', 'ratio', 'topaz', 'fuxuan', 'trailblazerKnight', 'trailblazerKnight2', 'sushang', 'yanqing', 'danheng', 'seele', 'archer', 'boothill', 'feixiao', 'moze', 'sanyueqi2', 'ashveil', 'ellen', 'yaojiayin', 'fireflyAfterflare', 'hearthlorn', 'trailblazerFinality', 'trailblazerFinality2']);
 
 function buildReport(
   hits: readonly HitLog[],

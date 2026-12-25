@@ -1,7 +1,7 @@
 {
   "id": "8022012",
   "type": "monster",
-  "version": "4.7.54",
+  "version": "4.8.51",
   "name": {
     "zh": "幼蛰虫",
     "en": "Juvenile Sting"
@@ -210,6 +210,72 @@
           {
             "damage_type": "Wind",
             "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 802201201,
+            "skill_name": "振翅",
+            "skill_desc": "对指定我方单体造成少量风属性伤害，并大概率使受到攻击的我方目标陷入风化状态。",
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802201202,
+            "skill_name": "次分裂",
+            "skill_desc": "繁殖出1名自身的繁衍体，该效果在2回合后可再次触发。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 802201203,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802201204,
+            "skill_name": "蛰亡语",
+            "skill_desc": "受到致命攻击时，对敌方全体造成风属性伤害，并大概率使受到攻击的敌方目标受到的伤害小幅提高。",
+            "damage_type": "Wind",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 802201203,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 2.142857,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -60,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Quantum",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.4
           }
         ],
         "skill_list": [
@@ -538,6 +604,72 @@
           {
             "damage_type": "Wind",
             "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 802201201,
+            "skill_name": "Wingflap",
+            "skill_desc": "Deals minor Wind DMG to one designated ally target, with a high chance to inflict Wind Shear.",
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802201202,
+            "skill_name": "Meiotic Division",
+            "skill_desc": "Produces 1 spawn of itself. This effect can be triggered again after 2 turns.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 802201203,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802201204,
+            "skill_name": "Entomon Eulogy",
+            "skill_desc": "When receiving a killing blow, deals Wind DMG to all friendly units, with a high chance to slightly increase their DMG received.",
+            "damage_type": "Wind",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 802201203,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 2.142857,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -60,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Quantum",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.4
           }
         ],
         "skill_list": [

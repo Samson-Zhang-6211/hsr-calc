@@ -23,8 +23,8 @@ in order. No backend, no account, no telemetry: builds and battle logs live in y
   refuse cross-origin requests).
 - **Bilingual UI** — Chinese / English, key-symmetric at the type level.
 
-Coverage: **101 characters · 666 enemies · 174 light cones · 64 relic sets · 5 stage packs**,
-game data pinned to **4.7.54**.
+Coverage: **105 characters · 691 enemies · 179 light cones · 68 relic sets · 5 stage packs**,
+game data pinned to **4.8.51**.
 
 ## Quick start
 
@@ -41,7 +41,7 @@ pnpm --filter @hsr-calc/web dev     # port 5173, path /hsr/
 ```bash
 pnpm -r typecheck   # engine + web, including test tsconfigs
 pnpm lint
-pnpm -r test        # 1,385 engine tests / 243 web tests
+pnpm -r test        # 1,394 engine tests / 245 web tests
 pnpm -r build
 ```
 

@@ -6,6 +6,8 @@ import {
   computeDirectDamage,
   computeDotDamage,
   computeElation,
+  computeFinalityBreak,
+  computeFinalityTime,
   computeSuperBreak,
   type CommonZonesInput,
   type DamageResult,
@@ -36,6 +38,8 @@ const KINDS: DamageKind[] = [
   'superBreak',
   'elation',
   'trueDamage',
+  'finalityBreak',
+  'finalityTime',
 ];
 const ELEMENTS: Element[] = [
   'Physical',
@@ -425,6 +429,39 @@ export default function CalculatorPage() {
         case 'trueDamage':
           // 真实伤害为占位类型：不走任何乘区，仅依附技能效果在实战中结算（恒 0）
           return { kind: 'trueDamage', factors: [], total: 0 };
+        case 'finalityBreak':
+          // 4.8.51 终末：逆击破 = 攻击力×倍率×基础逆击破提高 × 削韧系数 × 击破特攻/击破增伤/逆击破加成/终阶增幅 × 暴击
+          return computeFinalityBreak({
+            statValue: num(statValue),
+            multiplier: pct(multiplier),
+            breakEffect: pct(breakEffect),
+            breakDmgBoost: pct(breakDmgBoost) + equipmentAdds.breakDmgBoost,
+            stancePoints: num(skillToughnessPoints),
+            finalityBreakBaseMult: 1,
+            breakBonus: 0,
+            tierBonus: 0,
+            critRate: pct(critRate),
+            critDmg: pct(critDmg),
+            critMode,
+            breakVuln: pct(breakVuln),
+            independentMultiplier: num(independent),
+            common,
+          });
+        case 'finalityTime':
+          // 4.8.51 终末：逆时伤害 = 直伤骨架 + 基础逆时提高 / 逆时加成 / 终阶增幅
+          return computeFinalityTime({
+            statValue: num(statValue),
+            multiplier: pct(multiplier),
+            damageBonus: pct(damageBonus) + equipmentAdds.damageBonus,
+            critRate: pct(critRate),
+            critDmg: pct(critDmg),
+            critMode,
+            finalityTimeBaseMult: 1,
+            reverseBonus: 0,
+            tierBonus: 0,
+            independentMultiplier: num(independent),
+            common,
+          });
       }
     } catch {
       return null;
@@ -859,7 +896,10 @@ export default function CalculatorPage() {
         </div>
       </section>
 
-      {(kind === 'breakTrigger' || kind === 'breakDot' || kind === 'superBreak') && (
+      {(kind === 'breakTrigger' ||
+        kind === 'breakDot' ||
+        kind === 'superBreak' ||
+        kind === 'finalityBreak') && (
         <section className="panel">
           <h2>{t('calc.breakSection')}</h2>
           <div className="grid">
@@ -882,7 +922,7 @@ export default function CalculatorPage() {
               {t('calc.fields.breakVuln')}
               <input value={breakVuln} onChange={(e) => setBreakVuln(e.target.value)} />
             </label>
-            {kind !== 'superBreak' && (
+            {kind !== 'superBreak' && kind !== 'finalityBreak' && (
               <>
                 <label className="field">
                   {t('calc.fields.element')}
@@ -936,15 +976,17 @@ export default function CalculatorPage() {
                 </label>
               </>
             )}
+            {(kind === 'superBreak' || kind === 'finalityBreak') && (
+              <label className="field">
+                {t('calc.fields.skillToughnessPoints')}
+                <input
+                  value={skillToughnessPoints}
+                  onChange={(e) => setSkillToughnessPoints(e.target.value)}
+                />
+              </label>
+            )}
             {kind === 'superBreak' && (
               <>
-                <label className="field">
-                  {t('calc.fields.skillToughnessPoints')}
-                  <input
-                    value={skillToughnessPoints}
-                    onChange={(e) => setSkillToughnessPoints(e.target.value)}
-                  />
-                </label>
                 <label className="field">
                   {t('calc.fields.toughnessBoost')}
                   <input

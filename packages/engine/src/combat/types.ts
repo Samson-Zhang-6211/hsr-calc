@@ -106,7 +106,12 @@ export type CharId =
   /** 艾莲 1514（冰·毁灭）：咬合力/热量 + 鲨牙布召唤 + 冰海潜游式 */
   | 'ellen'
   /** 耀嘉音 1515（量子·同谐）：切分音 + 结界 + 强化普攻 */
-  | 'yaojiayin';
+  | 'yaojiayin'
+  /** 4.8.51：流萤•末光 1601（火·终末）/ 失乡客 1602（物理·同谐）/ 开拓者•终末 8011、8012（风·终末） */
+  | 'fireflyAfterflare'
+  | 'hearthlorn'
+  | 'trailblazerFinality'
+  | 'trailblazerFinality2';
 
 /** 我方实体（含召唤物） */
 export type AllyUnitId =
@@ -149,7 +154,9 @@ export type CombatUnitId =
   | 'robinCountdown'
   | 'fireflyCountdown'
   | 'phainonExtra'
-  | 'topazNumby';
+  | 'topazNumby'
+  /** 4.8.51 终末：【终焉计时】（终末巡唱期间出现在行动序列上，行动时结束巡唱） */
+  | 'finalityClock';
 
 /** 我方单位面板（由角色管理 composePanel 组装后传入） */
 export interface MemberPanel {
@@ -201,6 +208,8 @@ export interface SkillLevels {
   memoTalent: number;
   /** 欢愉技（啊哈 151120），缺省 10（星魂 E3/E5 的「欢愉技等级+1」用此键） */
   elationSkill: number;
+  /** 终末技（4.8.51 新技能类型 Assist；缺省 10；E3/E5 的「终末技等级+1」用此键） */
+  assist?: number;
 }
 
 export interface CombatMember {
@@ -420,7 +429,9 @@ export type CombatActionType =
   /** 被【支配】的我方成员强制攻击我方其他目标（末日 2004014 言灵/揭晓） */
   | 'dominate'
   /** 行动被跳过（陶醉：无法行动，摇滚狂徒 501301005 狂奏分支施加） */
-  | 'skip';
+  | 'skip'
+  /** 4.8.51 终末技（Assist 技能：终末领队开启终末巡唱） */
+  | 'assist';
 
 /** 事件时点的单位 buff 快照（战斗明细表折叠展示用） */
 export interface BuffSnapshot {

@@ -264,6 +264,19 @@ describe('battle-anim：帧规划', () => {
     expect(isRainbowKind('direct')).toBe(false);
   });
 
+  it('4.8.51 终末：逆击破橙红 / 逆时紫青，逆击破跳「击破」', () => {
+    expect(damageColor('finalityBreak', 'Fire')).toBe('#ff6a3d');
+    expect(damageColor('finalityTime', 'Wind')).toBe('#9b8cff');
+    const ev = { ...event({ hitSeqs: [1, 2] }), note: [] } as CombatEvent;
+    const frames = planFrames(
+      [ev],
+      [hit(1, { kind: 'finalityBreak' }), hit(2, { kind: 'finalityTime' })],
+      { speed: 1, elementOf },
+    );
+    expect(frames[0]!.numbers[0]!.tag).toBe('break');
+    expect(frames[0]!.numbers[1]!.tag).toBeUndefined();
+  });
+
   it('敌方出手 → enemy 帧，飘字是我方掉血（红）', () => {
     const ev = {
       ...event({

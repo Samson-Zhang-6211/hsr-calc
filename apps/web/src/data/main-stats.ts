@@ -97,6 +97,8 @@ export const CHARACTER_MAIN_STATS: Record<string, MainStatKind> = {
   '1513': 'atk',
   '1514': 'atk',
   '1515': 'atk',
+  '1601': 'atk',
+  '1602': 'atk',
   '8001': 'atk',
   '8002': 'atk',
   '8003': 'def',
@@ -107,6 +109,8 @@ export const CHARACTER_MAIN_STATS: Record<string, MainStatKind> = {
   '8008': 'atk',
   '8009': 'atk',
   '8010': 'atk',
+  '8011': 'atk',
+  '8012': 'atk',
 };
 
 /** 按 rosterId 取主属性，未知角色默认 'atk' */

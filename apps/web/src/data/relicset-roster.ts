@@ -1,4 +1,4 @@
-// 由 scripts/gen-relicsets.mjs 生成（数据源 static.nanoka.cc，版本 4.7.54），请勿手改
+// 由 scripts/gen-relicsets.mjs 生成（数据源 static.nanoka.cc，版本 4.8.51），请勿手改
 export interface RosterRelicSet {
   id: string;
   zh: string;
@@ -7,7 +7,7 @@ export interface RosterRelicSet {
   fourPiece: boolean;
 }
 
-export const RELICSET_ROSTER_VERSION = '4.7.54';
+export const RELICSET_ROSTER_VERSION = '4.8.51';
 
 export const RELICSET_ROSTER: readonly RosterRelicSet[] = [
   {
@@ -215,6 +215,18 @@ export const RELICSET_ROSTER: readonly RosterRelicSet[] = [
     "fourPiece": true
   },
   {
+    "id": "135",
+    "zh": "赤心护梦的女皇卫队",
+    "en": "Loyal Dreamward Empressguard",
+    "fourPiece": true
+  },
+  {
+    "id": "136",
+    "zh": "垂吻罪愆的恶魔猎人",
+    "en": "Devil Hunter Who Kisses Sin",
+    "fourPiece": true
+  },
+  {
     "id": "301",
     "zh": "太空封印站",
     "en": "Space Sealing Station",
@@ -392,6 +404,18 @@ export const RELICSET_ROSTER: readonly RosterRelicSet[] = [
     "id": "330",
     "zh": "亚空异容所",
     "en": "Subspace ASC Center",
+    "fourPiece": false
+  },
+  {
+    "id": "331",
+    "zh": "测试位面饰品·1",
+    "en": "Test Planar Ornament 1",
+    "fourPiece": false
+  },
+  {
+    "id": "332",
+    "zh": "测试位面饰品·2",
+    "en": "Test Planar Ornament 2",
     "fourPiece": false
   }
 ];

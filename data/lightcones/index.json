@@ -1,6 +1,6 @@
 {
-  "version": "4.7.54",
-  "count": 174,
+  "version": "4.8.51",
+  "count": 179,
   "items": [
     {
       "id": "20000",
@@ -777,6 +777,15 @@
       }
     },
     {
+      "id": "21063",
+      "zh": "浮生半日闲",
+      "en": "A Borrowed Rest for the Weary",
+      "meta": {
+        "path": "Finality",
+        "rarity": 4
+      }
+    },
+    {
       "id": "21064",
       "zh": "菇菇嘎嘎历险记",
       "en": "Mushy Shroomy's Adventures",
@@ -800,6 +809,15 @@
       "en": "A Little Getaway",
       "meta": {
         "path": "Elation",
+        "rarity": 4
+      }
+    },
+    {
+      "id": "21067",
+      "zh": "糖果色的密谋",
+      "en": "Candy-Colored Scheme",
+      "meta": {
+        "path": "Finality",
         "rarity": 4
       }
     },
@@ -1502,6 +1520,33 @@
       "en": "Shine Bright Like Her",
       "meta": {
         "path": "Shaman",
+        "rarity": 5
+      }
+    },
+    {
+      "id": "23068",
+      "zh": "生命是这般发光",
+      "en": "Thus Does Life Shine",
+      "meta": {
+        "path": "Finality",
+        "rarity": 5
+      }
+    },
+    {
+      "id": "23069",
+      "zh": "航向下一场风暴",
+      "en": "Into the Next Storm",
+      "meta": {
+        "path": "Shaman",
+        "rarity": 5
+      }
+    },
+    {
+      "id": "23070",
+      "zh": "始于末路的启程",
+      "en": "Voyage Begins Where Roads End",
+      "meta": {
+        "path": "Finality",
         "rarity": 5
       }
     },

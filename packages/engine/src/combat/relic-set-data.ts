@@ -583,6 +583,40 @@ export const RELIC_SETS: Record<string, RelicSetEffect> = {
       2
     ]
   },
+  135: {
+    id: '135',
+    name: '赤心护梦的女皇卫队',
+    fourPiece: true,
+    twoPiece: {
+      desc: '速度提高<unbreak>#1[i]%</unbreak>。',
+      params: [
+        0.06
+      ]
+    },
+    fourPieceDesc: '装备者造成的<color=#31b4b9>逆击破伤害</color>无视敌方目标<unbreak>#1[i]%</unbreak>的防御力。装备者造成<color=#31b4b9>逆击破伤害</color>后，击破特攻提高<unbreak>#2[i]%</unbreak>，持续<unbreak>#3[i]</unbreak>回合。该效果每回合最多触发1次。',
+    fourPieceParams: [
+      0.15,
+      0.45,
+      2
+    ]
+  },
+  136: {
+    id: '136',
+    name: '垂吻罪愆的恶魔猎人',
+    fourPiece: true,
+    twoPiece: {
+      desc: '暴击率提高<unbreak>#1[i]%</unbreak>。',
+      params: [
+        0.08
+      ]
+    },
+    fourPieceDesc: '进入战斗时，若装备者拥有任意终末类型固有行迹，装备者的速度提高<unbreak>#1[i]%</unbreak>，我方全体的暴击伤害提高<unbreak>#2[i]%</unbreak>。终末巡唱期间，该效果为我方全体提供的暴击伤害加成提高至<unbreak>#3[i]%</unbreak>。',
+    fourPieceParams: [
+      0.08,
+      0.1,
+      0.18
+    ]
+  },
   301: {
     id: '301',
     name: '太空封印站',
@@ -974,6 +1008,36 @@ export const RELIC_SETS: Record<string, RelicSetEffect> = {
         0.06,
         145,
         0.18
+      ]
+    }
+  },
+  331: {
+    id: '331',
+    name: '测试位面饰品·1',
+    fourPiece: false,
+    twoPiece: {
+      desc: '使装备者的击破特攻提高<unbreak>#1[i]%</unbreak>。当装备者的击破特攻大于等于<unbreak>#2[i]%</unbreak>/<unbreak>#3[i]%</unbreak>时，暴击率提高<unbreak>#4[i]%</unbreak>/<unbreak>#5[i]%</unbreak>。',
+      params: [
+        0.4,
+        1,
+        1.6,
+        0.08,
+        0.12
+      ]
+    }
+  },
+  332: {
+    id: '332',
+    name: '测试位面饰品·2',
+    fourPiece: false,
+    twoPiece: {
+      desc: '使装备者的攻击力提高<unbreak>#1[i]%</unbreak>。当装备者的攻击力大于等于<unbreak>#2[i]</unbreak>/<unbreak>#3[i]</unbreak>时，装备者造成的<color=#8492fa>逆时伤害</color>的暴击伤害提高<unbreak>#4[i]%</unbreak>/<unbreak>#5[i]%</unbreak>。',
+      params: [
+        0.12,
+        2000,
+        3000,
+        0.24,
+        0.4
       ]
     }
   }

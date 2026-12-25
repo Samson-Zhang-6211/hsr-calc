@@ -1,0 +1,413 @@
+{
+  "id": "6024011",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "「年兽」",
+    "en": "\"Nian Beast\""
+  },
+  "meta": {
+    "rank": "LittleBoss",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  "zh": {
+    "id": 6024011,
+    "name": "「年兽」",
+    "desc": "鸣镝舰阵追猎的「年兽」之一。融合了龙裔与古兽的特征，好似夜幕下的巨蝠。\\n似乎被谁人驱使着进入这片空域。其身躯已被「终末」浸染，一举一动都会奏响诡异的旋律，与其战斗仿佛参加一场午夜舞会。",
+    "monster_camp_id": 7,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 232.5,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6024010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "LittleBoss",
+    "speed_base": 100,
+    "stance_base": 300,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 6024011,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602401101,
+            "skill_name": "中音栓启",
+            "skill_desc": "对敌方单体【律动的伪心】施加【强音】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401107,
+            "skill_name": "古兽余威",
+            "skill_desc": "当【律动的伪心】、【挽歌的右爪】、【夜曲的左爪】未被全部击溃时，【年兽】处于不可被选中状态且不会受到伤害。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401102,
+            "skill_name": "右音栓启",
+            "skill_desc": "对敌方单体【挽歌的右爪】施加【强音】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401103,
+            "skill_name": "左音栓启",
+            "skill_desc": "对敌方单体【夜曲的左爪】施加【强音】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401105,
+            "skill_name": "音管齐鸣",
+            "skill_desc": "对敌方全体施加【强音】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401104,
+            "skill_name": "午夜时分的颤音",
+            "skill_desc": "对我方全体造成虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 602401106,
+            "skill_name": "群星失色的谢幕",
+            "skill_desc": "对我方全体造成大量虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 602401109,
+            "skill_name": "夜色正浓",
+            "skill_desc": "【律动的伪心】、【挽歌的右爪】、【夜曲的左爪】行动时会积累【陶醉】，处于【强音】状态的部位行动时会额外获得【陶醉】。【陶醉】积攒一定数量则立即施放【群星失色的谢幕】。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401108,
+            "skill_name": "夜色正浓",
+            "skill_desc": "【律动的伪心】、【挽歌的右爪】、【夜曲的左爪】行动时会积累【陶醉】，处于【强音】状态的部位行动时会额外获得【陶醉】。【陶醉】积攒一定数量则立即施放【午夜时分的颤音】。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401110,
+            "skill_name": "渐强音阶",
+            "skill_desc": "各部位进入【强音】状态时，韧性无法被削减，造成的伤害提高，获得的【陶醉】增加；处于【强音】状态且生命值降至1点时，回复生命值。<color=#8492fa><u>逆时伤害</u></color>解除【强音】状态的效率大幅提高。【强音】状态解除时对应部位受到大量伤害并行动延后。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000039": {
+                "name": "逆时伤害",
+                "desc": "受终末影响的角色造成的伤害。逆击破伤害属于逆时伤害。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 602401111,
+            "skill_name": "律动共鸣",
+            "skill_desc": "在<u>终末巡唱</u>期间，我方目标对处于【强音】状态的部位造成伤害后，获得【律动】，造成的伤害提高。当我方所有角色获得【律动】时触发【律动共鸣】，使我方固定获得一定终末能，同时我方全体目标造成的伤害提高，并获得<color=#8492fa><u>逆时伤害</u></color>加成。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "10000039": {
+                "name": "逆时伤害",
+                "desc": "受终末影响的角色造成的伤害。逆击破伤害属于逆时伤害。",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6024011,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 6024011,
+    "name": "\"Nian Beast\"",
+    "desc": "One of the \"nian beasts\" hunted by the Mingdi Fleet. Combining traits of the Scions of Long and leviathans, it resembles a giant bat under the night sky.\\nIt seems to have been driven into this airspace by someone. Its body has been contaminated by \"Finality,\" and every move it makes plays an eerie melody. Every battle against it resembles a midnight ball.",
+    "monster_camp_id": 7,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 232.5,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6024010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "LittleBoss",
+    "speed_base": 100,
+    "stance_base": 300,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 6024011,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602401101,
+            "skill_name": "Engage Central Stop",
+            "skill_desc": "Applies the \"Forte\" state to one friendly unit, \"Pulsing False-Heart.\"",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401107,
+            "skill_name": "Leviathan's Vestige Valor",
+            "skill_desc": "When \"Pulsing False-Heart,\" \"Dextral Claw of Dirge,\" and \"Sinistral Claw of Nocturne\" have not all been defeated, the \"Nian Beast\" is in an untargetable state and will not take DMG.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401102,
+            "skill_name": "Engage Right Stop",
+            "skill_desc": "Applies the \"Forte\" state to one friendly unit, \"Dextral Claw of Dirge.\"",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401103,
+            "skill_name": "Engage Left Stop",
+            "skill_desc": "Applies the \"Forte\" state to one friendly unit, \"Sinistral Claw of Nocturne.\"",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401105,
+            "skill_name": "Grand Tutti",
+            "skill_desc": "Inflicts the \"Forte\" state on all friendly units.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401104,
+            "skill_name": "Midnight Trill",
+            "skill_desc": "Deals Imaginary DMG to all targets.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 602401106,
+            "skill_name": "Dimstar Curtain Call",
+            "skill_desc": "Deals massive Imaginary DMG to all targets.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 602401109,
+            "skill_name": "Thick of the Night",
+            "skill_desc": "\"Pulsing False-Heart,\" \"Dextral Claw of Dirge,\" and \"Sinistral Claw of Nocturne\" accumulate \"Revelry\" when taking action. Parts in the \"Forte\" state will gain additional \"Revelry\" when taking action. When \"Revelry\" reaches a certain amount, immediately uses \"Dimstar Curtain Call.\"",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401108,
+            "skill_name": "Thick of the Night",
+            "skill_desc": "When \"Pulsing False-Heart,\" \"Dextral Claw of Dirge,\" and \"Sinistral Claw of Nocturne\" take action, they accumulate \"Revelry.\" Parts in the \"Forte\" state gain additional \"Revelry\" when taking action. Once a certain amount of \"Revelry\" is accumulated, \"Midnight Trill\" is immediately used.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 602401110,
+            "skill_name": "Accrescendo Scale",
+            "skill_desc": "When each part enters the \"Forte\" state, Toughness cannot be reduced, DMG dealt increases, and \"Revelry\" gained increases. When HP is reduced to 1 while in the \"Forte\" state, restores HP. The efficiency of <color=#8492fa><u>Contra-Time DMG</u></color> in dispelling the \"Forte\" state greatly increases. When the \"Forte\" state is dispelled, the corresponding part receives massive DMG and has its action delayed.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000039": {
+                "name": "Contra-Time DMG",
+                "desc": "DMG dealt by characters affected by the Finality. Contra-Break DMG falls under Contra-Time DMG.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 602401111,
+            "skill_name": "Groove Resonance",
+            "skill_desc": "During <u>Finality Chorus</u>, after an ally target deals DMG to a part in the \"Forte\" state, they gain \"Groove,\" increasing their DMG dealt. When all ally characters gain \"Groove,\" \"Groove Resonance\" is triggered, granting allies a fixed amount of Finality Energy, increasing the DMG dealt by all ally targets, and granting them a <color=#8492fa><u>Contra-Time DMG</u></color> Boost.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "10000039": {
+                "name": "Contra-Time DMG",
+                "desc": "DMG dealt by characters affected by the Finality. Contra-Break DMG falls under Contra-Time DMG.",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6024011,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6024011,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}

@@ -14,7 +14,11 @@ export type DamageKind =
   | 'breakDot'
   | 'superBreak'
   | 'elation'
-  | 'trueDamage';
+  | 'trueDamage'
+  /** 4.8.51 终末：逆击破伤害（属于击破伤害与逆时伤害；可暴击、不吃增伤） */
+  | 'finalityBreak'
+  /** 4.8.51 终末：逆时伤害（直伤骨架 + 逆时/终阶乘区） */
+  | 'finalityTime';
 
 export type BreakDotType =
   | 'burn'

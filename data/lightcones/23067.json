@@ -1,7 +1,7 @@
 {
   "id": "23067",
   "type": "lightcone",
-  "version": "4.7.54",
+  "version": "4.8.51",
   "name": {
     "zh": "闪亮如她",
     "en": "Shine Bright Like Her"
@@ -17,7 +17,7 @@
     "base_type": "Shaman",
     "refinements": {
       "name": "咏唱",
-      "desc": "使装备者的攻击力提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>，装备者施放终结技后，使我方全体行动提前<unbreak>#2[i]%</unbreak>，同时装备者获得【你我的旋律】，使我方全体的暴击伤害提高<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>，持续<unbreak>#4[i]</unbreak>回合。",
+      "desc": "使装备者的攻击力提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>，装备者施放终结技后，使我方全体行动提前<unbreak>#2[i]%</unbreak>，同时自身获得【你我的旋律】，使我方全体的暴击伤害提高<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>，持续<unbreak>#4[i]</unbreak>回合。",
       "level": {
         "1": {
           "param_list": [
@@ -252,7 +252,7 @@
     "base_type": "Shaman",
     "refinements": {
       "name": "Chant",
-      "desc": "Increases the wearer's ATK by <color=#f29e38ff><unbreak>#1[i]%</unbreak></color>. After the wearer uses their Ultimate, advances all allies' actions by <unbreak>#2[i]%</unbreak>, and the wearer gains \"Our Melody,\" which increases all allies' CRIT DMG by <color=#f29e38ff><unbreak>#3[i]%</unbreak></color>, lasting for <unbreak>#4[i]</unbreak> turn(s).",
+      "desc": "Increases the wearer's ATK by <color=#f29e38ff><unbreak>#1[i]%</unbreak></color>. After the wearer uses their Ultimate, advances all allies' actions by <unbreak>#2[i]%</unbreak>. At the same time, this unit gains \"Our Melody,\" which increases all allies' CRIT DMG by <color=#f29e38ff><unbreak>#3[i]%</unbreak></color>, lasting for <unbreak>#4[i]</unbreak> turn(s).",
       "level": {
         "1": {
           "param_list": [

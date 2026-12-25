@@ -1,4 +1,4 @@
-// 由 scripts/gen-roster.mjs 生成（数据源 static.nanoka.cc，版本 4.7.54），请勿手改
+// 由 scripts/gen-roster.mjs 生成（数据源 static.nanoka.cc，版本 4.8.51），请勿手改
 export interface RosterCharacter {
   id: string;
   zh: string;
@@ -8,7 +8,7 @@ export interface RosterCharacter {
   rarity: number;
 }
 
-export const ROSTER_VERSION = '4.7.54';
+export const ROSTER_VERSION = '4.8.51';
 
 export const CHARACTER_ROSTER: readonly RosterCharacter[] = [
   {
@@ -740,6 +740,22 @@ export const CHARACTER_ROSTER: readonly RosterCharacter[] = [
     "rarity": 5
   },
   {
+    "id": "1601",
+    "zh": "流萤•末光",
+    "en": "Firefly • Afterflare",
+    "element": "Fire",
+    "path": "Finality",
+    "rarity": 5
+  },
+  {
+    "id": "1602",
+    "zh": "失乡客",
+    "en": "Hearthlorn",
+    "element": "Physical",
+    "path": "Shaman",
+    "rarity": 5
+  },
+  {
     "id": "8001",
     "zh": "开拓者·毁灭",
     "en": "Trailblazer · Destruction",
@@ -817,6 +833,22 @@ export const CHARACTER_ROSTER: readonly RosterCharacter[] = [
     "en": "Trailblazer · Elation",
     "element": "Thunder",
     "path": "Elation",
+    "rarity": 5
+  },
+  {
+    "id": "8011",
+    "zh": "开拓者·Finality",
+    "en": "Trailblazer · Finality",
+    "element": "Wind",
+    "path": "Finality",
+    "rarity": 5
+  },
+  {
+    "id": "8012",
+    "zh": "开拓者·Finality",
+    "en": "Trailblazer · Finality",
+    "element": "Wind",
+    "path": "Finality",
     "rarity": 5
   }
 ];

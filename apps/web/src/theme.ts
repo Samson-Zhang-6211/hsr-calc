@@ -105,7 +105,7 @@ export const ELEMENT_COLORS: Readonly<Record<string, string>> = {
   imaginary: '#f7e05c',
 };
 
-/** 命途配色，键 = meta.path 小写形式（与 apps/web/public/pathicon/*.webp 同名，9 种） */
+/** 命途配色，键 = meta.path 小写形式（与 apps/web/public/pathicon/*.webp 同名，10 种） */
 export const PATH_COLORS: Readonly<Record<string, string>> = {
   warrior: '#ff6b6b',
   rogue: '#7fe0c8',
@@ -116,6 +116,7 @@ export const PATH_COLORS: Readonly<Record<string, string>> = {
   priest: '#8ee08a',
   memory: '#9fd8ff',
   elation: '#ff8fc8',
+  finality: '#9b8cff',
 };
 
 /** 稀有度配色：5★ 金 / 4★ 紫，其余走兜底色 */

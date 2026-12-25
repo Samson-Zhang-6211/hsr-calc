@@ -1,4 +1,4 @@
-// 由 scripts/gen-lightcones.mjs 生成（数据源 static.nanoka.cc，版本 4.7.54），请勿手改
+// 由 scripts/gen-lightcones.mjs 生成（数据源 static.nanoka.cc，版本 4.8.51），请勿手改
 export interface RosterLightcone {
   id: string;
   zh: string;
@@ -7,7 +7,7 @@ export interface RosterLightcone {
   rarity: number;
 }
 
-export const LIGHTCONE_ROSTER_VERSION = '4.7.54';
+export const LIGHTCONE_ROSTER_VERSION = '4.8.51';
 
 export const LIGHTCONE_ROSTER: readonly RosterLightcone[] = [
   {
@@ -613,6 +613,13 @@ export const LIGHTCONE_ROSTER: readonly RosterLightcone[] = [
     "rarity": 4
   },
   {
+    "id": "21063",
+    "zh": "浮生半日闲",
+    "en": "A Borrowed Rest for the Weary",
+    "path": "Finality",
+    "rarity": 4
+  },
+  {
     "id": "21064",
     "zh": "菇菇嘎嘎历险记",
     "en": "Mushy Shroomy's Adventures",
@@ -631,6 +638,13 @@ export const LIGHTCONE_ROSTER: readonly RosterLightcone[] = [
     "zh": "放个短假",
     "en": "A Little Getaway",
     "path": "Elation",
+    "rarity": 4
+  },
+  {
+    "id": "21067",
+    "zh": "糖果色的密谋",
+    "en": "Candy-Colored Scheme",
+    "path": "Finality",
     "rarity": 4
   },
   {
@@ -1177,6 +1191,27 @@ export const LIGHTCONE_ROSTER: readonly RosterLightcone[] = [
     "zh": "闪亮如她",
     "en": "Shine Bright Like Her",
     "path": "Shaman",
+    "rarity": 5
+  },
+  {
+    "id": "23068",
+    "zh": "生命是这般发光",
+    "en": "Thus Does Life Shine",
+    "path": "Finality",
+    "rarity": 5
+  },
+  {
+    "id": "23069",
+    "zh": "航向下一场风暴",
+    "en": "Into the Next Storm",
+    "path": "Shaman",
+    "rarity": 5
+  },
+  {
+    "id": "23070",
+    "zh": "始于末路的启程",
+    "en": "Voyage Begins Where Roads End",
+    "path": "Finality",
     "rarity": 5
   },
   {

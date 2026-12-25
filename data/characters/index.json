@@ -1,6 +1,6 @@
 {
-  "version": "4.7.54",
-  "count": 101,
+  "version": "4.8.51",
+  "count": 105,
   "items": [
     {
       "id": "1001",
@@ -2141,6 +2141,26 @@
       }
     },
     {
+      "id": "1601",
+      "zh": "流萤•末光",
+      "en": "Firefly • Afterflare",
+      "meta": {
+        "element": "Fire",
+        "path": "Finality",
+        "rarity": 5
+      }
+    },
+    {
+      "id": "1602",
+      "zh": "失乡客",
+      "en": "Hearthlorn",
+      "meta": {
+        "element": "Physical",
+        "path": "Shaman",
+        "rarity": 5
+      }
+    },
+    {
       "id": "8001",
       "zh": "开拓者·毁灭",
       "en": "Trailblazer · Destruction",
@@ -2358,6 +2378,26 @@
         },
         "portrait": "/portraits/8010.webp",
         "portraitShop": "/portraits-shop/8010.webp"
+      }
+    },
+    {
+      "id": "8011",
+      "zh": "开拓者·Finality",
+      "en": "Trailblazer · Finality",
+      "meta": {
+        "element": "Wind",
+        "path": "Finality",
+        "rarity": 5
+      }
+    },
+    {
+      "id": "8012",
+      "zh": "开拓者·Finality",
+      "en": "Trailblazer · Finality",
+      "meta": {
+        "element": "Wind",
+        "path": "Finality",
+        "rarity": 5
       }
     }
   ]

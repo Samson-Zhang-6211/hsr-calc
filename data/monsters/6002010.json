@@ -1,0 +1,738 @@
+{
+  "id": "6002010",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "篝火游侠",
+    "en": "Campfire Ranger"
+  },
+  "meta": {
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Wind"
+    ]
+  },
+  "zh": {
+    "id": 6002010,
+    "name": "篝火游侠",
+    "desc": "隶属于「篝火协会」的注册无名客，身着制式防护服，以对抗「终末」为使命。部分游离于协会外的独立无名客也会仿制这套装束，欺骗过往船只，伺机发动突袭。",
+    "monster_camp_id": 20,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 232.5,
+    "initial_delay_ratio": 0.5,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6002010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 120,
+    "stance_base": 90,
+    "stance_count": 1,
+    "status_resistance_base": 0.2,
+    "child": [
+      {
+        "id": 6002010,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600201001,
+            "skill_name": "筑起音墙",
+            "skill_desc": "进入【<u>共振</u>】状态。<u>终末巡唱</u>期间，改为进入【<u>失谐</u>】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "600201001": {
+                "name": "共振",
+                "desc": "受到的伤害降低，每次受到攻击时获得【谐振值】，【谐振值】满层时立即施放【扫清前路】，被弱点击破时解除该状态。终末巡唱期间，该状态失效。",
+                "param": []
+              },
+              "600201002": {
+                "name": "失谐",
+                "desc": "无法行动，每次受到攻击时减少【谐振值】，【谐振值】减少到0层时立即被击破，【谐振值】减少到0层时或被弱点击破时解除该状态，并失去一定比例的生命值。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201002,
+            "skill_name": "扫清前路",
+            "skill_desc": "对指定我方单体造成物理属性伤害，并有概率使受到攻击的目标陷入【眩晕】状态，【谐振值】的层数越高，造成的伤害越高，陷入【眩晕】状态的概率越高，随后解除【<u>共振</u>】状态。",
+            "damage_type": "Physical",
+            "sp_hit_base": 15,
+            "extra": {
+              "600201001": {
+                "name": "共振",
+                "desc": "受到的伤害降低，每次受到攻击时获得【谐振值】，【谐振值】满层时立即施放【扫清前路】，被弱点击破时解除该状态。终末巡唱期间，该状态失效。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201003,
+            "skill_name": "抵御巡唱",
+            "skill_desc": "<u>终末巡唱</u>开启时，若未处于【<u>共振</u>】状态，则在<u>终末巡唱</u>开启后，立即施放【筑起音墙】，否则使【<u>共振</u>】状态转变为【<u>失谐</u>】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "600201001": {
+                "name": "共振",
+                "desc": "受到的伤害降低，每次受到攻击时获得【谐振值】，【谐振值】满层时立即施放【扫清前路】，被弱点击破时解除该状态。终末巡唱期间，该状态失效。",
+                "param": []
+              },
+              "600201002": {
+                "name": "失谐",
+                "desc": "无法行动，每次受到攻击时减少【谐振值】，【谐振值】减少到0层时立即被击破，【谐振值】减少到0层时或被弱点击破时解除该状态，并失去一定比例的生命值。",
+                "param": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 600201001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.8,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600201001,
+            "skill_name": "筑起音墙",
+            "skill_desc": "进入【<u>共振</u>】状态。<u>终末巡唱</u>期间，改为进入【<u>失谐</u>】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "600201001": {
+                "name": "共振",
+                "desc": "受到的伤害降低，每次受到攻击时获得【谐振值】，【谐振值】满层时立即施放【扫清前路】，被弱点击破时解除该状态。终末巡唱期间，该状态失效。",
+                "param": []
+              },
+              "600201002": {
+                "name": "失谐",
+                "desc": "无法行动，每次受到攻击时减少【谐振值】，【谐振值】减少到0层时立即被击破，【谐振值】减少到0层时或被弱点击破时解除该状态，并失去一定比例的生命值。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201002,
+            "skill_name": "扫清前路",
+            "skill_desc": "对指定我方单体造成物理属性伤害，并有概率使受到攻击的目标陷入【眩晕】状态，【谐振值】的层数越高，造成的伤害越高，陷入【眩晕】状态的概率越高，随后解除【<u>共振</u>】状态。",
+            "damage_type": "Physical",
+            "sp_hit_base": 15,
+            "extra": {
+              "600201001": {
+                "name": "共振",
+                "desc": "受到的伤害降低，每次受到攻击时获得【谐振值】，【谐振值】满层时立即施放【扫清前路】，被弱点击破时解除该状态。终末巡唱期间，该状态失效。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201003,
+            "skill_name": "抵御巡唱",
+            "skill_desc": "<u>终末巡唱</u>开启时，若未处于【<u>共振</u>】状态，则在<u>终末巡唱</u>开启后，立即施放【筑起音墙】，否则使【<u>共振</u>】状态转变为【<u>失谐</u>】状态。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "600201001": {
+                "name": "共振",
+                "desc": "受到的伤害降低，每次受到攻击时获得【谐振值】，【谐振值】满层时立即施放【扫清前路】，被弱点击破时解除该状态。终末巡唱期间，该状态失效。",
+                "param": []
+              },
+              "600201002": {
+                "name": "失谐",
+                "desc": "无法行动，每次受到攻击时减少【谐振值】，【谐振值】减少到0层时立即被击破，【谐振值】减少到0层时或被弱点击破时解除该状态，并失去一定比例的生命值。",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6002010,
+        "avatar_exp_reward": 36,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 1,
+        "avatar_exp_reward": 48,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 2,
+        "avatar_exp_reward": 60,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 3,
+        "avatar_exp_reward": 72,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 4,
+        "avatar_exp_reward": 84,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 5,
+        "avatar_exp_reward": 96,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 6,
+        "avatar_exp_reward": 108,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "id": 6002010,
+    "name": "Campfire Ranger",
+    "desc": "Registered Nameless affiliated with the Campfire Society, clad in standard-issue protective gear and carrying a mission to defy the Finality. Some independent Nameless operating outside the Society also replicate this attire to deceive passing vessels and launch surprise attacks when the opportunity arises.",
+    "monster_camp_id": 20,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 232.5,
+    "initial_delay_ratio": 0.5,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6002010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 120,
+    "stance_base": 90,
+    "stance_count": 1,
+    "status_resistance_base": 0.2,
+    "child": [
+      {
+        "id": 6002010,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600201001,
+            "skill_name": "Constructed Soundwall",
+            "skill_desc": "Enters the \"<u>Sonority</u>\" state. During <u>Finality Chorus</u>, enters the \"<u>Detuned</u>\" state instead.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "600201001": {
+                "name": "Sonority",
+                "desc": "DMG taken decreases. Gains \"Resonance value\" each time an attack is received. When \"Resonance value\" reaches max stacks, immediately uses \"Pave the Way.\" This state is dispelled upon being Weakness Broken. This state is inactive during the Finality Chorus.",
+                "param": []
+              },
+              "600201002": {
+                "name": "Detuned",
+                "desc": "Unable to take action. Every time an attack is received, reduces \"Resonance value.\" When \"Resonance value\" is reduced to 0 stacks, the unit will be immediately Broken. When \"Resonance value\" is reduced to 0 stacks or when Weakness Broken, dispels this state and loses a certain percentage of HP.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201002,
+            "skill_name": "Pave the Way",
+            "skill_desc": "Deals Physical DMG to one designated ally target, with a chance to inflict \"Stun\" on the attacked target. The more \"Resonance value\" stacks it has, the higher the DMG dealt and the higher the chance to inflict \"Stun.\" Afterward, removes the \"<u>Sonority</u>\" state.",
+            "damage_type": "Physical",
+            "sp_hit_base": 15,
+            "extra": {
+              "600201001": {
+                "name": "Sonority",
+                "desc": "DMG taken decreases. Gains \"Resonance value\" each time an attack is received. When \"Resonance value\" reaches max stacks, immediately uses \"Pave the Way.\" This state is dispelled upon being Weakness Broken. This state is inactive during the Finality Chorus.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201003,
+            "skill_name": "Impervious Chorus",
+            "skill_desc": "When <u>Finality Chorus</u> is activated, if not in the \"<u>Sonority</u>\" state, immediately uses \"Constructed Soundwall\" after <u>Finality Chorus</u> is activated. Otherwise, converts the \"<u>Sonority</u>\" state to the \"<u>Detuned</u>\" state.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "600201001": {
+                "name": "Sonority",
+                "desc": "DMG taken decreases. Gains \"Resonance value\" each time an attack is received. When \"Resonance value\" reaches max stacks, immediately uses \"Pave the Way.\" This state is dispelled upon being Weakness Broken. This state is inactive during the Finality Chorus.",
+                "param": []
+              },
+              "600201002": {
+                "name": "Detuned",
+                "desc": "Unable to take action. Every time an attack is received, reduces \"Resonance value.\" When \"Resonance value\" is reduced to 0 stacks, the unit will be immediately Broken. When \"Resonance value\" is reduced to 0 stacks or when Weakness Broken, dispels this state and loses a certain percentage of HP.",
+                "param": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 600201001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.8,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Wind"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600201001,
+            "skill_name": "Constructed Soundwall",
+            "skill_desc": "Enters the \"<u>Sonority</u>\" state. During <u>Finality Chorus</u>, enters the \"<u>Detuned</u>\" state instead.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "600201001": {
+                "name": "Sonority",
+                "desc": "DMG taken decreases. Gains \"Resonance value\" each time an attack is received. When \"Resonance value\" reaches max stacks, immediately uses \"Pave the Way.\" This state is dispelled upon being Weakness Broken. This state is inactive during the Finality Chorus.",
+                "param": []
+              },
+              "600201002": {
+                "name": "Detuned",
+                "desc": "Unable to take action. Every time an attack is received, reduces \"Resonance value.\" When \"Resonance value\" is reduced to 0 stacks, the unit will be immediately Broken. When \"Resonance value\" is reduced to 0 stacks or when Weakness Broken, dispels this state and loses a certain percentage of HP.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201002,
+            "skill_name": "Pave the Way",
+            "skill_desc": "Deals Physical DMG to one designated ally target, with a chance to inflict \"Stun\" on the attacked target. The more \"Resonance value\" stacks it has, the higher the DMG dealt and the higher the chance to inflict \"Stun.\" Afterward, removes the \"<u>Sonority</u>\" state.",
+            "damage_type": "Physical",
+            "sp_hit_base": 15,
+            "extra": {
+              "600201001": {
+                "name": "Sonority",
+                "desc": "DMG taken decreases. Gains \"Resonance value\" each time an attack is received. When \"Resonance value\" reaches max stacks, immediately uses \"Pave the Way.\" This state is dispelled upon being Weakness Broken. This state is inactive during the Finality Chorus.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 600201003,
+            "skill_name": "Impervious Chorus",
+            "skill_desc": "When <u>Finality Chorus</u> is activated, if not in the \"<u>Sonority</u>\" state, immediately uses \"Constructed Soundwall\" after <u>Finality Chorus</u> is activated. Otherwise, converts the \"<u>Sonority</u>\" state to the \"<u>Detuned</u>\" state.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "600201001": {
+                "name": "Sonority",
+                "desc": "DMG taken decreases. Gains \"Resonance value\" each time an attack is received. When \"Resonance value\" reaches max stacks, immediately uses \"Pave the Way.\" This state is dispelled upon being Weakness Broken. This state is inactive during the Finality Chorus.",
+                "param": []
+              },
+              "600201002": {
+                "name": "Detuned",
+                "desc": "Unable to take action. Every time an attack is received, reduces \"Resonance value.\" When \"Resonance value\" is reduced to 0 stacks, the unit will be immediately Broken. When \"Resonance value\" is reduced to 0 stacks or when Weakness Broken, dispels this state and loses a certain percentage of HP.",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6002010,
+        "avatar_exp_reward": 36,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 1,
+        "avatar_exp_reward": 48,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 2,
+        "avatar_exp_reward": 60,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 3,
+        "avatar_exp_reward": 72,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 4,
+        "avatar_exp_reward": 84,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 5,
+        "avatar_exp_reward": 96,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      },
+      {
+        "monster_template_id": 6002010,
+        "world_level": 6,
+        "avatar_exp_reward": 108,
+        "display_item_list": [
+          {
+            "item_id": 2
+          },
+          {
+            "item_id": 117001
+          },
+          {
+            "item_id": 117002
+          },
+          {
+            "item_id": 117003
+          },
+          {
+            "item_id": 181003
+          }
+        ]
+      }
+    ]
+  }
+}

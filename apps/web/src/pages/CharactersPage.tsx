@@ -215,9 +215,13 @@ export default function CharactersPage() {
   const charRoster = form.rosterId ? rosterById.get(form.rosterId) : undefined;
   const orderedLightcones = orderLightcones(LIGHTCONE_ROSTER, {
     path: charRoster?.path,
-    // 2026-10-29 用户裁定：专武置顶只对 5★ 角色生效，开拓者（80xx）除外
+    // 2026-10-29 用户裁定：专武置顶只对 5★ 角色生效，无专武的开拓者（8001-8010）除外；
+    // 4.8.51 起 8011/8012 有专武 23070，按 SIGNATURE_LIGHTCONES 是否有条目判定
     rarity: charRoster?.rarity,
-    isTrailblazer: !!charRoster?.id.startsWith('80'),
+    isTrailblazer:
+      !!charRoster &&
+      charRoster.id.startsWith('80') &&
+      !SIGNATURE_LIGHTCONES[charRoster.id],
     signatureId: charRoster ? SIGNATURE_LIGHTCONES[charRoster.id] : undefined,
     lang,
   });

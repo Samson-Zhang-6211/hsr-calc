@@ -1,0 +1,395 @@
+{
+  "id": "8034022",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "「石心十人」盘剥欧泊",
+    "en": "Ten Stonehearts: Opal of Usury"
+  },
+  "meta": {
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  "zh": {
+    "id": 8034022,
+    "name": "「石心十人」盘剥欧泊",
+    "desc": "战略投资部高级干部，「石心十人」之一。借由基石分得的权能，将「存护」相关资产化为己用、肆意挥霍。\\n身世神秘，行走在「终末」的道路上，外形也逐渐趋于孩童。曾被星核猎手邀请，如今为改写命运与你展开死斗。",
+    "monster_camp_id": 9,
+    "attack_base": 11.25,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 18600,
+    "initial_delay_ratio": 1.4,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_8034020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "LittleBoss",
+    "speed_base": 120,
+    "stance_base": 360,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 8034022,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 803402208,
+            "skill_name": "风险隔离",
+            "skill_desc": "欧泊拥有【税盾】，当欧泊不处于弱点击破状态时，受到的伤害降低。欧泊进入【重组完成】状态时，召唤「金牌员工」，为其附加【受宠之人】和【琥珀之光】并使自身进入不可选中状态。当没有「金牌员工」在场时欧泊重新进入可选中状态并行动提前。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402207,
+            "skill_name": "税源滚滚",
+            "skill_desc": "召唤「基层员工」且为其附加【税基】和【琥珀之光】。处于【重组中】状态，且没有「基层员工」在场时立即施放【资产重组】。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402203,
+            "skill_name": "非法集资",
+            "skill_desc": "根据吸收的「基层员工」数量增加自身的韧性层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402205,
+            "skill_name": "僭越制裁之锤",
+            "skill_desc": "对我方全体目标造成大量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402204,
+            "skill_name": "资产重组",
+            "skill_desc": "欧泊解除【重组中】并进入【重组完成】状态，速度提高，此状态在被弱点击破时解除。解除【重组完成】时，使欧泊生命值降低并消灭「基层员工」和「金牌员工」，且使欧泊受到的伤害提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402202,
+            "skill_name": "强制平仓",
+            "skill_desc": "对我方全体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402201,
+            "skill_name": "投资组合拳",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402209,
+            "skill_name": "税源滚滚",
+            "skill_desc": "召唤「基层员工」且为其附加【税基】和【琥珀之光】。处于【重组中】状态，且没有「基层员工」在场时立即施放【完全形态】。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402206,
+            "skill_name": "收取血税",
+            "skill_desc": "根据吸收的「基层员工」数量增加自身的韧性层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402210,
+            "skill_name": "铁腕制裁",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402211,
+            "skill_name": "死亡螺旋",
+            "skill_desc": "对我方全体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402212,
+            "skill_name": "完全形态",
+            "skill_desc": "欧泊解除【重组中】并进入【重组完成】状态，速度提高，此状态在被弱点击破时解除。解除【重组完成】时，使欧泊生命值降低并消灭「基层员工」和「金牌员工」，且使欧泊受到的伤害提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 8034022,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 8034022,
+    "name": "Ten Stonehearts: Opal of Usury",
+    "desc": "A senior executive of the Strategic Investment Department and one of the Ten Stonehearts. Utilizing the power granted by his Cornerstone, he appropriates Preservation-related assets for his own use, squandering them recklessly.\\nHis origins are shrouded in mystery. Walking the Path of Finality, his appearance has gradually regressed to that of a child. Once invited by the Stellaron Hunters, he is now locked in a deathmatch with you to rewrite destiny.",
+    "monster_camp_id": 9,
+    "attack_base": 11.25,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 18600,
+    "initial_delay_ratio": 1.4,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_8034020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "LittleBoss",
+    "speed_base": 120,
+    "stance_base": 360,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 8034022,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 803402208,
+            "skill_name": "Risk Isolation",
+            "skill_desc": "Opal possesses \"Tax Shield.\" While Opal is not in the Weakness Broken state, DMG received is reduced. When Opal enters the \"Restructure Complete\" state, summons \"Star Employee,\" inflicting \"Favored One\" and \"Amber's Light\" on them and causing this unit to enter the Untargetable state. When there are no \"Star Employees\" on the field, Opal re-enters the Targetable state and their action advances.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402207,
+            "skill_name": "Rolling in Taxes",
+            "skill_desc": "Summons Grunts and applies \"Tax Base\" and \"Amber's Light\" to them. While in the \"Restructuring\" state, immediately uses \"Asset Restructuring\" when no Grunts are on the field.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402203,
+            "skill_name": "Illicit Fundraising",
+            "skill_desc": "Increases this unit's Toughness stacks based on the number of Grunts absorbed.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402205,
+            "skill_name": "Gavel of Overreaching Sanction",
+            "skill_desc": "Deals massive Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402204,
+            "skill_name": "Asset Restructuring",
+            "skill_desc": "Opal dispels \"Restructuring\" and enters the \"Restructure Complete\" state, increasing SPD. This state is dispelled when his Weakness is Broken. When \"Restructure Complete\" is dispelled, Opal's HP is reduced, Grunts and Star Employees are defeated, and DMG taken by Opal increases.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402202,
+            "skill_name": "Forced Liquidation",
+            "skill_desc": "Deals Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402201,
+            "skill_name": "Investment Punch Combo",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402209,
+            "skill_name": "Rolling in Taxes",
+            "skill_desc": "Summons Grunts and applies \"Tax Base\" and \"Amber's Light\" to them. While in the \"Restructuring\" state, immediately uses \"Complete Form\" when no Grunts are on the field.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402206,
+            "skill_name": "Blood Toll",
+            "skill_desc": "Increases this unit's Toughness stacks based on the number of Grunts absorbed.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 803402210,
+            "skill_name": "Iron-Fisted Sanction",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402211,
+            "skill_name": "Death Spiral",
+            "skill_desc": "Deals Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803402212,
+            "skill_name": "Complete Form",
+            "skill_desc": "Opal dispels \"Restructuring\" and enters the \"Restructure Complete\" state, increasing SPD. This state is dispelled when his Weakness is Broken. When \"Restructure Complete\" is dispelled, Opal's HP is reduced, Grunts and Star Employees are defeated, and DMG taken by Opal increases.",
+            "damage_type": "Fire",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 8034022,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8034022,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}

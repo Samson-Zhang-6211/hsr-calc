@@ -1,0 +1,493 @@
+{
+  "id": "23070",
+  "type": "lightcone",
+  "version": "4.8.51",
+  "name": {
+    "zh": "始于末路的启程",
+    "en": "Voyage Begins Where Roads End"
+  },
+  "meta": {
+    "path": "Finality",
+    "rarity": 5
+  },
+  "zh": {
+    "name": "始于末路的启程",
+    "desc": null,
+    "rarity": "CombatPowerLightconeRarity5",
+    "base_type": "Finality",
+    "refinements": {
+      "name": "分岔",
+      "desc": "使装备者的击破特攻提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>。开拓者•终末装备时获得以下效果：\\n开拓者和终末领队获得<color=#f29e38ff><unbreak>#5[f1]%</unbreak></color><color=#31b4b9>逆击破伤害</color>加成。在进入战斗和终末巡唱开始时，开拓者固定恢复<unbreak>#3[i]</unbreak>点能量。\\n<icon SpriteName=RecommendLabelFinalityBreak id=0 width=1 height=1><color=#31b4b9>终末•逆击破</color>：开拓者和流萤•末光额外获得【交辉】：造成的击破伤害提高<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>，连携追加攻击造成的击破伤害额外提高<color=#f29e38ff><unbreak>#4[f1]%</unbreak></color>。\\n队伍中的流萤•末光获得的连携追加攻击充能数量翻倍。",
+      "level": {
+        "1": {
+          "param_list": [
+            0.4,
+            0.2,
+            20,
+            0.3,
+            0.15
+          ]
+        },
+        "2": {
+          "param_list": [
+            0.5,
+            0.3,
+            20,
+            0.4,
+            0.225
+          ]
+        },
+        "3": {
+          "param_list": [
+            0.6,
+            0.4,
+            20,
+            0.5,
+            0.3
+          ]
+        },
+        "4": {
+          "param_list": [
+            0.7,
+            0.5,
+            20,
+            0.6,
+            0.375
+          ]
+        },
+        "5": {
+          "param_list": [
+            0.8,
+            0.6,
+            20,
+            0.7,
+            0.45
+          ]
+        }
+      }
+    },
+    "stats": [
+      {
+        "equipment_id": 23070,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 5000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 111011,
+            "item_num": 8,
+            "rarity": "NotNormal"
+          }
+        ],
+        "player_level_require": 15,
+        "max_level": 20,
+        "base_hp": 38.4,
+        "base_hp_add": 5.76,
+        "base_attack": 28.8,
+        "base_attack_add": 4.32,
+        "base_defence": 24,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 1,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 10000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110341,
+            "item_num": 4,
+            "rarity": "NotNormal"
+          },
+          {
+            "item_id": 111011,
+            "item_num": 12,
+            "rarity": "NotNormal"
+          }
+        ],
+        "world_level_require": 1,
+        "max_level": 30,
+        "base_hp": 84.48,
+        "base_hp_add": 5.76,
+        "base_attack": 63.36,
+        "base_attack_add": 4.32,
+        "base_defence": 52.8,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 2,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 20000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110342,
+            "item_num": 4,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 111012,
+            "item_num": 8,
+            "rarity": "Rare"
+          }
+        ],
+        "world_level_require": 2,
+        "max_level": 40,
+        "base_hp": 145.92,
+        "base_hp_add": 5.76,
+        "base_attack": 109.44,
+        "base_attack_add": 4.32,
+        "base_defence": 91.2,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 3,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 50000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110342,
+            "item_num": 8,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 111012,
+            "item_num": 12,
+            "rarity": "Rare"
+          }
+        ],
+        "world_level_require": 3,
+        "max_level": 50,
+        "base_hp": 207.36,
+        "base_hp_add": 5.76,
+        "base_attack": 155.52,
+        "base_attack_add": 4.32,
+        "base_defence": 129.6,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 4,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 100000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110343,
+            "item_num": 5,
+            "rarity": "VeryRare"
+          },
+          {
+            "item_id": 111013,
+            "item_num": 6,
+            "rarity": "VeryRare"
+          }
+        ],
+        "world_level_require": 4,
+        "max_level": 60,
+        "base_hp": 268.8,
+        "base_hp_add": 5.76,
+        "base_attack": 201.6,
+        "base_attack_add": 4.32,
+        "base_defence": 168,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 5,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 200000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110343,
+            "item_num": 10,
+            "rarity": "VeryRare"
+          },
+          {
+            "item_id": 111013,
+            "item_num": 8,
+            "rarity": "VeryRare"
+          }
+        ],
+        "world_level_require": 5,
+        "max_level": 70,
+        "base_hp": 330.24,
+        "base_hp_add": 5.76,
+        "base_attack": 247.68,
+        "base_attack_add": 4.32,
+        "base_defence": 206.4,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 6,
+        "promotion_cost_list": [],
+        "world_level_require": 5,
+        "max_level": 80,
+        "base_hp": 391.68,
+        "base_hp_add": 5.76,
+        "base_attack": 293.76,
+        "base_attack_add": 4.32,
+        "base_defence": 244.8,
+        "base_defence_add": 3.6
+      }
+    ]
+  },
+  "en": {
+    "name": "Voyage Begins Where Roads End",
+    "desc": null,
+    "rarity": "CombatPowerLightconeRarity5",
+    "base_type": "Finality",
+    "refinements": {
+      "name": "Diverge",
+      "desc": "The wearer's Break Effect increases by <color=#f29e38ff><unbreak>#1[i]%</unbreak></color>. When equipped by Trailblazer: Finality, gains the following effects:\\nThe Trailblazer and the Finality Leader gain a <color=#f29e38ff><unbreak>#5[f1]%</unbreak></color> <color=#31b4b9>Contra-Break DMG</color> Boost. Upon entering combat and when Finality Chorus begins, the Trailblazer regenerates a fixed <unbreak>#3[i]</unbreak> Energy.\\n<icon SpriteName=RecommendLabelFinalityBreak id=0 width=1 height=1><color=#31b4b9>Finality: Contra-Break</color>: The Trailblazer and Firefly: Final Light additionally gain \"Crosslume\": Break DMG dealt increases by <color=#f29e38ff><unbreak>#2[i]%</unbreak></color>, and Break DMG dealt by Joint Follow-Up ATKs additionally increases by <color=#f29e38ff><unbreak>#4[f1]%</unbreak></color>.\\nThe amount of Joint Follow-Up ATK Charge gained by Firefly • Afterflare in the team is doubled.",
+      "level": {
+        "1": {
+          "param_list": [
+            0.4,
+            0.2,
+            20,
+            0.3,
+            0.15
+          ]
+        },
+        "2": {
+          "param_list": [
+            0.5,
+            0.3,
+            20,
+            0.4,
+            0.225
+          ]
+        },
+        "3": {
+          "param_list": [
+            0.6,
+            0.4,
+            20,
+            0.5,
+            0.3
+          ]
+        },
+        "4": {
+          "param_list": [
+            0.7,
+            0.5,
+            20,
+            0.6,
+            0.375
+          ]
+        },
+        "5": {
+          "param_list": [
+            0.8,
+            0.6,
+            20,
+            0.7,
+            0.45
+          ]
+        }
+      }
+    },
+    "stats": [
+      {
+        "equipment_id": 23070,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 5000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 111011,
+            "item_num": 8,
+            "rarity": "NotNormal"
+          }
+        ],
+        "player_level_require": 15,
+        "max_level": 20,
+        "base_hp": 38.4,
+        "base_hp_add": 5.76,
+        "base_attack": 28.8,
+        "base_attack_add": 4.32,
+        "base_defence": 24,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 1,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 10000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110341,
+            "item_num": 4,
+            "rarity": "NotNormal"
+          },
+          {
+            "item_id": 111011,
+            "item_num": 12,
+            "rarity": "NotNormal"
+          }
+        ],
+        "world_level_require": 1,
+        "max_level": 30,
+        "base_hp": 84.48,
+        "base_hp_add": 5.76,
+        "base_attack": 63.36,
+        "base_attack_add": 4.32,
+        "base_defence": 52.8,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 2,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 20000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110342,
+            "item_num": 4,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 111012,
+            "item_num": 8,
+            "rarity": "Rare"
+          }
+        ],
+        "world_level_require": 2,
+        "max_level": 40,
+        "base_hp": 145.92,
+        "base_hp_add": 5.76,
+        "base_attack": 109.44,
+        "base_attack_add": 4.32,
+        "base_defence": 91.2,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 3,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 50000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110342,
+            "item_num": 8,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 111012,
+            "item_num": 12,
+            "rarity": "Rare"
+          }
+        ],
+        "world_level_require": 3,
+        "max_level": 50,
+        "base_hp": 207.36,
+        "base_hp_add": 5.76,
+        "base_attack": 155.52,
+        "base_attack_add": 4.32,
+        "base_defence": 129.6,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 4,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 100000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110343,
+            "item_num": 5,
+            "rarity": "VeryRare"
+          },
+          {
+            "item_id": 111013,
+            "item_num": 6,
+            "rarity": "VeryRare"
+          }
+        ],
+        "world_level_require": 4,
+        "max_level": 60,
+        "base_hp": 268.8,
+        "base_hp_add": 5.76,
+        "base_attack": 201.6,
+        "base_attack_add": 4.32,
+        "base_defence": 168,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 5,
+        "promotion_cost_list": [
+          {
+            "item_id": 2,
+            "item_num": 200000,
+            "rarity": "Rare"
+          },
+          {
+            "item_id": 110343,
+            "item_num": 10,
+            "rarity": "VeryRare"
+          },
+          {
+            "item_id": 111013,
+            "item_num": 8,
+            "rarity": "VeryRare"
+          }
+        ],
+        "world_level_require": 5,
+        "max_level": 70,
+        "base_hp": 330.24,
+        "base_hp_add": 5.76,
+        "base_attack": 247.68,
+        "base_attack_add": 4.32,
+        "base_defence": 206.4,
+        "base_defence_add": 3.6
+      },
+      {
+        "equipment_id": 23070,
+        "promotion": 6,
+        "promotion_cost_list": [],
+        "world_level_require": 5,
+        "max_level": 80,
+        "base_hp": 391.68,
+        "base_hp_add": 5.76,
+        "base_attack": 293.76,
+        "base_attack_add": 4.32,
+        "base_defence": 244.8,
+        "base_defence_add": 3.6
+      }
+    ]
+  }
+}

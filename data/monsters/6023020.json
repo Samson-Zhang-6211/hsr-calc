@@ -1,0 +1,489 @@
+{
+  "id": "6023020",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "挽歌的右爪",
+    "en": "Dextral Claw of Dirge"
+  },
+  "meta": {
+    "rank": "Elite",
+    "weak": [
+      "Fire",
+      "Ice",
+      "Thunder"
+    ]
+  },
+  "zh": {
+    "id": 6023020,
+    "name": "挽歌的右爪",
+    "desc": "一首来自过去的挽歌，为葬于兽口之人奏响。\\n挽歌的右爪永不飨足，善于发动大范围的攻击。",
+    "monster_camp_id": null,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 1534.5,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6023020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "Elite",
+    "speed_base": 110,
+    "stance_base": 240,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 6023020,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "残响的扫键",
+            "skill_desc": "对我方全体造成少量虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 602302001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 5.151515,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "残响的扫键",
+            "skill_desc": "对我方全体造成少量虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 602302002,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "残响的扫键",
+            "skill_desc": "对我方全体造成少量虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 602302003,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.227273,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "残响的扫键",
+            "skill_desc": "对我方全体造成少量虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6023020,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 6023020,
+    "name": "Dextral Claw of Dirge",
+    "desc": "An elegy from the past, played for those buried in the beast's maw.\\nThe Dextral Claw of Dirge is never sated, adept at launching wide-range attacks.",
+    "monster_camp_id": null,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 1534.5,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6023020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "Elite",
+    "speed_base": 110,
+    "stance_base": 240,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 6023020,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "Echoing Glissando",
+            "skill_desc": "Deals minor Imaginary DMG to all targets.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 602302001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 5.151515,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "Echoing Glissando",
+            "skill_desc": "Deals minor Imaginary DMG to all targets.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 602302002,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "Echoing Glissando",
+            "skill_desc": "Deals minor Imaginary DMG to all targets.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 602302003,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.227273,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Ice",
+          "Thunder"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 602302001,
+            "skill_name": "Echoing Glissando",
+            "skill_desc": "Deals minor Imaginary DMG to all targets.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 5,
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6023020,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6023020,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}

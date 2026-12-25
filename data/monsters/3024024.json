@@ -1,0 +1,2460 @@
+{
+  "id": "3024024",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "火烌犹在的夜光虫",
+    "en": "Enduring Embers Glowfly"
+  },
+  "meta": {
+    "rank": "LittleBoss",
+    "weak": [
+      "Physical",
+      "Fire",
+      "Wind",
+      "Imaginary"
+    ]
+  },
+  "zh": {
+    "id": 3024024,
+    "name": "火烌犹在的夜光虫",
+    "desc": "「星核猎手」的一员，身着沉重装甲的神秘战士。他的铁甲能够释放炽焰，点燃战场，发动烈火般的攻势。",
+    "monster_camp_id": 5,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 27435,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_3024020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "LittleBoss",
+    "speed_base": 120,
+    "stance_base": 1200,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 3024024,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "恶变鞘翅",
+            "skill_desc": "对指定我方单体目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "饕虐外肢",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "侵掠，撕碎，进食",
+            "skill_desc": "对指定我方单体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "聚合，蜕变，覆甲",
+            "skill_desc": "进入【<u>群甲壁垒</u>】状态，自身的韧性无法被削减。敌方全体受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高，韧性上限提高并恢复全部韧性。敌方目标被击破后解除自身的【<u>群甲壁垒</u>】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "荒潮到临，蝗灾示死",
+            "skill_desc": "对我方全体目标造成大量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "原始饥渴",
+            "skill_desc": "使自身召唤的【幼蛰虫】速度提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "旋覆甲壳",
+            "skill_desc": "【死灭迷惘的不知夏】或【幼蛰虫】受到攻击后，损失生命值的一部分转化为【侵蚀】。施放【荒潮到临，蝗灾示死】时，回复【侵蚀】部分的生命值。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "万翅同振，群命归一",
+            "skill_desc": "开场时召唤4只【幼蛰虫】。【幼蛰虫】与【死灭迷惘的不知夏】共享生命值，我方目标攻击【幼蛰虫】时，攻击的削韧值会传递给【死灭迷惘的不知夏】，当有【幼蛰虫】被击破或逆击破时，会对【死灭迷惘的不知夏】造成大量韧性伤害。进入【<u>群甲壁垒</u>】后，自身每次施放攻击时，根据【幼蛰虫】的数量额外造成少量火属性伤害。每当【幼蛰虫】施放攻击后，自身获得1层【死灭本能】。【死灭本能】叠加至一定层数时，自身立即行动，施放【荒潮到临，蝗灾示死】，并清除所有【死灭本能】层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "虫灾余烬",
+            "skill_desc": "进入战斗时召唤4只【次蛰虫】，并在行动序列上添加【虫潮迭起】，每次【虫潮迭起】行动时召唤【次蛰虫】。自身从弱点击破状态恢复时，使【虫潮迭起】立即行动。每当有【次蛰虫】被击败时，自身获得1层【虫灾余烬】。【虫灾余烬】叠加至上限后解除，自身立即行动并施放【次级燃烧】。【次蛰虫】被击破、逆击破或被击败时，会对自身造成大量韧性伤害。自身进入【次级燃烧】前无法被弱点击破。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF-轰炎推进",
+            "skill_desc": "对指定我方单体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF-天火",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF-焦土作战",
+            "skill_desc": "对我方全体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR-次级燃烧",
+            "skill_desc": "消耗自身生命值，进入【次级燃烧】并解除【弱点无效】效果。进入【次级燃烧】后自身大幅增强，但所有攻击会消耗自身生命值。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR-超新星过载",
+            "skill_desc": "对我方全体造成火属性伤害，并大概率使受到攻击的我方目标陷入灼烧状态。",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE-熔火垓心",
+            "skill_desc": "进入【次级燃烧】后使场地燃烧，同时燃烧我方的战技点；我方消耗燃烧的战技点时会消耗生命值，同时额外造成等同于原伤害一定比例的固定数值火属性伤害，并且接受自身之外的治疗时，生命值回复量大幅降低。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE-熔火引擎",
+            "skill_desc": "被弱点击破时解除【次级燃烧】。解除【次级燃烧】时，恢复我方所有战技点。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "焚烧，蔓延，吞没",
+            "skill_desc": "进入【<u>群甲壁垒</u>】后使场地燃烧。解除【<u>群甲壁垒</u>】时，移除【侵蚀】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402401,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "恶变鞘翅",
+            "skill_desc": "对指定我方单体目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "饕虐外肢",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "侵掠，撕碎，进食",
+            "skill_desc": "对指定我方单体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "聚合，蜕变，覆甲",
+            "skill_desc": "进入【<u>群甲壁垒</u>】状态，自身的韧性无法被削减。敌方全体受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高，韧性上限提高并恢复全部韧性。敌方目标被击破后解除自身的【<u>群甲壁垒</u>】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "荒潮到临，蝗灾示死",
+            "skill_desc": "对我方全体目标造成大量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "原始饥渴",
+            "skill_desc": "使自身召唤的【幼蛰虫】速度提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "旋覆甲壳",
+            "skill_desc": "【死灭迷惘的不知夏】或【幼蛰虫】受到攻击后，损失生命值的一部分转化为【侵蚀】。施放【荒潮到临，蝗灾示死】时，回复【侵蚀】部分的生命值。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "万翅同振，群命归一",
+            "skill_desc": "开场时召唤4只【幼蛰虫】。【幼蛰虫】与【死灭迷惘的不知夏】共享生命值，我方目标攻击【幼蛰虫】时，攻击的削韧值会传递给【死灭迷惘的不知夏】，当有【幼蛰虫】被击破或逆击破时，会对【死灭迷惘的不知夏】造成大量韧性伤害。进入【<u>群甲壁垒</u>】后，自身每次施放攻击时，根据【幼蛰虫】的数量额外造成少量火属性伤害。每当【幼蛰虫】施放攻击后，自身获得1层【死灭本能】。【死灭本能】叠加至一定层数时，自身立即行动，施放【荒潮到临，蝗灾示死】，并清除所有【死灭本能】层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "虫灾余烬",
+            "skill_desc": "进入战斗时召唤4只【次蛰虫】，并在行动序列上添加【虫潮迭起】，每次【虫潮迭起】行动时召唤【次蛰虫】。自身从弱点击破状态恢复时，使【虫潮迭起】立即行动。每当有【次蛰虫】被击败时，自身获得1层【虫灾余烬】。【虫灾余烬】叠加至上限后解除，自身立即行动并施放【次级燃烧】。【次蛰虫】被击破、逆击破或被击败时，会对自身造成大量韧性伤害。自身进入【次级燃烧】前无法被弱点击破。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF-轰炎推进",
+            "skill_desc": "对指定我方单体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF-天火",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF-焦土作战",
+            "skill_desc": "对我方全体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR-次级燃烧",
+            "skill_desc": "消耗自身生命值，进入【次级燃烧】并解除【弱点无效】效果。进入【次级燃烧】后自身大幅增强，但所有攻击会消耗自身生命值。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR-超新星过载",
+            "skill_desc": "对我方全体造成火属性伤害，并大概率使受到攻击的我方目标陷入灼烧状态。",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE-熔火垓心",
+            "skill_desc": "进入【次级燃烧】后使场地燃烧，同时燃烧我方的战技点；我方消耗燃烧的战技点时会消耗生命值，同时额外造成等同于原伤害一定比例的固定数值火属性伤害，并且接受自身之外的治疗时，生命值回复量大幅降低。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE-熔火引擎",
+            "skill_desc": "被弱点击破时解除【次级燃烧】。解除【次级燃烧】时，恢复我方所有战技点。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "焚烧，蔓延，吞没",
+            "skill_desc": "进入【<u>群甲壁垒</u>】后使场地燃烧。解除【<u>群甲壁垒</u>】时，移除【侵蚀】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402402,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "恶变鞘翅",
+            "skill_desc": "对指定我方单体目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "饕虐外肢",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "侵掠，撕碎，进食",
+            "skill_desc": "对指定我方单体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "聚合，蜕变，覆甲",
+            "skill_desc": "进入【<u>群甲壁垒</u>】状态，自身的韧性无法被削减。敌方全体受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高，韧性上限提高并恢复全部韧性。敌方目标被击破后解除自身的【<u>群甲壁垒</u>】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "荒潮到临，蝗灾示死",
+            "skill_desc": "对我方全体目标造成大量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "原始饥渴",
+            "skill_desc": "使自身召唤的【幼蛰虫】速度提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "旋覆甲壳",
+            "skill_desc": "【死灭迷惘的不知夏】或【幼蛰虫】受到攻击后，损失生命值的一部分转化为【侵蚀】。施放【荒潮到临，蝗灾示死】时，回复【侵蚀】部分的生命值。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "万翅同振，群命归一",
+            "skill_desc": "开场时召唤4只【幼蛰虫】。【幼蛰虫】与【死灭迷惘的不知夏】共享生命值，我方目标攻击【幼蛰虫】时，攻击的削韧值会传递给【死灭迷惘的不知夏】，当有【幼蛰虫】被击破或逆击破时，会对【死灭迷惘的不知夏】造成大量韧性伤害。进入【<u>群甲壁垒</u>】后，自身每次施放攻击时，根据【幼蛰虫】的数量额外造成少量火属性伤害。每当【幼蛰虫】施放攻击后，自身获得1层【死灭本能】。【死灭本能】叠加至一定层数时，自身立即行动，施放【荒潮到临，蝗灾示死】，并清除所有【死灭本能】层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "虫灾余烬",
+            "skill_desc": "进入战斗时召唤4只【次蛰虫】，并在行动序列上添加【虫潮迭起】，每次【虫潮迭起】行动时召唤【次蛰虫】。自身从弱点击破状态恢复时，使【虫潮迭起】立即行动。每当有【次蛰虫】被击败时，自身获得1层【虫灾余烬】。【虫灾余烬】叠加至上限后解除，自身立即行动并施放【次级燃烧】。【次蛰虫】被击破、逆击破或被击败时，会对自身造成大量韧性伤害。自身进入【次级燃烧】前无法被弱点击破。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF-轰炎推进",
+            "skill_desc": "对指定我方单体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF-天火",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF-焦土作战",
+            "skill_desc": "对我方全体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR-次级燃烧",
+            "skill_desc": "消耗自身生命值，进入【次级燃烧】并解除【弱点无效】效果。进入【次级燃烧】后自身大幅增强，但所有攻击会消耗自身生命值。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR-超新星过载",
+            "skill_desc": "对我方全体造成火属性伤害，并大概率使受到攻击的我方目标陷入灼烧状态。",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE-熔火垓心",
+            "skill_desc": "进入【次级燃烧】后使场地燃烧，同时燃烧我方的战技点；我方消耗燃烧的战技点时会消耗生命值，同时额外造成等同于原伤害一定比例的固定数值火属性伤害，并且接受自身之外的治疗时，生命值回复量大幅降低。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE-熔火引擎",
+            "skill_desc": "被弱点击破时解除【次级燃烧】。解除【次级燃烧】时，恢复我方所有战技点。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "焚烧，蔓延，吞没",
+            "skill_desc": "进入【<u>群甲壁垒</u>】后使场地燃烧。解除【<u>群甲壁垒</u>】时，移除【侵蚀】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402403,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "恶变鞘翅",
+            "skill_desc": "对指定我方单体目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "饕虐外肢",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "侵掠，撕碎，进食",
+            "skill_desc": "对指定我方单体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "聚合，蜕变，覆甲",
+            "skill_desc": "进入【<u>群甲壁垒</u>】状态，自身的韧性无法被削减。敌方全体受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高，韧性上限提高并恢复全部韧性。敌方目标被击破后解除自身的【<u>群甲壁垒</u>】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "荒潮到临，蝗灾示死",
+            "skill_desc": "对我方全体目标造成大量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "原始饥渴",
+            "skill_desc": "使自身召唤的【幼蛰虫】速度提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "旋覆甲壳",
+            "skill_desc": "【死灭迷惘的不知夏】或【幼蛰虫】受到攻击后，损失生命值的一部分转化为【侵蚀】。施放【荒潮到临，蝗灾示死】时，回复【侵蚀】部分的生命值。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "万翅同振，群命归一",
+            "skill_desc": "开场时召唤4只【幼蛰虫】。【幼蛰虫】与【死灭迷惘的不知夏】共享生命值，我方目标攻击【幼蛰虫】时，攻击的削韧值会传递给【死灭迷惘的不知夏】，当有【幼蛰虫】被击破或逆击破时，会对【死灭迷惘的不知夏】造成大量韧性伤害。进入【<u>群甲壁垒</u>】后，自身每次施放攻击时，根据【幼蛰虫】的数量额外造成少量火属性伤害。每当【幼蛰虫】施放攻击后，自身获得1层【死灭本能】。【死灭本能】叠加至一定层数时，自身立即行动，施放【荒潮到临，蝗灾示死】，并清除所有【死灭本能】层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "虫灾余烬",
+            "skill_desc": "进入战斗时召唤4只【次蛰虫】，并在行动序列上添加【虫潮迭起】，每次【虫潮迭起】行动时召唤【次蛰虫】。自身从弱点击破状态恢复时，使【虫潮迭起】立即行动。每当有【次蛰虫】被击败时，自身获得1层【虫灾余烬】。【虫灾余烬】叠加至上限后解除，自身立即行动并施放【次级燃烧】。【次蛰虫】被击破、逆击破或被击败时，会对自身造成大量韧性伤害。自身进入【次级燃烧】前无法被弱点击破。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF-轰炎推进",
+            "skill_desc": "对指定我方单体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF-天火",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF-焦土作战",
+            "skill_desc": "对我方全体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR-次级燃烧",
+            "skill_desc": "消耗自身生命值，进入【次级燃烧】并解除【弱点无效】效果。进入【次级燃烧】后自身大幅增强，但所有攻击会消耗自身生命值。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR-超新星过载",
+            "skill_desc": "对我方全体造成火属性伤害，并大概率使受到攻击的我方目标陷入灼烧状态。",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE-熔火垓心",
+            "skill_desc": "进入【次级燃烧】后使场地燃烧，同时燃烧我方的战技点；我方消耗燃烧的战技点时会消耗生命值，同时额外造成等同于原伤害一定比例的固定数值火属性伤害，并且接受自身之外的治疗时，生命值回复量大幅降低。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE-熔火引擎",
+            "skill_desc": "被弱点击破时解除【次级燃烧】。解除【次级燃烧】时，恢复我方所有战技点。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "焚烧，蔓延，吞没",
+            "skill_desc": "进入【<u>群甲壁垒</u>】后使场地燃烧。解除【<u>群甲壁垒</u>】时，移除【侵蚀】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402404,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "恶变鞘翅",
+            "skill_desc": "对指定我方单体目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "饕虐外肢",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "侵掠，撕碎，进食",
+            "skill_desc": "对指定我方单体目标造成火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "聚合，蜕变，覆甲",
+            "skill_desc": "进入【<u>群甲壁垒</u>】状态，自身的韧性无法被削减。敌方全体受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高，韧性上限提高并恢复全部韧性。敌方目标被击破后解除自身的【<u>群甲壁垒</u>】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "逆击破伤害",
+                "desc": "击破特攻、本次攻击削韧值、角色等级越高，造成的逆击破伤害越高。\\n逆击破伤害可以暴击，不受伤害提高类效果所影响。\\n逆击破伤害也属于击破伤害和逆时伤害。",
+                "param": []
+              },
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "荒潮到临，蝗灾示死",
+            "skill_desc": "对我方全体目标造成大量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "原始饥渴",
+            "skill_desc": "使自身召唤的【幼蛰虫】速度提高。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "旋覆甲壳",
+            "skill_desc": "【死灭迷惘的不知夏】或【幼蛰虫】受到攻击后，损失生命值的一部分转化为【侵蚀】。施放【荒潮到临，蝗灾示死】时，回复【侵蚀】部分的生命值。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "万翅同振，群命归一",
+            "skill_desc": "开场时召唤4只【幼蛰虫】。【幼蛰虫】与【死灭迷惘的不知夏】共享生命值，我方目标攻击【幼蛰虫】时，攻击的削韧值会传递给【死灭迷惘的不知夏】，当有【幼蛰虫】被击破或逆击破时，会对【死灭迷惘的不知夏】造成大量韧性伤害。进入【<u>群甲壁垒</u>】后，自身每次施放攻击时，根据【幼蛰虫】的数量额外造成少量火属性伤害。每当【幼蛰虫】施放攻击后，自身获得1层【死灭本能】。【死灭本能】叠加至一定层数时，自身立即行动，施放【荒潮到临，蝗灾示死】，并清除所有【死灭本能】层数。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "虫灾余烬",
+            "skill_desc": "进入战斗时召唤4只【次蛰虫】，并在行动序列上添加【虫潮迭起】，每次【虫潮迭起】行动时召唤【次蛰虫】。自身从弱点击破状态恢复时，使【虫潮迭起】立即行动。每当有【次蛰虫】被击败时，自身获得1层【虫灾余烬】。【虫灾余烬】叠加至上限后解除，自身立即行动并施放【次级燃烧】。【次蛰虫】被击破、逆击破或被击败时，会对自身造成大量韧性伤害。自身进入【次级燃烧】前无法被弱点击破。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF-轰炎推进",
+            "skill_desc": "对指定我方单体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF-天火",
+            "skill_desc": "对指定我方单体及其相邻目标造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF-焦土作战",
+            "skill_desc": "对我方全体造成少量火属性伤害。",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR-次级燃烧",
+            "skill_desc": "消耗自身生命值，进入【次级燃烧】并解除【弱点无效】效果。进入【次级燃烧】后自身大幅增强，但所有攻击会消耗自身生命值。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR-超新星过载",
+            "skill_desc": "对我方全体造成火属性伤害，并大概率使受到攻击的我方目标陷入灼烧状态。",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE-熔火垓心",
+            "skill_desc": "进入【次级燃烧】后使场地燃烧，同时燃烧我方的战技点；我方消耗燃烧的战技点时会消耗生命值，同时额外造成等同于原伤害一定比例的固定数值火属性伤害，并且接受自身之外的治疗时，生命值回复量大幅降低。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE-熔火引擎",
+            "skill_desc": "被弱点击破时解除【次级燃烧】。解除【次级燃烧】时，恢复我方所有战技点。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "焚烧，蔓延，吞没",
+            "skill_desc": "进入【<u>群甲壁垒</u>】后使场地燃烧。解除【<u>群甲壁垒</u>】时，移除【侵蚀】。",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "群甲壁垒",
+                "desc": "此状态下，【死灭迷惘的不知夏】的韧性无法被削减，受到的伤害降低，受到的<color=#31b4b9><u>逆击破伤害</u></color>的削韧值大幅提高。",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 3024024,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 3024024,
+    "name": "Enduring Embers Glowfly",
+    "desc": "One of the Stellaron Hunters, a mysterious warrior donning formidable armor. The mech suit wields the power to unleash fiery onslaughts, engulfing the battlefield in flames.",
+    "monster_camp_id": 5,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 27435,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_3024020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "LittleBoss",
+    "speed_base": 120,
+    "stance_base": 1200,
+    "stance_count": 1,
+    "status_resistance_base": 0.3,
+    "child": [
+      {
+        "id": 3024024,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "Malignform Elytra",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "Rapacious Appendages",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "Encroach, Mangle, Sate",
+            "skill_desc": "Deals Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "Convergence, Metamorphosis, Armoring",
+            "skill_desc": "Enters the \"<u>Chitinous Bulwark</u>\" state. This unit's Toughness cannot be reduced. DMG taken by all enemies is reduced. Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. Max Toughness increases and restores all Toughness. When enemy targets are Weakness Broken, dispels this unit's \"<u>Chitinous Bulwark</u>\".",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "Primordial Tide, Swarm of Death",
+            "skill_desc": "Deals massive Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "Primal Thirst",
+            "skill_desc": "Increases the SPD of \"Juvenile Sting\" summoned by this unit.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "Whirling Carapace",
+            "skill_desc": "After \"Forlorn Withered Cicada\" or \"Juvenile Sting\" is attacked, a portion of the HP lost is converted into \"Corrosion.\" When using \"Primordial Tide, Swarm of Death,\" HP equal to the \"Corrosion\" amount is restored.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "Wings and Life in Unison",
+            "skill_desc": "At the start of battle, summons 4 \"Juvenile Stings.\" \"Juvenile Stings\" share HP with \"Forlorn Withered Cicada.\" When targets attack a \"Juvenile Sting,\" the Toughness Reduction of the attack is transmitted to \"Forlorn Withered Cicada.\" When a \"Juvenile Sting\" is Weakness Broken or Contra-Broken, deals massive Toughness DMG to \"Forlorn Withered Cicada.\" After entering \"<u>Chitinous Bulwark</u>,\" every time this unit uses an attack, deals additional minor Fire DMG based on the number of \"Juvenile Stings.\" Every time a \"Juvenile Sting\" uses an attack, this unit gains 1 stack of \"Mortal Instinct.\" When \"Mortal Instinct\" reaches a certain number of stacks, this unit immediately takes action, uses \"Primordial Tide, Swarm of Death,\" and clears all stacks of \"Mortal Instinct.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "Swarm Disaster Cinders",
+            "skill_desc": "When entering combat, summons 4 \"Lesser Stings\" and adds \"Swarm Surge\" to the Action Order. Every time \"Swarm Surge\" takes action, summons \"Lesser Stings.\" When this unit recovers from Weakness Break, causes \"Swarm Surge\" to immediately take action. Whenever a \"Lesser Sting\" is defeated, this unit gains 1 stack of \"Swarm Disaster Cinders.\" After \"Swarm Disaster Cinders\" reaches max stacks, it is dispelled, and this unit immediately takes action and uses \"Secondary Combustion\". When a \"Lesser Sting\" is Weakness Broken, Contra-Broken, or defeated, deals massive Toughness DMG to this unit. This unit cannot be Weakness Broken when it hasn't entered \"Secondary Combustion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF: Fiery Advance",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF: Heavenly Fire",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF: Scorched Earth",
+            "skill_desc": "Deals minor Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR: Secondary Combustion",
+            "skill_desc": "Consumes own HP to enter the \"Secondary Combustion\" state and dispels the \"Weakness Protected\" effect. Becomes significantly more powerful after entering the \"Secondary Combustion\" state, but all attacks consume this unit's HP.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR: Supernova Overload",
+            "skill_desc": "Deals Fire DMG to all targets, with a high chance to Burn them.",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE: Molten Core",
+            "skill_desc": "After entering \"Secondary Combustion,\" Combusts both the area and targets' Skill Points. When consuming Combusted Skill Points, targets lose HP and additionally deal a set amount of Fire DMG equal to a certain percentage of the original DMG. When they receive healing from sources other than oneself, the amount of HP restored is massively reduced.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE: Molten Engine",
+            "skill_desc": "When Weakness Broken, dispels \"Secondary Combustion.\" When \"Secondary Combustion\" is dispelled, recovers all Skill Points for targets.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "Enkindle, Spread, Subsume",
+            "skill_desc": "After entering \"<u>Chitinous Bulwark</u>\", causes the battlefield to burn. When \"<u>Chitinous Bulwark</u>\" is dispelled, removes \"Corrosion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402401,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "Malignform Elytra",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "Rapacious Appendages",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "Encroach, Mangle, Sate",
+            "skill_desc": "Deals Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "Convergence, Metamorphosis, Armoring",
+            "skill_desc": "Enters the \"<u>Chitinous Bulwark</u>\" state. This unit's Toughness cannot be reduced. DMG taken by all enemies is reduced. Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. Max Toughness increases and restores all Toughness. When enemy targets are Weakness Broken, dispels this unit's \"<u>Chitinous Bulwark</u>\".",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "Primordial Tide, Swarm of Death",
+            "skill_desc": "Deals massive Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "Primal Thirst",
+            "skill_desc": "Increases the SPD of \"Juvenile Sting\" summoned by this unit.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "Whirling Carapace",
+            "skill_desc": "After \"Forlorn Withered Cicada\" or \"Juvenile Sting\" is attacked, a portion of the HP lost is converted into \"Corrosion.\" When using \"Primordial Tide, Swarm of Death,\" HP equal to the \"Corrosion\" amount is restored.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "Wings and Life in Unison",
+            "skill_desc": "At the start of battle, summons 4 \"Juvenile Stings.\" \"Juvenile Stings\" share HP with \"Forlorn Withered Cicada.\" When targets attack a \"Juvenile Sting,\" the Toughness Reduction of the attack is transmitted to \"Forlorn Withered Cicada.\" When a \"Juvenile Sting\" is Weakness Broken or Contra-Broken, deals massive Toughness DMG to \"Forlorn Withered Cicada.\" After entering \"<u>Chitinous Bulwark</u>,\" every time this unit uses an attack, deals additional minor Fire DMG based on the number of \"Juvenile Stings.\" Every time a \"Juvenile Sting\" uses an attack, this unit gains 1 stack of \"Mortal Instinct.\" When \"Mortal Instinct\" reaches a certain number of stacks, this unit immediately takes action, uses \"Primordial Tide, Swarm of Death,\" and clears all stacks of \"Mortal Instinct.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "Swarm Disaster Cinders",
+            "skill_desc": "When entering combat, summons 4 \"Lesser Stings\" and adds \"Swarm Surge\" to the Action Order. Every time \"Swarm Surge\" takes action, summons \"Lesser Stings.\" When this unit recovers from Weakness Break, causes \"Swarm Surge\" to immediately take action. Whenever a \"Lesser Sting\" is defeated, this unit gains 1 stack of \"Swarm Disaster Cinders.\" After \"Swarm Disaster Cinders\" reaches max stacks, it is dispelled, and this unit immediately takes action and uses \"Secondary Combustion\". When a \"Lesser Sting\" is Weakness Broken, Contra-Broken, or defeated, deals massive Toughness DMG to this unit. This unit cannot be Weakness Broken when it hasn't entered \"Secondary Combustion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF: Fiery Advance",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF: Heavenly Fire",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF: Scorched Earth",
+            "skill_desc": "Deals minor Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR: Secondary Combustion",
+            "skill_desc": "Consumes own HP to enter the \"Secondary Combustion\" state and dispels the \"Weakness Protected\" effect. Becomes significantly more powerful after entering the \"Secondary Combustion\" state, but all attacks consume this unit's HP.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR: Supernova Overload",
+            "skill_desc": "Deals Fire DMG to all targets, with a high chance to Burn them.",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE: Molten Core",
+            "skill_desc": "After entering \"Secondary Combustion,\" Combusts both the area and targets' Skill Points. When consuming Combusted Skill Points, targets lose HP and additionally deal a set amount of Fire DMG equal to a certain percentage of the original DMG. When they receive healing from sources other than oneself, the amount of HP restored is massively reduced.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE: Molten Engine",
+            "skill_desc": "When Weakness Broken, dispels \"Secondary Combustion.\" When \"Secondary Combustion\" is dispelled, recovers all Skill Points for targets.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "Enkindle, Spread, Subsume",
+            "skill_desc": "After entering \"<u>Chitinous Bulwark</u>\", causes the battlefield to burn. When \"<u>Chitinous Bulwark</u>\" is dispelled, removes \"Corrosion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402402,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "Malignform Elytra",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "Rapacious Appendages",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "Encroach, Mangle, Sate",
+            "skill_desc": "Deals Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "Convergence, Metamorphosis, Armoring",
+            "skill_desc": "Enters the \"<u>Chitinous Bulwark</u>\" state. This unit's Toughness cannot be reduced. DMG taken by all enemies is reduced. Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. Max Toughness increases and restores all Toughness. When enemy targets are Weakness Broken, dispels this unit's \"<u>Chitinous Bulwark</u>\".",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "Primordial Tide, Swarm of Death",
+            "skill_desc": "Deals massive Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "Primal Thirst",
+            "skill_desc": "Increases the SPD of \"Juvenile Sting\" summoned by this unit.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "Whirling Carapace",
+            "skill_desc": "After \"Forlorn Withered Cicada\" or \"Juvenile Sting\" is attacked, a portion of the HP lost is converted into \"Corrosion.\" When using \"Primordial Tide, Swarm of Death,\" HP equal to the \"Corrosion\" amount is restored.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "Wings and Life in Unison",
+            "skill_desc": "At the start of battle, summons 4 \"Juvenile Stings.\" \"Juvenile Stings\" share HP with \"Forlorn Withered Cicada.\" When targets attack a \"Juvenile Sting,\" the Toughness Reduction of the attack is transmitted to \"Forlorn Withered Cicada.\" When a \"Juvenile Sting\" is Weakness Broken or Contra-Broken, deals massive Toughness DMG to \"Forlorn Withered Cicada.\" After entering \"<u>Chitinous Bulwark</u>,\" every time this unit uses an attack, deals additional minor Fire DMG based on the number of \"Juvenile Stings.\" Every time a \"Juvenile Sting\" uses an attack, this unit gains 1 stack of \"Mortal Instinct.\" When \"Mortal Instinct\" reaches a certain number of stacks, this unit immediately takes action, uses \"Primordial Tide, Swarm of Death,\" and clears all stacks of \"Mortal Instinct.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "Swarm Disaster Cinders",
+            "skill_desc": "When entering combat, summons 4 \"Lesser Stings\" and adds \"Swarm Surge\" to the Action Order. Every time \"Swarm Surge\" takes action, summons \"Lesser Stings.\" When this unit recovers from Weakness Break, causes \"Swarm Surge\" to immediately take action. Whenever a \"Lesser Sting\" is defeated, this unit gains 1 stack of \"Swarm Disaster Cinders.\" After \"Swarm Disaster Cinders\" reaches max stacks, it is dispelled, and this unit immediately takes action and uses \"Secondary Combustion\". When a \"Lesser Sting\" is Weakness Broken, Contra-Broken, or defeated, deals massive Toughness DMG to this unit. This unit cannot be Weakness Broken when it hasn't entered \"Secondary Combustion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF: Fiery Advance",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF: Heavenly Fire",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF: Scorched Earth",
+            "skill_desc": "Deals minor Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR: Secondary Combustion",
+            "skill_desc": "Consumes own HP to enter the \"Secondary Combustion\" state and dispels the \"Weakness Protected\" effect. Becomes significantly more powerful after entering the \"Secondary Combustion\" state, but all attacks consume this unit's HP.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR: Supernova Overload",
+            "skill_desc": "Deals Fire DMG to all targets, with a high chance to Burn them.",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE: Molten Core",
+            "skill_desc": "After entering \"Secondary Combustion,\" Combusts both the area and targets' Skill Points. When consuming Combusted Skill Points, targets lose HP and additionally deal a set amount of Fire DMG equal to a certain percentage of the original DMG. When they receive healing from sources other than oneself, the amount of HP restored is massively reduced.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE: Molten Engine",
+            "skill_desc": "When Weakness Broken, dispels \"Secondary Combustion.\" When \"Secondary Combustion\" is dispelled, recovers all Skill Points for targets.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "Enkindle, Spread, Subsume",
+            "skill_desc": "After entering \"<u>Chitinous Bulwark</u>\", causes the battlefield to burn. When \"<u>Chitinous Bulwark</u>\" is dispelled, removes \"Corrosion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402403,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "Malignform Elytra",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "Rapacious Appendages",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "Encroach, Mangle, Sate",
+            "skill_desc": "Deals Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "Convergence, Metamorphosis, Armoring",
+            "skill_desc": "Enters the \"<u>Chitinous Bulwark</u>\" state. This unit's Toughness cannot be reduced. DMG taken by all enemies is reduced. Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. Max Toughness increases and restores all Toughness. When enemy targets are Weakness Broken, dispels this unit's \"<u>Chitinous Bulwark</u>\".",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "Primordial Tide, Swarm of Death",
+            "skill_desc": "Deals massive Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "Primal Thirst",
+            "skill_desc": "Increases the SPD of \"Juvenile Sting\" summoned by this unit.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "Whirling Carapace",
+            "skill_desc": "After \"Forlorn Withered Cicada\" or \"Juvenile Sting\" is attacked, a portion of the HP lost is converted into \"Corrosion.\" When using \"Primordial Tide, Swarm of Death,\" HP equal to the \"Corrosion\" amount is restored.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "Wings and Life in Unison",
+            "skill_desc": "At the start of battle, summons 4 \"Juvenile Stings.\" \"Juvenile Stings\" share HP with \"Forlorn Withered Cicada.\" When targets attack a \"Juvenile Sting,\" the Toughness Reduction of the attack is transmitted to \"Forlorn Withered Cicada.\" When a \"Juvenile Sting\" is Weakness Broken or Contra-Broken, deals massive Toughness DMG to \"Forlorn Withered Cicada.\" After entering \"<u>Chitinous Bulwark</u>,\" every time this unit uses an attack, deals additional minor Fire DMG based on the number of \"Juvenile Stings.\" Every time a \"Juvenile Sting\" uses an attack, this unit gains 1 stack of \"Mortal Instinct.\" When \"Mortal Instinct\" reaches a certain number of stacks, this unit immediately takes action, uses \"Primordial Tide, Swarm of Death,\" and clears all stacks of \"Mortal Instinct.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "Swarm Disaster Cinders",
+            "skill_desc": "When entering combat, summons 4 \"Lesser Stings\" and adds \"Swarm Surge\" to the Action Order. Every time \"Swarm Surge\" takes action, summons \"Lesser Stings.\" When this unit recovers from Weakness Break, causes \"Swarm Surge\" to immediately take action. Whenever a \"Lesser Sting\" is defeated, this unit gains 1 stack of \"Swarm Disaster Cinders.\" After \"Swarm Disaster Cinders\" reaches max stacks, it is dispelled, and this unit immediately takes action and uses \"Secondary Combustion\". When a \"Lesser Sting\" is Weakness Broken, Contra-Broken, or defeated, deals massive Toughness DMG to this unit. This unit cannot be Weakness Broken when it hasn't entered \"Secondary Combustion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF: Fiery Advance",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF: Heavenly Fire",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF: Scorched Earth",
+            "skill_desc": "Deals minor Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR: Secondary Combustion",
+            "skill_desc": "Consumes own HP to enter the \"Secondary Combustion\" state and dispels the \"Weakness Protected\" effect. Becomes significantly more powerful after entering the \"Secondary Combustion\" state, but all attacks consume this unit's HP.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR: Supernova Overload",
+            "skill_desc": "Deals Fire DMG to all targets, with a high chance to Burn them.",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE: Molten Core",
+            "skill_desc": "After entering \"Secondary Combustion,\" Combusts both the area and targets' Skill Points. When consuming Combusted Skill Points, targets lose HP and additionally deal a set amount of Fire DMG equal to a certain percentage of the original DMG. When they receive healing from sources other than oneself, the amount of HP restored is massively reduced.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE: Molten Engine",
+            "skill_desc": "When Weakness Broken, dispels \"Secondary Combustion.\" When \"Secondary Combustion\" is dispelled, recovers all Skill Points for targets.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "Enkindle, Spread, Subsume",
+            "skill_desc": "After entering \"<u>Chitinous Bulwark</u>\", causes the battlefield to burn. When \"<u>Chitinous Bulwark</u>\" is dispelled, removes \"Corrosion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 302402404,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": -240,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Wind",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.4
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.4
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 302402401,
+            "skill_name": "Malignform Elytra",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402402,
+            "skill_name": "Rapacious Appendages",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402403,
+            "skill_name": "Encroach, Mangle, Sate",
+            "skill_desc": "Deals Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402404,
+            "skill_name": "Convergence, Metamorphosis, Armoring",
+            "skill_desc": "Enters the \"<u>Chitinous Bulwark</u>\" state. This unit's Toughness cannot be reduced. DMG taken by all enemies is reduced. Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases. Max Toughness increases and restores all Toughness. When enemy targets are Weakness Broken, dispels this unit's \"<u>Chitinous Bulwark</u>\".",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "10000034": {
+                "name": "Contra-Break DMG",
+                "desc": "The higher the Break Effect, Toughness Reduction of the current attack, and character level, the higher the Contra-Break DMG.\\nContra-Break DMG can deal CRIT Hit and is not affected by DMG Boost effects.\\nContra-Break DMG is also considered Break DMG and Contra-Time DMG.",
+                "param": []
+              },
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402405,
+            "skill_name": "Primordial Tide, Swarm of Death",
+            "skill_desc": "Deals massive Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402406,
+            "skill_name": "Primal Thirst",
+            "skill_desc": "Increases the SPD of \"Juvenile Sting\" summoned by this unit.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402407,
+            "skill_name": "Whirling Carapace",
+            "skill_desc": "After \"Forlorn Withered Cicada\" or \"Juvenile Sting\" is attacked, a portion of the HP lost is converted into \"Corrosion.\" When using \"Primordial Tide, Swarm of Death,\" HP equal to the \"Corrosion\" amount is restored.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402409,
+            "skill_name": "Wings and Life in Unison",
+            "skill_desc": "At the start of battle, summons 4 \"Juvenile Stings.\" \"Juvenile Stings\" share HP with \"Forlorn Withered Cicada.\" When targets attack a \"Juvenile Sting,\" the Toughness Reduction of the attack is transmitted to \"Forlorn Withered Cicada.\" When a \"Juvenile Sting\" is Weakness Broken or Contra-Broken, deals massive Toughness DMG to \"Forlorn Withered Cicada.\" After entering \"<u>Chitinous Bulwark</u>,\" every time this unit uses an attack, deals additional minor Fire DMG based on the number of \"Juvenile Stings.\" Every time a \"Juvenile Sting\" uses an attack, this unit gains 1 stack of \"Mortal Instinct.\" When \"Mortal Instinct\" reaches a certain number of stacks, this unit immediately takes action, uses \"Primordial Tide, Swarm of Death,\" and clears all stacks of \"Mortal Instinct.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402410,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402411,
+            "skill_name": "Swarm Disaster Cinders",
+            "skill_desc": "When entering combat, summons 4 \"Lesser Stings\" and adds \"Swarm Surge\" to the Action Order. Every time \"Swarm Surge\" takes action, summons \"Lesser Stings.\" When this unit recovers from Weakness Break, causes \"Swarm Surge\" to immediately take action. Whenever a \"Lesser Sting\" is defeated, this unit gains 1 stack of \"Swarm Disaster Cinders.\" After \"Swarm Disaster Cinders\" reaches max stacks, it is dispelled, and this unit immediately takes action and uses \"Secondary Combustion\". When a \"Lesser Sting\" is Weakness Broken, Contra-Broken, or defeated, deals massive Toughness DMG to this unit. This unit cannot be Weakness Broken when it hasn't entered \"Secondary Combustion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402412,
+            "skill_name": "BHF: Fiery Advance",
+            "skill_desc": "Deals minor Fire DMG to one designated target.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402413,
+            "skill_name": "BHF: Heavenly Fire",
+            "skill_desc": "Deals minor Fire DMG to one designated target and any adjacent targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 302402414,
+            "skill_name": "BBHF: Scorched Earth",
+            "skill_desc": "Deals minor Fire DMG to all targets.",
+            "damage_type": "Fire",
+            "sp_hit_base": 15,
+            "extra": {}
+          },
+          {
+            "id": 302402415,
+            "skill_name": "DHGDR: Secondary Combustion",
+            "skill_desc": "Consumes own HP to enter the \"Secondary Combustion\" state and dispels the \"Weakness Protected\" effect. Becomes significantly more powerful after entering the \"Secondary Combustion\" state, but all attacks consume this unit's HP.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402416,
+            "skill_name": "DHGDR: Supernova Overload",
+            "skill_desc": "Deals Fire DMG to all targets, with a high chance to Burn them.",
+            "damage_type": "Fire",
+            "sp_hit_base": 20,
+            "extra": {}
+          },
+          {
+            "id": 302402417,
+            "skill_name": "SGE: Molten Core",
+            "skill_desc": "After entering \"Secondary Combustion,\" Combusts both the area and targets' Skill Points. When consuming Combusted Skill Points, targets lose HP and additionally deal a set amount of Fire DMG equal to a certain percentage of the original DMG. When they receive healing from sources other than oneself, the amount of HP restored is massively reduced.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402418,
+            "skill_name": "SGE: Molten Engine",
+            "skill_desc": "When Weakness Broken, dispels \"Secondary Combustion.\" When \"Secondary Combustion\" is dispelled, recovers all Skill Points for targets.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402419,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402420,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402408,
+            "skill_name": "Enkindle, Spread, Subsume",
+            "skill_desc": "After entering \"<u>Chitinous Bulwark</u>\", causes the battlefield to burn. When \"<u>Chitinous Bulwark</u>\" is dispelled, removes \"Corrosion.\"",
+            "damage_type": "Fire",
+            "sp_hit_base": 10,
+            "extra": {
+              "230240241": {
+                "name": "Chitinous Bulwark",
+                "desc": "In this state, \"Forlorn Withered Cicada\" cannot have their Toughness reduced, DMG taken decreases, and the Toughness Reduction from <color=#31b4b9><u>Contra-Break DMG</u></color> received greatly increases.",
+                "param": []
+              }
+            }
+          },
+          {
+            "id": 302402421,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 302402422,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 3024024,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 3024024,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}

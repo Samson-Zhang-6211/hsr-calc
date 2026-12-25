@@ -10,6 +10,14 @@ describe('baseAttackOf（基础攻击力 = 角色 + 光锥）', () => {
     expect(baseAttackOf('1225', '24003')).toBe(1111);
     expect(baseAttackOf('1414', '23026')).toBe(1217);
   });
+  it('4.8.51 新角色：1601 流萤•末光 / 1602 失乡客 / 8011·8012 开拓者·Finality', () => {
+    expect(baseAttackOf('1601', undefined)).toBe(524);
+    expect(baseAttackOf('1602', undefined)).toBe(621);
+    expect(baseAttackOf('8011', undefined)).toBe(543);
+    expect(baseAttackOf('8012', undefined)).toBe(543);
+    // 角色 + 光锥（21000 攻击 423）
+    expect(baseAttackOf('1601', '21000')).toBe(947);
+  });
   it('未知角色 / 未知光锥 → 缺省返回 undefined（引擎回退旧口径）', () => {
     expect(baseAttackOf('unknown', '24000')).toBeUndefined();
     expect(baseAttackOf('1310', '99999')).toBe(524);

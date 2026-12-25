@@ -1,7 +1,7 @@
 {
   "id": "8022020",
   "type": "monster",
-  "version": "4.7.54",
+  "version": "4.8.51",
   "name": {
     "zh": "次蛰虫",
     "en": "Lesser Sting"
@@ -521,6 +521,75 @@
         "defence_modify_ratio": 1,
         "elite_group": 1,
         "hp_modify_ratio": 1.222222,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 802202001,
+            "skill_name": "预备兵器",
+            "skill_desc": "进入蓄力状态，下次行动施放【引爆扩散】。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 802202002,
+            "skill_name": "引爆扩散",
+            "skill_desc": "引爆自身，对指定我方单体及相邻目标造成风属性伤害，并大概率使受到攻击的我方目标陷入【怒噪】状态。",
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802202003,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802202004,
+            "skill_name": "蛰亡语",
+            "skill_desc": "受到致命攻击时，对敌方全体造成风属性伤害，并大概率使受到攻击的敌方目标受到的伤害小幅提高。",
+            "damage_type": "Wind",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 802202008,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 4.761905,
         "speed_modify_ratio": 1,
         "speed_modify_value": null,
         "stance_modify_ratio": 1,
@@ -1185,6 +1254,75 @@
         "defence_modify_ratio": 1,
         "elite_group": 1,
         "hp_modify_ratio": 1.222222,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Physical",
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 802202001,
+            "skill_name": "Prepare to Fight",
+            "skill_desc": "Enters the Charging state. Uses Bursting Detonation for the next action.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          },
+          {
+            "id": 802202002,
+            "skill_name": "Bursting Detonation",
+            "skill_desc": "Detonates self and deals Wind DMG to a target and its adjacent targets, with a high chance to cause Outrage to the target.",
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802202003,
+            "skill_name": null,
+            "skill_desc": null,
+            "damage_type": "Wind",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 802202004,
+            "skill_name": "Entomon Eulogy",
+            "skill_desc": "When receiving a killing blow, deals Wind DMG to all friendly units, with a high chance to slightly increase their DMG received.",
+            "damage_type": "Wind",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 802202008,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 4.761905,
         "speed_modify_ratio": 1,
         "speed_modify_value": null,
         "stance_modify_ratio": 1,

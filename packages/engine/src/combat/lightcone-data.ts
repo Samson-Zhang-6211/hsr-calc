@@ -2488,6 +2488,34 @@ export const LIGHTCONE_SKILLS: Record<string, LightconeSkill> = {
       ]
     }
   },
+  21063: {
+    name: '浮生半日闲',
+    skillName: '清凉',
+    desc: '使装备者的暴击率提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>。终末巡唱期间，我方全体造成的<color=#8492fa>逆时伤害</color>的暴击伤害提高<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>。',
+    path: 'Finality',
+    levels: {
+      1: [
+        0.12,
+        0.16
+      ],
+      2: [
+        0.14,
+        0.2
+      ],
+      3: [
+        0.16,
+        0.24
+      ],
+      4: [
+        0.18,
+        0.28
+      ],
+      5: [
+        0.2,
+        0.32
+      ]
+    }
+  },
   21064: {
     name: '菇菇嘎嘎历险记',
     skillName: '乱斗',
@@ -2559,6 +2587,34 @@ export const LIGHTCONE_SKILLS: Record<string, LightconeSkill> = {
     skillName: '秘语',
     desc: '使装备者的欢愉度提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>。装备者施放欢愉技期间无视目标<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>的防御力。',
     path: 'Elation',
+    levels: {
+      1: [
+        0.2,
+        0.08
+      ],
+      2: [
+        0.25,
+        0.1
+      ],
+      3: [
+        0.3,
+        0.12
+      ],
+      4: [
+        0.35,
+        0.14
+      ],
+      5: [
+        0.4,
+        0.16
+      ]
+    }
+  },
+  21067: {
+    name: '糖果色的密谋',
+    skillName: '糖衣炮弹',
+    desc: '终末巡唱期间，装备者的暴击伤害提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>。若装备者在该次巡唱开启时为终末领队，暴击伤害额外提高<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>。',
+    path: 'Finality',
     levels: {
       1: [
         0.2,
@@ -5676,7 +5732,7 @@ export const LIGHTCONE_SKILLS: Record<string, LightconeSkill> = {
   23067: {
     name: '闪亮如她',
     skillName: '咏唱',
-    desc: '使装备者的攻击力提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>，装备者施放终结技后，使我方全体行动提前<unbreak>#2[i]%</unbreak>，同时装备者获得【你我的旋律】，使我方全体的暴击伤害提高<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>，持续<unbreak>#4[i]</unbreak>回合。',
+    desc: '使装备者的攻击力提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>，装备者施放终结技后，使我方全体行动提前<unbreak>#2[i]%</unbreak>，同时自身获得【你我的旋律】，使我方全体的暴击伤害提高<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>，持续<unbreak>#4[i]</unbreak>回合。',
     path: 'Shaman',
     levels: {
       1: [
@@ -5708,6 +5764,125 @@ export const LIGHTCONE_SKILLS: Record<string, LightconeSkill> = {
         0.24,
         0.8,
         4
+      ]
+    }
+  },
+  23068: {
+    name: '生命是这般发光',
+    skillName: '破茧',
+    desc: '使装备者的暴击伤害提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>，装备者为终末领队时，自身弱点击破效率提高<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>。\\n<icon SpriteName=RecommendLabelFinalityBreak id=0 width=1 height=1><color=#31b4b9>终末•逆击破</color>：装备者为终末领队时，弱点击破效率提高效果对我方全体生效，当我方目标造成<color=#31b4b9>逆击破伤害</color>后，装备者获得【曦光】，持有【曦光】时，装备者造成伤害时无视目标<color=#f29e38ff><unbreak>#3[i]%</unbreak></color>的防御力，【曦光】在终末•逆击破状态结束时移除。',
+    path: 'Finality',
+    levels: {
+      1: [
+        0.3,
+        0.5,
+        0.12
+      ],
+      2: [
+        0.35,
+        0.625,
+        0.14
+      ],
+      3: [
+        0.4,
+        0.75,
+        0.16
+      ],
+      4: [
+        0.45,
+        0.875,
+        0.18
+      ],
+      5: [
+        0.5,
+        1,
+        0.2
+      ]
+    }
+  },
+  23069: {
+    name: '航向下一场风暴',
+    skillName: '扬帆',
+    desc: '使装备者的暴击伤害提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>。\\n装备者施放战技攻击敌方目标时，使敌方全体获得【漩涡】。持有【漩涡】的目标受到的伤害提高<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>，持续<unbreak>#3[i]</unbreak>回合，该效果不可叠加。\\n若队伍中不存在「终末」命途角色，我方全体造成的战技伤害提高<color=#f29e38ff><unbreak>#4[i]%</unbreak></color>；\\n若队伍中存在「终末」命途角色，我方全体的终末能获取效率提高<color=#f29e38ff><unbreak>#5[i]%</unbreak></color>。',
+    path: 'Shaman',
+    levels: {
+      1: [
+        0.3,
+        0.2,
+        2,
+        0.3,
+        0.2
+      ],
+      2: [
+        0.35,
+        0.23,
+        2,
+        0.35,
+        0.23
+      ],
+      3: [
+        0.4,
+        0.26,
+        2,
+        0.4,
+        0.26
+      ],
+      4: [
+        0.45,
+        0.29,
+        2,
+        0.45,
+        0.29
+      ],
+      5: [
+        0.5,
+        0.32,
+        2,
+        0.5,
+        0.32
+      ]
+    }
+  },
+  23070: {
+    name: '始于末路的启程',
+    skillName: '分岔',
+    desc: '使装备者的击破特攻提高<color=#f29e38ff><unbreak>#1[i]%</unbreak></color>。开拓者•终末装备时获得以下效果：\\n开拓者和终末领队获得<color=#f29e38ff><unbreak>#5[f1]%</unbreak></color><color=#31b4b9>逆击破伤害</color>加成。在进入战斗和终末巡唱开始时，开拓者固定恢复<unbreak>#3[i]</unbreak>点能量。\\n<icon SpriteName=RecommendLabelFinalityBreak id=0 width=1 height=1><color=#31b4b9>终末•逆击破</color>：开拓者和流萤•末光额外获得【交辉】：造成的击破伤害提高<color=#f29e38ff><unbreak>#2[i]%</unbreak></color>，连携追加攻击造成的击破伤害额外提高<color=#f29e38ff><unbreak>#4[f1]%</unbreak></color>。\\n队伍中的流萤•末光获得的连携追加攻击充能数量翻倍。',
+    path: 'Finality',
+    levels: {
+      1: [
+        0.4,
+        0.2,
+        20,
+        0.3,
+        0.15
+      ],
+      2: [
+        0.5,
+        0.3,
+        20,
+        0.4,
+        0.225
+      ],
+      3: [
+        0.6,
+        0.4,
+        20,
+        0.5,
+        0.3
+      ],
+      4: [
+        0.7,
+        0.5,
+        20,
+        0.6,
+        0.375
+      ],
+      5: [
+        0.8,
+        0.6,
+        20,
+        0.7,
+        0.45
       ]
     }
   },

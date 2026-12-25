@@ -7,7 +7,7 @@ export interface LightconeOrderOptions {
   signatureId?: string;
   /** 角色星级：只有 5★ 角色启用「专武置顶」（4★/未提供时不做置顶） */
   rarity?: number;
-  /** 开拓者（多形态，id 以 80 开头）：不启用专武置顶 */
+  /** 开拓者（多形态，id 以 80 开头）：不启用专武置顶（8011/8012 已有 23070，由调用方按是否有专武条目判定） */
   isTrailblazer?: boolean;
   /** 名字排序语言（多语名字不同影响同组内次序），默认 zh */
   lang?: 'zh' | 'en';

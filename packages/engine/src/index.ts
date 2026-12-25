@@ -22,6 +22,8 @@ export {
   computeDirectDamage,
   computeDotDamage,
   computeElation,
+  computeFinalityBreak,
+  computeFinalityTime,
   computeSuperBreak,
   computeTrueDamage,
   laughZone,
@@ -36,6 +38,8 @@ export {
   type ElationInput,
   type ElationMode,
   type EnemyClass,
+  type FinalityBreakInput,
+  type FinalityTimeInput,
   type SuperBreakInput,
   type TrueDamageInput,
 } from './damage.js';

@@ -1,6 +1,6 @@
 {
-  "version": "4.7.54",
-  "count": 64,
+  "version": "4.8.51",
+  "count": 68,
   "items": [
     {
       "id": "101",
@@ -275,6 +275,22 @@
       }
     },
     {
+      "id": "135",
+      "zh": "赤心护梦的女皇卫队",
+      "en": "Loyal Dreamward Empressguard",
+      "meta": {
+        "fourPiece": true
+      }
+    },
+    {
+      "id": "136",
+      "zh": "垂吻罪愆的恶魔猎人",
+      "en": "Devil Hunter Who Kisses Sin",
+      "meta": {
+        "fourPiece": true
+      }
+    },
+    {
       "id": "301",
       "zh": "太空封印站",
       "en": "Space Sealing Station",
@@ -510,6 +526,22 @@
       "id": "330",
       "zh": "亚空异容所",
       "en": "Subspace ASC Center",
+      "meta": {
+        "fourPiece": false
+      }
+    },
+    {
+      "id": "331",
+      "zh": "测试位面饰品·1",
+      "en": "Test Planar Ornament 1",
+      "meta": {
+        "fourPiece": false
+      }
+    },
+    {
+      "id": "332",
+      "zh": "测试位面饰品·2",
+      "en": "Test Planar Ornament 2",
       "meta": {
         "fourPiece": false
       }

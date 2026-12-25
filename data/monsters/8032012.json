@@ -1,0 +1,352 @@
+{
+  "id": "8032012",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "金牌员工•外勤",
+    "en": "Star Employee: Field Personnel"
+  },
+  "meta": {
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Imaginary"
+    ]
+  },
+  "zh": {
+    "id": 8032012,
+    "name": "金牌员工•外勤",
+    "desc": "欧泊麾下的模范员工，做事谨小慎微，以免触怒了这位喜怒无常的领导。\\n跟随欧泊前来无名域出差。没有差补，外勤期间消耗的物资也需自费，因此许多员工选择就近取材——向途径的船只「借」货。",
+    "monster_camp_id": 9,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 279,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_8032010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 180,
+    "stance_base": 420,
+    "stance_count": 1,
+    "status_resistance_base": 0.1,
+    "child": [
+      {
+        "id": 8032012,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 803201201,
+            "skill_name": "打卡",
+            "skill_desc": "对指定我方单体造成少量物理属性伤害。",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803201202,
+            "skill_name": "受宠之人",
+            "skill_desc": "受到的伤害降低，受到的<color=#31b4b9><u>逆击破韧性伤害</u></color> 提高。每当「金牌员工」受到致命攻击时，欧泊会受到伤害和韧性伤害。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 803201201,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.6,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 803201201,
+            "skill_name": "打卡",
+            "skill_desc": "对指定我方单体造成少量物理属性伤害。",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803201202,
+            "skill_name": "受宠之人",
+            "skill_desc": "受到的伤害降低，受到的<color=#31b4b9><u>逆击破韧性伤害</u></color> 提高。每当「金牌员工」受到致命攻击时，欧泊会受到伤害和韧性伤害。",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 8032012,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 8032012,
+    "name": "Star Employee: Field Personnel",
+    "desc": "Model employees under Opal's command who tread cautiously to avoid drawing the ire of their mercurial boss.\\nHaving accompanied Opal on a business trip to Terra Innominata, they receive neither travel allowances nor per diem, and must cover field expenses out of pocket. Consequently, many have resorted to sourcing supplies locally: \"borrowing\" cargo from passing vessels.",
+    "monster_camp_id": 9,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 279,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_8032010.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 180,
+    "stance_base": 420,
+    "stance_count": 1,
+    "status_resistance_base": 0.1,
+    "child": [
+      {
+        "id": 8032012,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 803201201,
+            "skill_name": "Clock In",
+            "skill_desc": "Deals minor Physical DMG to one designated target.",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803201202,
+            "skill_name": "Favored One",
+            "skill_desc": "DMG taken decreases and <color=#31b4b9><u>Contra-Break Toughness DMG</u></color> taken increases. Whenever a Star Employee receives a killing blow, Opal takes DMG and Toughness DMG.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      },
+      {
+        "id": 803201201,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.6,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Imaginary"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Thunder",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Quantum",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 803201201,
+            "skill_name": "Clock In",
+            "skill_desc": "Deals minor Physical DMG to one designated target.",
+            "damage_type": "Physical",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 803201202,
+            "skill_name": "Favored One",
+            "skill_desc": "DMG taken decreases and <color=#31b4b9><u>Contra-Break Toughness DMG</u></color> taken increases. Whenever a Star Employee receives a killing blow, Opal takes DMG and Toughness DMG.",
+            "damage_type": "",
+            "sp_hit_base": "",
+            "extra": {}
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 8032012,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 8032012,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}

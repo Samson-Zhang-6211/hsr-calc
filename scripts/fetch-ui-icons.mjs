@@ -18,7 +18,7 @@ const PUBLIC = join(ROOT, 'apps', 'web', 'public');
 
 const SETS = [
   { key: 'element', dir: 'element', names: ['Physical', 'Fire', 'Ice', 'Thunder', 'Wind', 'Quantum', 'Imaginary'] },
-  { key: 'pathicon', dir: 'pathicon', names: ['Warrior', 'Rogue', 'Mage', 'Shaman', 'Warlock', 'Knight', 'Priest', 'Memory', 'Elation'] },
+  { key: 'pathicon', dir: 'pathicon', names: ['Warrior', 'Rogue', 'Mage', 'Shaman', 'Warlock', 'Knight', 'Priest', 'Memory', 'Elation', 'Finality'] },
 ];
 
 const FORCE = process.argv.includes('--force');

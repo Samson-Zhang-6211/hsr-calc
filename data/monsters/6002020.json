@@ -1,0 +1,417 @@
+{
+  "id": "6002020",
+  "type": "monster",
+  "version": "4.8.51",
+  "name": {
+    "zh": "篝火战士",
+    "en": "Campfire Warrior"
+  },
+  "meta": {
+    "rank": "MinionLv2",
+    "weak": [
+      "Fire",
+      "Thunder",
+      "Quantum"
+    ]
+  },
+  "zh": {
+    "id": 6002020,
+    "name": "篝火战士",
+    "desc": "隶属于「篝火协会」的注册无名客，身着高级战斗装甲，以对抗「终末」为使命。\\n经受了完善的危机应对训练，一般是开拓小队的领袖。",
+    "monster_camp_id": 20,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 232.5,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6002020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 100,
+    "stance_base": 120,
+    "stance_count": 1,
+    "status_resistance_base": 0.2,
+    "child": [
+      {
+        "id": 6002020,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Thunder",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600202001,
+            "skill_name": "严苛教诲",
+            "skill_desc": "对指定我方单体造成虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202002,
+            "skill_name": "双声道强音",
+            "skill_desc": "对我方全体造成虚数属性伤害，并减少我方战技点。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202003,
+            "skill_name": "便携式音障",
+            "skill_desc": "持续拥有<u>【音障】</u>状态。<u>终末巡唱</u>开启时<u>【音障】</u>解除，并获得【易伤】状态。<u>终末巡唱</u>结束时<u>【音障】</u>恢复。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "600202001": {
+                "name": "音障",
+                "desc": "受到的伤害降低，<u>终末巡唱</u>开启时解除，<u>终末巡唱</u>结束时恢复。",
+                "param": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 600202001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.8,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Thunder",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600202001,
+            "skill_name": "严苛教诲",
+            "skill_desc": "对指定我方单体造成虚数属性伤害。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202002,
+            "skill_name": "双声道强音",
+            "skill_desc": "对我方全体造成虚数属性伤害，并减少我方战技点。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202003,
+            "skill_name": "便携式音障",
+            "skill_desc": "持续拥有<u>【音障】</u>状态。<u>终末巡唱</u>开启时<u>【音障】</u>解除，并获得【易伤】状态。<u>终末巡唱</u>结束时<u>【音障】</u>恢复。",
+            "damage_type": "Imaginary",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "终末巡唱",
+                "desc": "终末领队施放终末技时开启的全局效果，期间行动序列上出现【终焉计时】，【终焉计时】行动时结束终末巡唱。",
+                "param": []
+              },
+              "600202001": {
+                "name": "音障",
+                "desc": "受到的伤害降低，<u>终末巡唱</u>开启时解除，<u>终末巡唱</u>结束时恢复。",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6002020,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  },
+  "en": {
+    "id": 6002020,
+    "name": "Campfire Warrior",
+    "desc": "A registered Nameless affiliated with the Campfire Society, clad in high quality combat armor and tasked with resisting the Finality.\\nHaving undergone comprehensive crisis response training, they typically serve as the leader of a Trailblaze squad.",
+    "monster_camp_id": 20,
+    "attack_base": 18,
+    "critical_damage_base": 0.2,
+    "defence_base": 210,
+    "hp_base": 232.5,
+    "initial_delay_ratio": 1,
+    "image_path": "SpriteOutput/MonsterFigure/Monster_6002020.png",
+    "minimum_fatigue_ratio": 0.2,
+    "rank": "MinionLv2",
+    "speed_base": 100,
+    "stance_base": 120,
+    "stance_count": 1,
+    "status_resistance_base": 0.2,
+    "child": [
+      {
+        "id": 6002020,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 1,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Thunder",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600202001,
+            "skill_name": "Strict Tutelage",
+            "skill_desc": "Deals Imaginary DMG to one designated target.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202002,
+            "skill_name": "Stereo Forte",
+            "skill_desc": "Deals Imaginary DMG to all targets and reduces target team's Skill Points.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202003,
+            "skill_name": "Portable Sound Barrier",
+            "skill_desc": "Continuously possesses the <u>\"Sound Barrier\"</u> state. When <u>Finality Chorus</u> is activated, dispels <u>\"Sound Barrier\"</u> and gains the \"Vulnerability\" state. When <u>Finality Chorus</u> ends, restores <u>\"Sound Barrier.\"</u>",
+            "damage_type": "Imaginary",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "600202001": {
+                "name": "Sound Barrier",
+                "desc": "DMG taken decreases. This effect is dispelled when <u>Finality Chorus</u> is activated and restored when <u>Finality Chorus</u> ends.",
+                "param": []
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": 600202001,
+        "attack_modify_ratio": 1,
+        "defence_modify_ratio": 1,
+        "elite_group": 1,
+        "hp_modify_ratio": 0.8,
+        "speed_modify_ratio": 1,
+        "speed_modify_value": null,
+        "stance_modify_ratio": 1,
+        "stance_modify_value": null,
+        "stance_weak_list": [
+          "Fire",
+          "Thunder",
+          "Quantum"
+        ],
+        "hard_level_group": 1,
+        "damage_type_resistance": [
+          {
+            "damage_type": "Physical",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Ice",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Wind",
+            "value": 0.2
+          },
+          {
+            "damage_type": "Imaginary",
+            "value": 0.2
+          }
+        ],
+        "skill_list": [
+          {
+            "id": 600202001,
+            "skill_name": "Strict Tutelage",
+            "skill_desc": "Deals Imaginary DMG to one designated target.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202002,
+            "skill_name": "Stereo Forte",
+            "skill_desc": "Deals Imaginary DMG to all targets and reduces target team's Skill Points.",
+            "damage_type": "Imaginary",
+            "sp_hit_base": 10,
+            "extra": {}
+          },
+          {
+            "id": 600202003,
+            "skill_name": "Portable Sound Barrier",
+            "skill_desc": "Continuously possesses the <u>\"Sound Barrier\"</u> state. When <u>Finality Chorus</u> is activated, dispels <u>\"Sound Barrier\"</u> and gains the \"Vulnerability\" state. When <u>Finality Chorus</u> ends, restores <u>\"Sound Barrier.\"</u>",
+            "damage_type": "Imaginary",
+            "sp_hit_base": "",
+            "extra": {
+              "10000037": {
+                "name": "Finality Chorus",
+                "desc": "A global effect activated when the Finality Leader uses their Finality Skill. During this period, \"Finality Countdown\" appears on the Action Order, and Finality Chorus ends when \"Finality Countdown\" takes action.",
+                "param": []
+              },
+              "600202001": {
+                "name": "Sound Barrier",
+                "desc": "DMG taken decreases. This effect is dispelled when <u>Finality Chorus</u> is activated and restored when <u>Finality Chorus</u> ends.",
+                "param": []
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "drop": [
+      {
+        "monster_template_id": 6002020,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 1,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 2,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 3,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 4,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 5,
+        "display_item_list": []
+      },
+      {
+        "monster_template_id": 6002020,
+        "world_level": 6,
+        "display_item_list": []
+      }
+    ]
+  }
+}
